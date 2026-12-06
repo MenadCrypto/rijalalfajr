@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b3d2e">
+<title>رجال الفجر | RIJAL AL-FAJR</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --emerald:#0b3d2e; --emerald2:#0e4d3a; --emerald3:#12634a;
+  --gold:#d4af37; --gold2:var(--gold2); --ivory:#faf7f0;
+  --bg:#f3eee2; --panel:#ffffff; --panel2:#fdfaf3;
+  --text:#1c2b25; --muted:#6b7a72; --line:#e3dccb;
+  --shadow:0 6px 24px rgba(11,61,46,.10);
+  --r:18px;
+}
+html[data-theme="dark"]{
+  --bg:#050806; --panel:var(--panelD,#0d1f18); --panel2:var(--panel2D,#11261d);
+  --text:#eef3ef; --muted:var(--mutedD,#9db3a8); --line:var(--lineD,#1d3a2e);
+  --shadow:0 6px 24px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:84px;
+  background-image:radial-gradient(1200px 500px at 50% -10%, rgba(212,175,55,.10), transparent 60%);}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select{font-family:inherit;font-size:1rem}
+.splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:linear-gradient(180deg,var(--emerald) 0%,var(--emerald2) 55%,var(--emerald3) 100%);color:var(--ivory);transition:opacity .7s}
+.splash .name{font-size:2rem;font-weight:900;letter-spacing:1px;color:var(--gold2)}
+.splash .slogan{font-size:.95rem;color:#e6ddc6;text-align:center;max-width:320px;line-height:1.9}
+.splash.hide{opacity:0;pointer-events:none}
+.app{max-width:640px;margin:0 auto;padding:14px 14px 0}
+header.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+header.top h1{font-size:1.05rem;font-weight:900;color:var(--emerald)}
+html[data-theme="dark"] header.top h1{color:var(--gold2)}
+.card{background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin-bottom:14px;border:1px solid var(--line)}
+.screen{display:none;animation:fade .35s}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2.sec{font-size:1rem;font-weight:800;margin:4px 0 10px;color:var(--emerald)}
+html[data-theme="dark"] h2.sec{color:var(--gold2)}
+/* home */
+.hero{position:relative;overflow:hidden;text-align:center;padding:22px 16px 18px;
+  background:linear-gradient(160deg,var(--emerald) 0%,var(--emerald2) 60%,var(--emerald3) 100%);color:var(--ivory);border-radius:var(--r);
+  box-shadow:var(--shadow);margin-bottom:14px;border:1px solid var(--line)}
+.hero .sky{position:absolute;inset:0;opacity:.5;pointer-events:none}
+.digital{font-size:2.9rem;font-weight:900;letter-spacing:2px;font-variant-numeric:tabular-nums;direction:ltr}
+.digital small{font-size:1rem;color:var(--gold2)}
+.hdate{margin-top:6px;font-size:.92rem;color:#efe8d5;line-height:1.9}
+.hijri{color:var(--gold2);font-weight:700}
+.analog-wrap{display:flex;justify-content:center;margin-top:10px}
+.qrow{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-bottom:1px solid rgba(212,175,55,.15);cursor:pointer}
+.qrow b{font-weight:700}.qrow span{color:#9db3a8;font-size:.85rem;direction:ltr}
+.qayah{font-family:Amiri,serif;font-size:1.28rem;line-height:2.05;text-align:justify}
+
+canvas.analog{width:130px;height:130px}
+.nextp{margin-top:10px;font-size:.95rem;background:rgba(255,255,255,.10);border:1px solid rgba(212,175,55,.35);border-radius:14px;padding:8px 12px;display:inline-block}
+.nextp b{color:var(--gold2)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.quick button{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;gap:6px;align-items:center;font-weight:700;font-size:.78rem;box-shadow:var(--shadow)}
+.quick svg{width:26px;height:26px;stroke:var(--emerald)}
+html[data-theme="dark"] .quick svg{stroke:var(--gold2)}
+.prayers{display:flex;flex-direction:column;gap:8px}
+.prow{display:flex;align-items:center;justify-content:space-between;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.prow .pname{font-weight:800}
+.prow .ptime{font-weight:900;font-variant-numeric:tabular-nums;direction:ltr}
+.prow.fajr{border:1.5px solid var(--gold);background:linear-gradient(90deg,rgba(212,175,55,.14),transparent)}
+.prow.fajr .pname{color:var(--emerald)}
+html[data-theme="dark"] .prow.fajr .pname{color:var(--gold2)}
+.badge-fajr{font-size:.62rem;background:var(--gold);color:#231a02;border-radius:8px;padding:2px 8px;font-weight:800;margin-inline-start:6px}
+.weather{display:flex;align-items:center;gap:10px}
+.weather .t{font-size:1.6rem;font-weight:900}
+/* nav */
+nav.bottom{position:fixed;bottom:0;left:0;right:0;z-index:60;display:flex;justify-content:space-around;align-items:stretch;
+  background:var(--emerald);padding:8px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.25)}
+nav.bottom button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:#cfe0d6;font-size:.66rem;font-weight:700;padding:6px 2px;border-radius:12px}
+nav.bottom svg{width:22px;height:22px;stroke:#cfe0d6}
+nav.bottom button.active{color:var(--gold2);background:rgba(212,175,55,.14)}
+nav.bottom button.active svg{stroke:var(--gold2)}
+/* generic controls */
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.btn{background:var(--emerald);color:#fff;border-radius:14px;padding:10px 18px;font-weight:800;box-shadow:var(--shadow)}
+.btn.gold{background:var(--gold);color:#241a02}
+.btn.ghost{background:transparent;border:1.5px solid var(--emerald);color:var(--emerald)}
+html[data-theme="dark"] .btn.ghost{border-color:var(--gold2);color:var(--gold2)}
+.btn.small{padding:6px 12px;font-size:.8rem;border-radius:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);border-radius:20px;padding:6px 14px;font-size:.8rem;font-weight:700;background:var(--panel2)}
+.chip.on{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+.field{margin:10px 0}
+.field label{display:block;font-size:.8rem;font-weight:700;margin-bottom:6px;color:var(--muted)}
+select,input[type=text],input[type=time],input[type=number]{width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel2);color:var(--text)}
+.switch{position:relative;width:48px;height:27px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.switch span{position:absolute;inset:0;background:var(--line);border-radius:20px;transition:.2s}
+.switch span:before{content:"";position:absolute;width:21px;height:21px;border-radius:50%;background:#fff;top:3px;inset-inline-start:3px;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.switch input:checked + span{background:var(--emerald)}
+.switch input:checked + span:before{transform:translateX(-21px)}
+html[dir=ltr] .switch input:checked + span:before{transform:translateX(21px)}
+.list-item{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.list-item .grow{flex:1;min-width:0}
+.list-item .t1{font-weight:800}
+.list-item .t2{font-size:.78rem;color:var(--muted)}
+/* alarm ring */
+.ring{position:fixed;inset:0;z-index:300;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+  background:linear-gradient(180deg,var(--emerald2),var(--emerald));color:var(--ivory);text-align:center;padding:24px}
+.ring.show{display:flex}
+.ring .time{font-size:3rem;font-weight:900;color:var(--gold2)}
+.ring .lbl{font-size:1.1rem}
+.ring .acts{display:flex;gap:14px;margin-top:10px}
+/* calendar */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-grid .dow{font-size:.68rem;font-weight:800;text-align:center;color:var(--muted);padding:4px 0}
+.day{aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--panel2);border:1px solid var(--line);font-size:.8rem;position:relative;cursor:pointer;padding:2px}
+.day .gd{font-weight:800}
+.day .hd{font-size:.62rem;color:var(--muted)}
+.day.fri{background:rgba(212,175,55,.16);border-color:var(--gold)}
+.day.today{outline:2px solid var(--emerald);outline-offset:-2px}
+html[data-theme="dark"] .day.today{outline-color:var(--gold2)}
+.day .dot{position:absolute;top:3px;inset-inline-end:4px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.month-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.month-head .mname{font-weight:900;font-size:1rem}
+.ev{display:flex;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--line);font-size:.86rem}
+.ev:last-child{border:none}
+.ev .d{font-weight:900;color:var(--gold);min-width:52px}
+/* tabs */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.tabs button{white-space:nowrap;border:1.5px solid var(--line);border-radius:18px;padding:7px 14px;font-weight:800;font-size:.8rem;background:var(--panel2)}
+.tabs button.on{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+/* player */
+.player{position:sticky;bottom:76px;background:var(--emerald);color:#fff;border-radius:16px;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow)}
+.player .np{flex:1;min-width:0}
+.player .np .n1{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player .np .n2{font-size:.7rem;color:#cfe0d6}
+.player button{color:#fff;padding:6px}
+.player svg{width:22px;height:22px;stroke:#fff}
+/* overlay */
+.overlay{position:fixed;inset:0;z-index:100;background:rgba(4,12,9,.55);display:none;align-items:flex-end;justify-content:center}
+.overlay.show{display:flex}
+.sheet{background:var(--panel);width:100%;max-width:640px;max-height:88vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));animation:up .3s}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.sheet h3{font-size:1rem;font-weight:900;margin-bottom:12px;color:var(--emerald)}
+html[data-theme="dark"] .sheet h3{color:var(--gold2)}
+/* more grid */
+.moregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.moregrid button{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px 6px;font-weight:800;font-size:.82rem;display:flex;flex-direction:column;gap:8px;align-items:center}
+.moregrid svg{width:26px;height:26px;stroke:var(--emerald)}
+html[data-theme="dark"] .moregrid svg{stroke:var(--gold2)}
+/* tasbih */
+.tasbih-circle{width:170px;height:170px;border-radius:50%;margin:12px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  background:radial-gradient(circle at 35% 30%, var(--emerald3), var(--emerald));color:#fff;font-size:1.4rem;font-weight:900;box-shadow:var(--shadow);border:3px solid var(--gold);user-select:none}
+/* stopwatch */
+.bigtime{font-size:2.4rem;font-weight:900;text-align:center;font-variant-numeric:tabular-nums;direction:ltr;margin:8px 0}
+.center{text-align:center}
+.muted{color:var(--muted);font-size:.8rem}
+table.tbl{width:100%;border-collapse:collapse;font-size:.82rem}
+table.tbl th,table.tbl td{padding:7px 6px;text-align:center;border-bottom:1px solid var(--line)}
+table.tbl th{color:var(--emerald);font-size:.75rem}
+html[data-theme="dark"] table.tbl th{color:var(--gold2)}
+.athkar-item{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;line-height:2}
+.athkar-item .src{display:block;font-size:.72rem;color:var(--muted);margin-top:6px}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);z-index:400;background:var(--emerald);color:#fff;border-radius:14px;padding:10px 18px;font-weight:700;box-shadow:var(--shadow);display:none}
+.toast.show{display:block}
+.countline{font-size:1.05rem;font-weight:800;text-align:center;line-height:2}
+.prog{height:10px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0%}
+
+.libgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 12px}
+.libbtn{background:rgba(0,0,0,.04);border:1px solid var(--gd);color:var(--emerald);border-radius:14px;padding:14px 6px;font-weight:900;font-size:.85rem;display:flex;flex-direction:column;align-items:center;gap:6px}
+.libbtn svg{width:24px;height:24px;stroke:var(--gd)}
+.lhead{font-weight:900;color:var(--gd);margin:12px 0 6px;font-size:1.05rem}
+.lrow{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;background:rgba(0,0,0,.06);margin-bottom:6px}
+.lrow .t1{flex:1;font-weight:700;font-size:1rem}
+.lrow button{background:var(--gd);color:#111;border:0;border-radius:10px;padding:10px 16px;font-weight:900;font-size:.95rem;min-height:42px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.lrow button[data-libdl]{background:transparent;border:1.5px solid var(--gd);color:var(--emerald);font-size:1.05rem;padding:8px 14px}
+.del{color:#b3402e;font-weight:900;font-size:1.05rem;padding:8px 10px;min-width:38px;min-height:38px;border-radius:10px;background:rgba(0,0,0,.06)}
+button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+[data-qk] span{min-width:38px;min-height:38px;border-radius:50%;background:var(--gd);color:#111;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.ltext{padding:4px 10px 10px;font-size:1.05rem;line-height:2.1;color:var(--text);font-weight:500}
+.swatch{width:36px;height:36px;border-radius:50%;border:3px solid transparent;box-shadow:0 2px 10px rgba(0,0,0,.25);transition:transform .15s}
+.swatch.on{border-color:#fff;outline:2px solid var(--gold);transform:scale(1.12)}
+.wcapH{width:100%;text-align:right;padding:11px 12px;border-radius:10px;background:rgba(0,0,0,.06);font-weight:800;font-size:.95rem;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.wcapR{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:.98rem;cursor:pointer}.wcapR.open{background:rgba(201,162,39,.12)}.wcapD{padding:8px 12px 12px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.04);font-size:.9rem}.wcapD b{color:var(--gold)}.wcG{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto;gap:4px 10px;margin-top:6px}.wcG span{opacity:.85}
+.wcapR span:last-child{font-weight:700}
+</style>
+</head>
+<body>
+<div class="splash" id="splash">
+  <img src="icon-192.png?v=7" width="124" height="124" style="border-radius:26px;box-shadow:0 6px 24px rgba(0,0,0,.45)" alt="">
+  <div class="name">رجال الفجر</div>
+  <div class="slogan">استيقظ على طاعة الله، واجعل فجرَك بداية نورك</div>
+  <div style="position:absolute;bottom:26px;left:0;right:0;text-align:center;direction:ltr;font-size:13px;font-weight:700;color:var(--gold2);opacity:.95">By menad Larbi</div>
+</div>
+<div class="app">
+  <header class="top">
+    <h1 id="appTitle">رجال الفجر</h1>
+    <button id="btnMore" title="المزيد" aria-label="المزيد">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>
+    </button>
+  </header>
+  <!-- HOME -->
+  <section class="screen active" id="screen-home">
+    <div class="hero">
+      <svg class="sky" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path d="M0 160 Q100 120 200 150 T400 140 V200 H0 Z" fill="rgba(255,255,255,.05)"/>
+        <path d="M0 180 Q120 150 240 172 T400 165 V200 H0 Z" fill="rgba(0,0,0,.14)"/>
+        <circle cx="330" cy="46" r="20" fill="rgba(212,175,55,.35)"/>
+      </svg>
+      <div class="digital" id="homeDigital">--:--<small id="homeSec">:--</small></div>
+      <div class="analog-wrap"><canvas class="analog" id="analog" width="260" height="260"></canvas></div>
+      <div class="hdate" id="homeDate"></div>
+      <div class="nextp" id="nextPrayerBox"></div>
+    </div>
+    <div class="quick">
+      <button data-go="alarms"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M5 3L3 5m16-2l2 2"/></svg><span>المنبه</span></button>
+      <button data-go="prayer"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3c3 2 4 4 4 6H8c0-2 1-4 4-6zM6 21v-8h12v8M3 21h18"/></svg><span>الصلاة</span></button>
+      <button data-go="nasheed"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>الأناشيد</span></button>
+      <button data-go="calendar"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></svg><span>التقويم</span></button>
+    </div>
+    <div class="card">
+      <h2 class="sec">مواقيت الصلاة اليوم</h2>
+      <div class="prayers" id="homePrayers"></div>
+    </div>
+    <div class="card">
+      <h2 class="sec">الطقس</h2>
+      <div class="weather" id="homeWeather"><span class="muted">جارٍ التحميل…</span></div>
+    </div>
+  </section>
+  <!-- ALARMS -->
+  <section class="screen" id="screen-alarms">
+    <div class="card">
+      <h2 class="sec">منبهاتي</h2>
+      <div id="alarmList"></div>
+      <button class="btn" id="btnAddAlarm">＋ إضافة منبه</button>
+    </div>
+    <div class="card">
+      <h2 class="sec">منبه الفجر الخاص</h2>
+      <div class="row"><div><div class="t1">تنبيه قبل الفجر</div><div class="t2 muted">يقظتك قبل صلاة الفجر بوقت تحدده</div></div>
+        <label class="switch"><input type="checkbox" id="fajrAlarmOn"><span></span></label></div>
+      <div class="field"><label>التذكير قبل الفجر (دقائق)</label><input type="number" id="fajrBeforeMin" min="0" max="120" value="20"></div>
+      <div class="row"><div><div class="t1">صوت متدرّج</div><div class="t2 muted">يبدأ خفيفاً ويرتفع تدريجياً</div></div>
+        <label class="switch"><input type="checkbox" id="fajrGradual" checked><span></span></label></div>
+    </div>
+  </section>
+  <!-- PRAYER -->
+  <section class="screen" id="screen-prayer">
+    <div class="card">
+      <h2 class="sec">الموقع وطريقة الحساب</h2>
+      <div class="field"><label>الولاية</label><select id="wilayaSelect"></select></div>
+      <div class="field"><label>البلدية</label><select id="communeSelect"></select></div>
+      <div class="field"><label>عواصم دول العالم</label><button class="btn ghost" id="capBtn" style="width:100%;margin-top:4px">🌍 عرض عواصم دول العالم حسب القارات</button><div class="muted" style="font-size:.8rem;margin-top:4px">اضغط على أي دولة لعرض مواقيت عاصمتها بتوقيتها المحلي</div><div id="capBox" style="display:none;margin-top:8px;max-height:320px;overflow:auto"></div></div>
+      <div class="field"><label>طريقة الحساب</label><select id="methodSelect">
+        <option value="MWL">رابطة العالم الإسلامي</option>
+        <option value="EGYPT">الهيئة المصرية العامة للمساحة</option>
+        <option value="KARACHI">جامعة العلوم الإسلامية، كراتشي</option>
+        <option value="ISNA">الجمعية الإسلامية لأمريكا الشمالية</option>
+        <option value="MAKKAH">أم القرى (مكة)</option>
+      </select></div>
+      <div class="field"><label>أو تحديد يدوي: خط العرض، خط الطول، فارق التوقيت</label>
+        <div style="display:flex;gap:8px"><input type="number" id="latManual" step="0.001" placeholder="خط العرض"><input type="number" id="lngManual" step="0.001" placeholder="خط الطول"><input type="number" id="tzManual" step="0.5" placeholder="UTC±"></div>
+      </div>
+      <button class="btn small" id="btnUseLocation">تحديد موقعي تلقائياً</button>
+    </div>
+    <div class="card">
+      <h2 class="sec">مواقيت اليوم</h2>
+      <div class="prayers" id="prayerTimesList"></div>
+    </div>
+    <div class="card">
+      <h2 class="sec">إعدادات الأذان</h2>
+      <div class="row"><div class="t1">تشغيل الأذان عند دخول الوقت</div><label class="switch"><input type="checkbox" id="adhanOn" checked><span></span></label></div>
+      <div class="row"><div class="t1">الأذان كاملاً / تنبيه قصير</div>
+        <select id="adhanStyle" style="width:auto"><option value="full">الأذان كاملاً</option><option value="short">تنبيه قصير</option></select></div>
+      <div class="row"><div class="t1">صوت الأذان</div>
+        <select id="adhanVoice" style="width:auto"><option value="built">نغمة مدمجة</option><option value="file">ملف مرفوع</option></select> <button class="btn small ghost" id="btnAdhanFile">رفع ملف الأذان</button><input type="file" id="adhanFileInput" accept="audio/*" style="display:none"></div>
+      <div class="row"><div class="t1">إشعار قبل الصلاة</div>
+        <select id="notifyBefore" style="width:auto"><option value="0">بلا</option><option value="10">10 دقائق</option><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option></select></div>
+    </div>
+    <div class="card">
+      <h2 class="sec">مواقيت هذا الشهر</h2>
+      <div style="overflow-x:auto"><table class="tbl" id="monthTable"></table></div>
+    </div>
+  </section>
+  <!-- NASHEED -->
+  <section class="screen" id="screen-nasheed">
+    <div class="card">
+      <h2 class="sec">مكتبة الأناشيد</h2>
+      <div class="tabs" id="nasheedTabs"></div>
+      <div id="nasheedList"></div>
+      <button class="btn gold" id="btnAddNasheed">＋ رفع نشيد من جهازك</button>
+      <p class="muted" style="margin-top:8px">استخدم ملفات صوتية مرخّصة أو ملكك أنت حق استخدامها. الأناشيد تعمل في الخلفية داخل التطبيق.</p>
+    </div>
+    <div class="player" id="player" style="display:none">
+      <button id="plPrev"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 5v14L8 12l10-7zM6 5v14"/></svg></button>
+      <button id="plPlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" id="plPlayIcon"><path d="M7 5v14l12-7z"/></svg></button>
+      <button id="plNext"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 5v14l10-7L6 5zM18 5v14"/></svg></button>
+      <div class="np"><div class="n1" id="plName">—</div><div class="n2" id="plCat"></div></div>
+      <button id="plFav"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21s-7-4.6-9.5-9C.6 8.6 2.7 5 6 5c2 0 3.4 1 4 2.2C10.6 6 12 5 14 5c3.3 0 5.4 3.6 3.5 7-2.5 4.4-9.5 9-9.5 9z" id="favPath"/></svg></button>
+      <button id="plRepeat"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M17 2l4 4-4 4M3 11v-1a4 4 0 014-4h14M7 22l-4-4 4-4m14-3v1a4 4 0 01-4 4H3"/></svg></button>
+    </div>
+  </section>
+  <!-- CALENDAR -->
+  <section class="screen" id="screen-calendar">
+    <div class="card">
+      <div class="month-head">
+        <button class="btn small ghost" id="calPrev">‹</button>
+        <div class="mname" id="calMonthName"></div>
+        <button class="btn small ghost" id="calNext">›</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <p class="muted" style="margin-top:8px">التواريخ الهجرية وفق تقويم أم القرى وقابلة للتعديل حسب رؤية الهلال المحلي.</p>
+    </div>
+    <div class="card">
+      <h2 class="sec">المناسبات الإسلامية <span id="calYearLbl"></span></h2>
+      <div id="calEvents"></div>
+      <p class="muted">التواريخ تقديرية وحسب الرؤية؛ عدّلها من الزر إن اختلفت.</p>
+      <button class="btn small ghost" id="btnEditEvents" style="margin-top:8px">تعديل تواريخ المناسبات</button>
+    </div>
+    <div class="card">
+      <h2 class="sec">قسم رمضان المبارك</h2>
+      <button class="btn gold" id="btnRamadan">فتح قسم رمضان</button>
+    </div>
+  </section>
+  <!-- MORE -->
+  <section class="screen" id="screen-more">
+    <div class="card">
+      <h2 class="sec">المزيد</h2>
+      <div class="moregrid">
+        <button data-tool="world"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>الساعة العالمية</button>
+        <button data-tool="stopwatch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg>ساعة الإيقاف</button>
+        <button data-tool="timer"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>المؤقت</button>
+        <button data-tool="tasbih"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="4" r="1.5"/><circle cx="12" cy="20" r="1.5"/><circle cx="4" cy="12" r="1.5"/><circle cx="20" cy="12" r="1.5"/></svg>السبحة</button>
+        <button data-tool="athkar"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3l2.2 4.8L19 9l-4 3 .9 5.2L12 14.6 8.1 17.2 9 12 5 9l4.8-1.2z"/></svg>الأذكار</button>
+        <button data-tool="hifz"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2a3 3 0 00-3 3v6a3 3 0 006 0V5a3 3 0 00-3-3z"/><path d="M19 10v1a7 7 0 01-14 0v-1M12 18v4"/></svg>حفظ القرآن</button><button data-tool="quran"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg>القرآن</button>
+        <button data-tool="library"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 4h6v16H4zM14 4h6v16h-6z"/><path d="M7 8h.01M17 8h.01"/></svg>المكتبة</button>
+        <button data-tool="settings"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 00-2-1.2L14.2 3h-4L10 5.7a7 7 0 00-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 005.5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 002 1.2l.2 2.7h4l.2-2.7a7 7 0 002-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg>الإعدادات</button>
+      </div>
+    </div>
+  </section>
+</div>
+<nav class="bottom" id="nav">
+  <button data-go="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
+  <button data-go="alarms"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M5 3L3 5m16-2l2 2"/></svg><span>المنبه</span></button>
+  <button data-go="prayer"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3c3 2 4 4 4 6H8c0-2 1-4 4-6zM6 21v-8h12v8M3 21h18"/></svg><span>الصلاة</span></button>
+  <button data-go="nasheed"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>الأناشيد</span></button>
+  <button data-go="calendar"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></svg><span>التقويم</span></button>
+  <button data-go="more"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg><span>المزيد</span></button>
+</nav>
+<div class="ring" id="ringOverlay">
+  <div class="time" id="ringTime"></div>
+  <div class="lbl" id="ringLabel"></div>
+  <div class="acts">
+    <button class="btn gold" id="ringStop">إيقاف</button>
+    <button class="btn ghost" id="ringSnooze" style="color:#fff;border-color:#fff">غفوة</button>
+  </div>
+</div>
+<div class="overlay" id="sheetOverlay"><div class="sheet" id="sheetContent"></div></div>
+<div class="toast" id="toast"></div>
+<audio id="playerAudio"></audio>
+<script>
+"use strict";
+/* ---------- STATE ---------- */
+const DZ=[[1,"أدرار",[["أدرار",27.9763,-0.4842],["أقبلي",26.7057,1.3448],["أولاد أحمد تيمى",27.9766,-0.204],["أولف",26.9711,1.0595],["السبع",28.2112,-0.1863],["ان زغمير",25.8712,-6.2522],["بودة",27.9779,-0.4533],["تأماست",27.4257,-0.2808],["تامنطيت",27.7646,-0.2722],["تسابيت",28.3534,-0.2255],["تــيـــت",26.9368,1.4818],["تيمقتن",27.0222,1.0255],["رڨان",25.4776,-4.3665],["زاوية كنتة",27.2294,-0.2203],["سالى",26.737,-2.8517],["فنوغيل",27.6489,-0.3156]]],[2,"الشلف",[["أبو الحسن",36.4079,1.1185],["أم الذروع",36.2035,1.3461],["أولاد بن عبد القادر",35.967,1.192],["أولاد عباس",36.214,1.4578],["أولاد فارس",36.2302,1.0951],["الأبيض مجاجة",36.2683,1.3326],["الحجاج",35.6908,1.539],["الزبوجة",36.3911,1.3908],["الشطية",36.1783,1.1791],["الشلف",36.1691,1.2839],["الظهرة",36.2551,0.8432],["الكريمية",36.0774,1.5112],["المرصى",36.26,0.7225],["الهرنفة",36.2439,1.044],["بريرة",36.4476,1.5221],["بنايرية",36.385,1.3151],["بني بوعتاب",35.9896,1.5589],["بني حواء",36.4938,1.5199],["بني راشد",36.293,1.4611],["بوزغاية",36.3604,1.1872],["بوقدير",36.0618,1.1083],["تاجنة",36.3241,1.1304],["تاوقريت",36.2461,0.8993],["تلعصة",36.4266,1.0791],["تنس",36.5083,1.2427],["حرشون",36.1185,1.4187],["سنجاس",36.0397,1.2714],["سيدي عبد الرحمان",36.4237,1.0492],["سيدي عكاشة",36.4358,1.2555],["صبحة",36.1085,1.1017],["عين مران",36.1626,0.9651],["مصدق",36.3521,1.0004],["واد الفضة",36.1995,1.4673],["واد سلي",36.0807,1.1443],["واد ڨوسين",36.495,1.3929]]],[3,"الأغواط",[["الأغواط",33.794,2.8369],["الخنق",33.7441,2.7842],["العسافية",33.827,2.9816],["الهوارية",37.0506,10.9905],["بن ناصر بن شهرة",33.7523,2.9939],["تاجرونة",33.5036,2.0925],["تاجموت",33.8376,2.5235],["حاسي الرمل",32.9413,3.2443],["حاسي دلاعة",33.4154,3.541],["سيدي مخلوف",34.1276,3.006],["عــيــن مـــاضــي",33.7955,2.2925],["قصر الحيران",33.7855,3.1194]]],[4,"أم البواقي",[["أم البواقي",35.8726,7.083],["أولاد حملة",36.0811,6.3334],["أولاد زواي",35.8557,6.3821],["أولاد ڨاسم",36.0329,6.6595],["البلالة",35.6661,7.7838],["الجازيـــــــة",35.6635,7.5031],["الحرملية",35.9257,6.6177],["الراحية",35.7167,7.6579],["الزرڨ",35.8726,7.118],["الضلعة",35.4611,7.538],["العامرية",36.1102,6.9026],["الفجوج بوغرارة سعودى",35.7094,6.8163],["بئر الشهداء",35.9007,6.1754],["بحير الشرڨي",35.7938,7.7133],["بريش",35.9156,7.3677],["سوق نعمان",35.9392,6.2584],["سيقوس",36.1085,6.6037],["عين البيضاء",35.7948,7.3339],["عين الديس",35.8101,7.2889],["عين الزيتون",35.6842,6.931],["عين بابوش",35.9402,7.1751],["عين فكرون",35.9746,6.852],["عين كرشة",35.9276,6.6811],["عين مليلة",36.0261,6.4239],["فكرينة",35.6639,7.291],["قصر صباحي",36.0821,7.2502],["مسكيانة",35.6297,7.6524],["هنشير تومغني",35.9372,6.732],["وادي نيني",35.5717,7.3378]]],[5,"باتنة",[["أولاد سلام",35.8457,5.7277],["أولاد سي سليمان",35.5671,5.5505],["أولاد عوف",35.474,5.7172],["أولاد فاضل",35.5553,6.5402],["إينوغيسن",35.2771,6.4629],["اريس",35.3105,6.2008],["الاربعاء",36.5787,3.1033],["الحاسي",35.7805,5.8788],["الرحبات",35.7258,5.5572],["الشمرة",35.6301,6.4748],["القصبات",35.6198,5.3394],["المعذر",35.6393,6.3042],["ايشمول",35.306,6.4187],["باتنة",35.5784,6.1083],["بــومقر",35.4974,5.5073],["بنى فضالة الحقانية",35.3791,5.9301],["بوزينة",35.2758,5.978],["بولهيلات",35.7375,6.589],["بومية",35.7041,6.3964],["تازولت",35.4704,6.1695],["تاكسلانت",35.5635,5.7388],["تالخمت",35.7229,5.7071],["تكوت",35.1533,6.2237],["تيغانمين",35.1858,6.2291],["تيغرغار",35.0766,5.8213],["تيمقاد",35.5269,6.3713],["جرمة",35.6854,6.2268],["حيدوسة",35.5286,5.7812],["رأس العيون",35.6548,5.5341],["زانة البيضاء",35.7947,5.9552],["سريانة",35.7162,6.1271],["سفيان",35.4281,5.5187],["شير",35.2188,6.0617],["عين التوتة",35.364,5.7541],["عين جاسر",35.8311,5.9331],["عين ياقوت",35.7864,6.2679],["عيون العصافير",35.5468,6.271],["غسيرة",35.063,6.1563],["فسديس",35.6179,6.1697],["فم الطوب",35.3868,6.4478],["قصر بلازمة",35.7287,5.8248],["قيقبة",35.7408,5.5353],["كيمل",34.9992,6.2209],["لازرو",35.8043,6.2002],["لمسان",35.6385,5.7283],["مروانة",35.6418,5.8173],["معافة",35.277,5.8156],["منعة",35.1373,5.9981],["نية العابد",35.2869,6.1926],["نڨاوس",35.5526,5.519],["واد الشعبة",35.5243,6.012],["واد الماء",35.6696,5.9529],["وادي الطاقة",35.4186,6.2379]]],[6,"بجاية",[["آدكار",36.7344,4.542],["آيت أرزين",36.3867,4.4646],["آيت سماعيل",36.5543,5.1892],["آيث جليل",36.5627,4.7644],["أقبو",36.4583,4.464],["أوزلاقن",36.5474,4.5075],["أوقاس",36.6196,5.2038],["إغرم",36.4765,4.3925],["إغيل على",36.2905,4.4345],["افناين الماثن",36.6673,4.748],["اكفادو",36.658,4.5748],["القصر",36.7187,4.7678],["امالو",36.4781,4.5675],["اميزور",36.6429,4.868],["بجاية",36.7696,4.9385],["برباشة",36.5628,4.8862],["بنى كسيلة",36.8281,4.631],["بنى مليكش",36.4475,4.3847],["بني معوش",36.4881,4.721],["بوجليل",36.3224,4.3478],["بوحمزة",36.4393,4.5701],["بوخليفة",36.6368,5.0059],["تازمالت",36.3981,4.3892],["تاسقريوت",36.5566,5.2238],["تامريجت",36.5729,5.3775],["تامقرة",36.3916,4.5814],["تاوريرت اغيل",36.7329,4.6709],["توجة",36.7862,4.721],["تيزى نبربر",36.5899,5.1307],["تيشي",36.6203,5.0945],["تيفرة",36.6627,4.6506],["تيمزريت",36.6161,4.7342],["تينبذار",36.6334,4.6645],["ثالة حمزة",36.6905,4.9432],["خراطة",36.4719,5.2047],["درقينة",36.5537,5.3057],["ذراع القايد",36.4406,5.1683],["سمعون",36.6163,4.8029],["سوق أوفلة",36.588,4.5992],["سيدي عياد",36.6096,4.6957],["سيدي عيش",36.6223,4.6793],["شلاطة",36.508,4.4892],["شميني",36.5928,4.5602],["صدوق",36.5368,4.6409],["طيبان",36.6132,4.6361],["فرعون",36.5654,4.8418],["كنديرة",36.5568,4.9484],["لفلاى",36.598,4.6442],["مسيسنة",36.5647,4.6922],["ملبو",36.6217,5.3511],["وادي غير",36.7149,4.9086],["ﺳﻮق اﻻﺛﻨﻴﻦ",36.615,5.2778]]],[7,"بسكرة",[["أورلال",34.5634,5.3749],["أوماش",34.5863,5.5181],["الحاجب",34.7968,5.4552],["الحوش",34.5603,5.8852],["الغروس",34.7175,5.0904],["الفيض",34.499,6.1925],["برج بن عزوز",34.7282,5.282],["بسكرة",34.8515,5.6546],["بوشقرون",34.7379,5.417],["خنڨة سيدي ناجي",34.7845,6.6327],["زريبة الوادي",34.6835,6.3749],["سيدي عقبة",34.7765,5.8344],["شتمة",34.8655,5.7729],["طولقة",34.8941,4.9484],["عين الناقة",34.6508,6.0189],["فوغالة",34.7598,5.2212],["لشانة",34.7379,5.3672],["لواء",34.5726,5.2247],["مخادمة",34.5637,5.3092],["مزيرعة",34.8853,6.006],["مشونش",34.9064,5.8993],["مليلي",34.5782,5.4618]]],[8,"بشار",[["العبادلة",31.0175,-2.7615],["القنادسة",31.5571,-2.4382],["بشار",31.5965,-2.4145],["بني ونيف",32.0513,-1.2519],["بوكايس",31.923,-2.4714],["تبلبالة",28.9736,-5.9958],["تــــاغـيــث",30.9151,-2.0472],["عرق فراج",31.0836,-2.8631],["لحمر",31.9312,-2.2682],["مريجة",31.5494,-2.9558],["مشرع ھوارى بومدين",30.9318,-2.7412],["موغل",32.022,-2.2227]]],[9,"البليدة",[["أولاد سلامة",36.5141,3.0706],["الاربعاء",36.5787,3.1033],["البليدة‎",36.4803,2.7659],["الشبلي",36.5686,2.9433],["الشريعة",36.4255,2.8286],["الشفة",36.4444,2.6691],["العفرون",36.4461,2.5383],["اولاد يعيش",36.4852,2.8326],["بني تامو",36.5401,2.773],["بني خليل",36.596,2.7839],["بني مراد",36.5328,2.8199],["بوعرفة",36.4152,2.7285],["بوعينان",36.5155,2.9218],["بوفاريك",36.574,2.8478],["بوڨرة",36.4937,2.9732],["جبابرة",36.5804,3.2253],["حمام ملوان",36.4361,2.8605],["صوحان",36.5263,3.1706],["صومعة",36.507,2.8509],["عين الرمانة",36.3876,2.5722],["مفتاح",36.6238,3.1712],["موزاية",36.505,2.614],["واد العلايڨ",36.5503,2.7026],["واد جر",36.4224,2.4658],["ڨرواو",36.502,2.8149]]],[10,"البويرة",[["آث منصور",36.2992,4.2484],["آيت لعزيز",36.4453,3.8485],["أعمر",36.5022,3.7122],["أغبالو",36.426,4.2679],["أولاد راشد",36.202,3.9322],["أھل القصر",36.2426,3.9606],["احنيف",36.2633,4.0688],["الأخضرية",36.5613,3.5174],["الأصنام",36.371,3.8942],["البويرة",36.3728,3.835],["الجباحية",36.4603,3.6521],["الحاكمية",36.0907,3.7267],["الحجرة الزرقاء",35.9465,3.6906],["الخبوزية",36.3091,3.5599],["الدشمية",36.1366,3.5034],["الروراوة",36.2168,3.5493],["الشرفاء",36.3782,4.3082],["الصهاريج",36.4311,4.1825],["العجيبة",36.3723,4.0139],["المعمورة",35.9979,3.5255],["المقراني",36.425,3.5342],["الھاشمية",36.2227,3.7198],["بئر غبالو",36.2685,3.5074],["برج أوخريص",36.0928,3.8468],["بشلول",36.3745,3.9607],["بودربالة",36.5663,3.4137],["بوكرام",36.5179,3.2988],["تاغزوت",36.4161,3.9036],["تاڨديت",35.9535,3.797],["حيزر",36.4069,3.9487],["ديــرة",36.0039,3.5835],["ريدان",36.0702,3.3998],["زبربر",36.4733,3.446],["سور الغزلان",36.1695,3.5565],["سوق الخميس",36.3942,3.555],["عين الترك",36.4049,3.7447],["عين الحجر",36.3598,3.7161],["عين العلوي",36.3067,3.6861],["عين بسام",36.3364,3.5563],["قادرية",36.5253,3.5964],["قرومة",36.4678,3.3604],["مسدور",36.0723,3.924],["مشدا الله",36.3633,4.1872],["معالة",36.4946,3.488],["وادى البردي",36.2573,3.8547]]],[11,"تمنراست",[["أبلسة",21.9847,2.2078],["إدلس",23.8175,5.925],["ان أمقل",24.9099,1.219],["تاظروك",23.4241,6.2425],["تمنراست",22.2708,4.5541]]],[12,"تبسة",[["أم على",35.0116,8.2926],["الحمامات",35.4519,7.9239],["الحويجبات",35.2928,8.2746],["العقلة",35.1833,7.4579],["العوينات",35.8686,7.8693],["الــشــريــعـة",35.2679,7.7356],["الكويف",35.4996,8.3115],["الماء الأبيض",35.2066,8.151],["المريج",35.7936,8.2175],["المزرعة",35.4117,8.1105],["الونزة",35.9421,8.1089],["بجن",35.3487,7.4696],["بــئــر مــقـدم",35.3705,7.8005],["بكارية",35.3667,8.2412],["بوخضرة",35.749,8.0268],["بولحاف الدير",35.4117,8.1105],["بٔير الذھب",35.4117,8.1105],["تبسة",35.4117,8.0755],["ثليجان",35.1185,7.7598],["سطح قنطيس",34.9952,7.2928],["صفصاف الوسرة",34.9571,8.1988],["عين الزرقاء",35.6333,8.2579],["قوريقر",35.1833,7.4579],["مرسط",35.6695,8.0016]]],[13,"تلمسان",[["أولاد رياح",34.9615,-1.5021],["أولاد ميمون",34.9018,-1.0442],["الحناية",34.949,-1.3867],["الرمشي",35.055,-1.4636],["السواني",34.9185,-1.9224],["العزايل",34.896,-1.3151],["الغزوات",35.0934,-1.8721],["الفحول",35.1167,-1.2971],["المنصورة",34.8704,-1.3893],["باب العسة",34.9655,-2.0399],["برج عريمة",35.0819,-1.5646],["بن سكران",35.0746,-1.2363],["بنى سنوس",34.6593,-1.5616],["بني بهدل",34.7114,-1.5174],["بني بوسعيد",34.6491,-1.7621],["بني مستار",34.864,-1.4356],["بني مستار",34.864,-1.4356],["بوحلو",34.7787,-1.585],["تلمسان",34.8959,-1.3501],["تونان",35.0438,-1.9086],["تيانت",35.0491,-1.8585],["تيرني بني هديل",34.7966,-1.3624],["جبالة",34.9775,-1.8941],["حمام بوغرارة",34.8905,-1.6556],["دار يغمراسن",34.896,-1.3151],["زناتة",34.9849,-1.476],["سبدو",34.6392,-1.3469],["سبعة شيوخ",35.1564,-1.3705],["سوق الثلاثاء",35.0195,-2.0214],["سوق الخميس",35.1732,-1.5607],["سيدي العبدلي",35.0652,-1.1432],["سيدي مجاهد",34.7757,-1.6427],["شتوان",34.9175,-1.3165],["صبرة",34.8256,-1.5368],["عمير",34.896,-1.3151],["عين الكبيرة",35.0317,-1.6861],["عين تالوت",34.9239,-0.9667],["عين غرابة",34.7147,-1.4039],["عين فتاح",36.0036,0.3171],["عين فزّة",34.8794,-1.2421],["عين نحالة",35.0274,-0.9359],["عين يوسف",35.0484,-1.3841],["فلاوسن",35.0137,-1.6538],["مرسى بن مھيدي",35.0791,-2.2136],["مسيردة الفواقة",35.0143,-2.0732],["مغنية",34.8482,-1.7802],["ندرومة",35.0141,-1.7698],["هنين",35.1801,-1.6577],["وادى الشولى",34.8667,-1.1421]]],[14,"تيارت",[["السبت",35.36,1.3916],["الفايجة",35.36,1.3916],["المھدية",35.4313,1.7415],["اولاد جراد",35.36,1.3916],["بوشقيف",35.3544,1.5036],["تاخمرت",35.1048,0.6649],["تاقدمت",35.3355,1.2244],["توسنينة",35.114,1.2659],["تيارت‎",35.36,1.3216],["تيدة",35.5832,1.2632],["جيلالي بن عمار",35.4443,0.8476],["دحموني",35.4166,1.4674],["رحوية",35.5309,1.0131],["سبعين",35.4574,1.5985],["سوقر",35.1812,1.4648],["سيدي بختي",35.2393,0.9755],["سيدي حسني",35.4697,1.5114],["سيدي عبد الغنى",35.2356,1.6199],["سيدي عبدالرحمان",34.7996,1.1235],["سيدي علي ملال",35.5635,1.22],["شحيمة",34.8975,1.2948],["عين الحديد",35.0605,0.8713],["عين الذهب",34.8471,1.5309],["عين زاريت",35.352,1.6573],["عين كرمس",34.9298,1.001],["فرندة",35.0626,1.0404],["قرطوفة",35.393,1.2463],["مادنة",35.36,1.3916],["مدروسة",35.1752,1.1979],["مدريسة",34.895,1.2316],["مشرع الصفاء",35.36,1.3916],["مغيلة",35.3633,1.325],["ملاكو",35.2515,1.2273],["ملاكو",35.2515,1.2273],["نعيمة",35.0926,1.473],["وادى ليلى",35.5119,1.2583]]],[15,"تيزي وزو",[["آجر",36.6732,4.4982],["آقنى قغران",36.5043,4.088],["آيت أومالو",36.6546,4.1929],["آيت بومھدى",36.4882,4.1571],["آيت شفعة",36.8274,4.4618],["آيت عيسى ميمون",36.7514,4.082],["أبودرارن",36.5115,4.1786],["أبي يوسف",36.5247,4.3011],["أزفون",36.8702,4.3179],["أسي يوسف",36.5028,3.9917],["أغريب",36.8198,4.2727],["أقبيل",36.5045,4.2789],["أقرو",36.8097,4.4087],["أيت أقواشة",36.6199,4.2121],["أيت بوعدو",36.5075,4.0216],["أيت تودرت",36.5308,4.1318],["أيت خليلي",36.6761,4.2388],["أيت زمنزر",36.6378,4.0034],["أيت محمود",36.6099,4.0829],["أيت يحي",36.5984,4.2845],["أيت يحي موسى",36.6423,3.8041],["إرجن",36.6675,4.1061],["إفليسن",36.8728,4.1818],["إليلتن",36.5107,4.3705],["إمسوحال",36.5781,4.3631],["إيفرحونن",36.5212,4.3082],["إيلولة أمالو",36.5648,4.3744],["اعكورن",36.7371,4.3947],["الأربعاء نايت إيراثن",36.637,4.1449],["المعاتقة",36.6104,3.9322],["ايفيغاء",36.6656,4.3827],["بنى زيكى",36.5578,4.4701],["بني دوالة",36.6235,4.0457],["بني عيسي",36.6548,4.0545],["بني يني",36.5781,4.1617],["بوجيمة",36.8046,4.1194],["بوزقن",36.6176,4.4228],["بوغني",36.5146,3.9],["بونوح",36.4936,3.9006],["تادمايت",36.7209,3.8253],["ترمتين",36.6686,3.9267],["تقزيرت",36.864,4.1021],["تيزي راشد",36.6869,4.1508],["تيزي غنيف",36.5903,3.7422],["تيزي نثلاثة",36.5614,4.0111],["تيزي وزو",36.7002,4.0059],["تيميزارت",36.7971,4.1694],["ذراع الميزان",36.547,3.7378],["ذراع بن خدة",36.7218,3.9216],["زكري",36.7846,4.5093],["سوق الإثنين",36.6035,3.9315],["سيدي نعمان",36.7772,3.9208],["صوامع",36.67,4.2847],["عزازقة",36.7423,4.3002],["عين الحمام",36.5726,4.2468],["عين الزاوية",36.5764,3.8364],["فريحة",36.761,4.1821],["فريقات",36.4984,3.8442],["ماكودة",36.7937,4.0163],["مزرانة",36.8632,4.0352],["مشطراس",36.5544,3.981],["مقلع",36.6755,4.197],["مكيرة",36.6308,3.7427],["واسيف",36.5181,4.1781],["واضية",36.5677,4.0786],["واقنون",36.7576,4.1374],["يطافن",36.5077,4.2053]]],[16,"الجزائر",[["أولاد الشبل",36.6083,2.9738],["أولاد فايت",36.7251,2.9079],["الآبيار",36.7672,3.0119],["الجزائر الوسطى",36.7682,3.0404],["الحراش",36.7121,3.1218],["الحمامات",36.8024,2.956],["الدار البيضاء",36.7024,3.1767],["الرايس حميدو",36.8077,2.9921],["الرغاية",36.7538,3.3122],["السحاولة",36.6867,3.0057],["العاشور",36.727,2.953],["القبة",36.7241,3.0598],["القصبة",36.7847,3.0505],["الكليتوس",36.6682,3.1306],["المحمدية",36.7353,3.136],["المدنية",36.7423,3.0605],["المرادية",36.749,3.0384],["المرسى",36.8081,3.2263],["المقرية",36.7305,3.1027],["بئر توتة",36.6425,2.9746],["بئر خادم",36.7146,3.0311],["باب الزوار",36.7228,3.1689],["باب الواد",36.7918,3.0445],["بابا حسن",36.696,2.9591],["باش جراح",36.7231,3.0941],["براقي",36.6701,3.0635],["برج البحري",36.788,3.2322],["برج الكيفان",36.7534,3.1868],["بلوزداد",36.7505,3.0639],["بن عكنون",36.7572,2.9946],["بني مسوس",36.7845,2.9592],["بوروبة",36.7167,3.0955],["بوزريعة",36.7891,2.9939],["بولوغين",36.8039,3.0296],["بير مراد رايس",36.7303,3.0257],["تسالة المرجة",36.6278,2.8849],["جسر قسنطينة",36.6928,3.0611],["حسين داي",36.7403,3.0914],["حيدرة",36.7408,3.0079],["خرايسية",36.6691,2.964],["دالي ابراهيم",36.7567,2.9624],["درارية",36.7133,2.9678],["دويرة",36.6682,2.898],["رحمانية",36.6806,2.8805],["رويبة",36.7376,3.2492],["زرالدة",36.6996,2.805],["سطاوالي",36.7427,2.8373],["سويدانية",36.7112,2.8684],["سيدي امحمد",36.7593,3.0468],["سيدي موسى",36.6163,3.0683],["شراقة",36.7596,2.8933],["عين بنيان",36.7941,2.91],["عين طاية",36.7881,3.2743],["محالمة",36.6722,2.8159],["هراوة",36.7726,3.3007],["وادي سمار",36.7099,3.1596],["وادي قريش",36.785,3.0244]]],[17,"الجلفة",[["الإدريسية",34.4516,2.5096],["الجلفة",34.6741,3.2504],["الدويس",34.3739,2.6979],["الزعفران",34.8541,2.8442],["الشارف",34.6196,2.7922],["القديد",34.6469,2.6057],["المليليحة",34.7546,3.4761],["بن يعقوب",34.4667,2.7746],["تعضميت",34.2833,2.9746],["حاسي العش",35.154,3.2426],["حاسي بحبح",35.0764,2.9959],["دار الشيوخ",34.8947,3.4692],["زكار",34.4306,3.3213],["سيدي بايزيد",35.0583,3.4259],["عين الابل",34.354,3.2157],["عين الشهداء",34.2422,2.5106],["عين معبد",34.806,3.1152],["مجبرة",34.504,3.4597]]],[18,"جيجل",[["أولاد عسكر",36.6455,6.011],["إراڨن",36.7963,5.7505],["الامير عبد القادر",36.7558,5.7786],["الجمعة بني حبيبي",36.8099,6.105],["السطارة",36.7184,6.3245],["الشحنة",36.6773,5.9446],["الشقفة",36.7729,5.9468],["الطاهير",36.7776,5.8349],["العنصر",36.7983,6.1524],["العوانة",36.7384,5.5576],["القنار",36.8243,5.9558],["الميلية",36.7469,6.2451],["اولاد يحيى",36.7223,6.1822],["برج الطهر",36.7485,6.0249],["بني بلعيد",36.8774,6.1179],["بودريعة بن ياجيس",36.5903,5.6954],["بوراوي بلهادف",36.698,6.0969],["تاكسنة",36.6703,5.6988],["جيجل",36.7963,5.7155],["جيملة",36.5827,5.8287],["زيامة منصورية",36.6502,5.4284],["سلمى بن زيادة",36.6505,5.5628],["سيدي عبد العزيز",36.8535,6.0439],["سيدي معروف",36.6373,6.2617],["غبالة",36.6291,6.3831],["قاوس",36.759,5.7314],["وجانة",36.675,5.8128],["ولاد رابح",36.5974,6.1619]]],[19,"سطيف",[["آيت تيزي",36.536,5.1052],["آيت نوال مزادة",36.5454,5.0548],["أولاد تبــان",35.7873,5.045],["أولاد سي أحمد",35.9075,5.1084],["أولاد صـابر",36.181,5.4739],["أولاد عدوان",36.3363,5.426],["إيث موحلي",36.5138,4.8582],["الأورسية",36.2707,5.3148],["البلاعة",36.2217,5.7975],["التلة",35.9638,5.6441],["الدهامشة",36.3787,5.5425],["الرصفة",35.7791,5.1827],["العلمة",36.1657,5.6201],["القلتة الزرقاء",36.2047,5.6013],["الولجـة",36.0876,5.8495],["بئر العرش",36.1012,5.744],["بئر حدادة",35.9625,5.3954],["بابور",36.5019,5.3675],["بازر الصخرة",36.0795,5.6141],["بني حسين",36.2591,5.0521],["بني شبانة",36.4681,4.842],["بني عزيز",36.4732,5.5736],["بني فودة",36.277,5.4988],["بني ورتيلان",36.4308,4.7428],["بوسلام",36.4938,4.937],["بوطالب",35.6858,5.1807],["بوعنداس",36.5042,5.0699],["بوقاعـة",36.3394,5.0449],["بيضاء برج",35.8379,5.5997],["تاشودة",36.267,5.6616],["تالة إيفاسن",35.9638,5.6441],["تيزي نبشار",36.4317,5.2875],["جميلـة",36.347,5.6877],["حربيل",36.3471,4.8498],["حــامة",35.6877,5.3125],["حمام قرقور",36.3463,4.9326],["حمــام السخنة",35.9499,5.6908],["ذراع قبيلة",36.422,4.9357],["سرج الغول",36.4752,5.5169],["سطيف‎",36.1905,5.3502],["صـالح باي",35.8237,5.2649],["طاية",35.9253,5.8147],["عموشة",36.3748,5.3447],["عين أرنـات",36.1757,5.173],["عين أزال",35.8196,5.4648],["عين الروى",36.321,5.1292],["عين السبت",36.4924,5.6494],["عين الكبيرة",36.3774,5.4504],["عين عباسـة",36.3045,5.1522],["عين لحجـر",35.9602,5.4199],["عين لڨراج",36.4102,4.7999],["عين ولمان",35.9239,5.2415],["قجــال",36.0808,5.4236],["قصرالأبطال",35.9762,5.149],["قلال",36.0365,5.221],["مزلوق",36.105,5.2373],["معـاويـة",36.3748,5.6402],["موكلان",36.4012,5.0267],["واد البارد",36.4982,5.368],["ڨنزات",36.3358,4.7549]]],[20,"سعيدة",[["أولاد ابراھيم",34.9862,0.4697],["أولاد خالد",34.8419,0.1484],["العين السخونة",34.5044,0.8354],["تيرسين",34.9017,0.5495],["حساسنة",34.8248,0.3121],["دوى ثابت",34.8927,-0.0842],["سعيدة",34.8419,0.1133],["سيدي أحمد",34.55,0.2527],["سيدي بوبكر",35.0307,0.0453],["عين الحجر",34.7609,0.1333],["عين السلطان",34.9676,0.3012],["معمورة",34.6807,0.4906],["موالي العربي",34.6487,0.0046],["هونت",35.1193,-0.1492],["يدي عمر",35.0264,0.105],["يوب",34.9207,-0.2178]]],[21,"سكيكدة",[["أم الطوب",36.6889,6.5585],["أولاد حبابة",36.8778,6.9357],["أولاد عطية",35.5369,2.1428],["الحدايق",36.8244,6.8781],["الحروش",36.6548,6.8234],["الزيتونة",36.9889,6.4498],["السبت",36.66,7.0612],["الشرايع",37.003,6.4972],["الغدير",36.687,6.9731],["القل",37.0007,6.5377],["المرسى",37.0091,7.1168],["الولجة بو البلوط",36.739,6.3443],["بكوش لخضر",36.7012,7.2954],["بن عزوز",36.8649,7.2885],["بنى زيد",36.8167,6.4912],["بني بشير",36.7833,6.9246],["بني والبان",36.6283,6.6174],["بوشطاطة",36.7833,6.7912],["بين الويدان",36.8057,6.5481],["تمالوس",36.8367,6.6275],["جندل",36.7815,7.1618],["حمادي كرومة",36.8472,6.9209],["خنق مايوم",36.8778,6.9357],["رمضان جمال",36.7585,6.8745],["زردازة",36.8778,6.9357],["سكيكدة",36.8778,6.8657],["سيدي مزغيش",36.6779,6.711],["صالح بوالشعور",36.6997,6.8379],["عزابة",36.7431,7.0997],["عين بوزيان",36.6036,6.6794],["عين زويت",36.8887,6.7803],["عين شرشار",36.733,7.211],["عين قشرة",36.745,6.4237],["فلفلة",36.888,7.0083],["قنواع",37.0381,6.4002],["كركرة",36.9298,6.5761],["مجاز الدشيش",36.7047,6.7961],["وادي الزهور",36.922,6.304]]],[22,"سيدي بلعباس",[["ابن باديس",34.9261,-0.9757],["الحصيبة",34.6995,-0.7694],["الظاية",34.6752,-0.6323],["العمارنة",35.1,-0.6567],["بئر الحمام",34.4187,-0.5032],["بدر الدين المقراني",35.0098,-0.8548],["بلعربي",35.131,-0.517],["بن عشيبة شلية",34.9637,-0.617],["بوجبهة البرج",35.3519,-0.328],["بوخنفيس",35.046,-0.7594],["تاودموت",34.5881,-0.1211],["تسالة",35.2714,-0.8558],["تغاليمت",34.8852,-0.563],["تفسور",34.6926,-0.2074],["تلاغ",34.8037,-0.6044],["تلموني",35.1832,-0.5905],["تنيرة",35.0064,-0.5771],["حاسي دحو",35.1089,-0.5964],["حاسي زهانة",35.0252,-0.8965],["رأس الماء",34.5039,-0.8212],["رجم دموش",34.427,-0.8186],["زروالة",35.243,-0.5271],["سفيزف",35.2442,-0.3162],["سهالة الثورة",35.2241,-0.9296],["سيدي ابراهيم",35.2591,-0.5992],["سيدي بلعباس",35.2063,-0.7002],["سيدي حمادوش",35.3115,-0.5886],["سيدي خالد",35.1201,-0.7417],["سيدي دحو",35.1172,-0.9151],["سيدي شعيب",34.5928,-0.5556],["سيدي علي بن يوب",34.9489,-0.7942],["سيدي علي بوسيدي",35.1041,-0.8716],["سيدي لحسن",35.1926,-0.8113],["سيدي يعقوب",35.1557,-0.8069],["شطوان بلايلة",34.9501,-0.8453],["طابية",35.0182,-0.7787],["عين البرد",35.3829,-0.5661],["عين التريد",35.2847,-0.6782],["عين تندامين",34.6891,-0.7246],["عين عدان",35.3303,-0.2661],["عين قادة",35.1369,-0.8608],["لمطار",35.0593,-0.8358],["مرحوم",34.4457,-0.2038],["مرين",34.7806,-0.4549],["مزاورو",34.8344,-0.7951],["مسيد",35.139,-0.2526],["مصطفى بن ابراهيم",35.1721,-0.4142],["مكدرة",35.4412,-0.4348],["مولاي سليسن",34.8214,-0.7698],["واد السبع",34.5904,-0.7172],["واد تاوريرة",34.8025,-0.3307],["واد سفيون",35.0664,-0.3616]]],[23,"عنابة",[["البوني",36.8404,7.6382],["التريعات",36.9335,7.3342],["الحجار",36.7742,7.6265],["الشرفة",36.7218,7.5027],["العلمة",36.7096,7.3636],["برحال",36.8106,7.4171],["سرايدي",36.9466,7.5518],["سيدي عمار",36.808,7.5912],["شطايبي",37.0131,7.3259],["عنابة",36.9184,7.6752],["عين الباردة",36.6719,7.5183],["وادي العنب",36.9362,7.422]]],[24,"قالمة",[["الدهوارة",36.351,7.7284],["الركنية",36.5448,7.2243],["الفجوج",36.5093,7.3712],["برج صباط",36.402,7.0383],["بلخير",36.4607,7.4686],["بن جراح",36.4324,7.3656],["بني مزلين",36.4813,7.5999],["بوحشانة",36.3062,7.5039],["بوحمدان",36.4608,7.0673],["بوشقوف",36.4698,7.7139],["بوعاتي محمود",36.5896,7.3207],["بومهرة أحمد",36.4588,7.5045],["تاملوكة",36.157,7.1315],["جبالة لخميسي",36.4643,7.5646],["حمام النبايل",36.324,7.6337],["حمام مسخوطين",36.46,7.2612],["خزارة",36.3706,7.5256],["راس العقبة",36.3735,7.2205],["سلاوة عنونة",36.3865,7.2469],["عين العربى",36.4569,7.4334],["عين بن بيضاء",36.6167,7.6912],["عين رقادة",36.2606,7.0638],["عين صندل",36.2432,7.5089],["عين مخلوف",36.2433,7.2424],["قالمة",36.4569,7.3984],["قلعة بوصبع",36.5487,7.4658],["مجاز الصفاء",36.4344,7.7744],["مجاز عمار",36.4453,7.3074],["نشماية",36.6112,7.5036],["هواري بومدين",36.4171,7.2737],["وادي الزناتي",36.3154,7.1469],["وادي الشحم",36.3814,7.7592],["وادي فراغة",36.5568,7.7081],["ھيليوبوليس",36.5051,7.4183]]],[25,"قسنطينة",[["أولاد رحمون",36.1816,6.5483],["إبن باديس",36.348,6.7097],["ابن زياد",36.3691,6.3523],["الخروب",36.2839,6.5156],["بني حميدان",36.5203,6.4732],["حامة بوزيان",36.4279,6.4871],["ديدوش مراد",36.464,6.5927],["زيغود يوسف",36.5298,6.5941],["عين سمارة",36.2947,6.4222],["عين عبيد",36.2465,6.798],["قسنطينة",36.3539,6.5074],["مسعود بوجريو",36.4464,6.3587]]],[26,"المدية",[["أولاد إبراهيم",36.2195,2.8815],["أولاد بوعشرة",36.0987,2.6346],["أولاد دايد",36.1013,2.9097],["البرواڨية",36.1528,2.8437],["الحمدانية",36.3465,2.7879],["الربعية",36.0224,3.076],["الزبيرية",36.0657,2.7869],["السواڨي",36.1115,3.1635],["العزيزية",36.3152,3.4549],["العمارية",36.3025,2.9356],["العيساوية",36.4109,3.1567],["القلب الكبير",36.2478,3.3417],["المدية",36.2838,2.7028],["بئر بن العابد",36.1906,3.3409],["بعطة",36.3721,3.0596],["بن شكاو",36.1913,2.7682],["بني سليمان",36.2181,3.2412],["بوسكن",36.1951,3.1349],["بوشراحيل",36.2736,3.135],["بوعيشون",36.1352,2.5704],["تابلاط",36.4231,3.2735],["تمزڨيدة",36.3207,2.6123],["تيزي المهدي",36.2131,2.7286],["ثلاثة الدوائر",35.9963,2.8732],["جواب",36.1117,3.3536],["حناشة",36.1693,2.5216],["خمس جوامع",36.1478,3.0539],["ذراع السمار",36.269,2.6258],["سدراية",36.2331,3.439],["سغوان",35.9969,2.8357],["سى المحجوب",36.1691,2.7173],["سيدي الربيع",36.2825,3.2951],["سيدي زهار",36.071,3.2657],["سيدي زيان",36.0275,3.171],["سيدي نعمان",36.2655,3.0136],["عوامري",36.2538,2.4799],["فج الحوضين",36.4677,3.2671],["مجبر",35.9563,2.7541],["مزغنة",36.3468,3.2758],["مغراوة",36.3822,3.4681],["ميهوب",36.3861,3.3691],["وادي حربيل",36.2398,2.5734],["وزرة",36.2615,2.8074]]],[27,"مستغانم",[["أوالد بوغالم",36.316,0.661],["أولاد مع اللّه",36.0072,0.587],["الحسيان",35.7531,0.1156],["بوقيراط",35.7513,0.2465],["تزقايت",36.0945,0.5438],["حاسي مماش",35.8606,0.0229],["حجاج",36.0964,0.3164],["خضراء",36.2539,0.5688],["خير الدين",35.9549,0.1016],["ستيدية",35.8287,-0.0144],["سوافلية",35.8616,0.3272],["سيدي بلعاتر",36.0268,0.2672],["سيدي علي",36.0969,0.3972],["سيدي لخضر",36.1634,0.4316],["سيرات",35.7806,0.1836],["صفصاف",35.8437,0.3698],["صور",36.0006,0.3357],["صيادة",35.9321,0.0895],["طواھيرية",35.8109,0.2054],["عبد المالك رمضان",36.1035,0.2672],["عشعاشة",36.2449,0.6236],["عين بودينار",36.0092,0.1825],["عين تادلس",35.994,0.2932],["عين سيدي شريف",35.8358,0.1163],["عين نويسي",35.8033,0.0398],["فرناكة",35.7605,-0.0328],["ماسرة",35.8389,0.1575],["مزغران",35.8844,0.0251],["مستغانم",35.9752,0.0449],["منصورة",35.8432,0.2286],["نقمارية",36.188,0.6166],["واد الخير",35.9499,0.3769]]],[28,"المسيلة",[["أولاد دراج",35.6715,4.629],["أولاد مـاضي",35.5248,4.4095],["أولاد منصور",35.732,4.2625],["الدهاهنة",35.7329,4.9668],["الصوامع",35.5173,4.5889],["المسيلة",35.7211,4.3786],["المعاريف",35.3605,4.1653],["المعاضيد",35.7973,4.6874],["اولاد عدي لقبالة",35.6765,4.7485],["برهوم",35.6352,4.9263],["بلعايبة",35.5683,5.1395],["بنى يلمان",35.946,3.9341],["بوطي السايح",35.6757,3.4629],["تارمونت",35.8174,4.1866],["حمـام الضلعة",35.9303,4.2005],["خطوطي سد الجير",35.6791,4.0558],["سيدي عيسى",35.8256,3.6556],["سيدي ھجرس",35.702,3.7978],["شلال",35.5134,4.2335],["عين الحجل",35.6185,3.683],["عين الخضراء",35.5456,4.8778],["مطارفة",35.6888,4.5064],["مقرة",35.6076,4.9763],["ونوغة",35.931,4.0416]]],[29,"معسكر",[["البرج",35.4528,0.3021],["الشرفة",35.3678,-0.2444],["العلايمية",35.6115,-0.2197],["الغمري",35.6205,0.2005],["القعدة",35.4685,-0.184],["القيطنة",35.3207,-0.2032],["الكرط",35.3162,0.0906],["المامونية",35.3611,0.1401],["المحمدية",35.5266,0.0687],["المناور",35.4797,0.4037],["الهاشم",35.3028,0.4834],["بنيان",35.0356,0.2307],["بوحنيفية",35.2512,-0.0494],["بوهني",35.4976,-0.0851],["تيزي",35.2512,0.0714],["تيغنيف",35.3521,0.3323],["حسين",35.3969,-0.0055],["خلوية",35.3991,0.2966],["رأس العين عميروش",35.5289,-0.2115],["زلماطة",35.2266,0.4752],["زھانة",35.4551,-0.412],["سجرارة",35.6138,0.3433],["سحايلية",35.4484,0.3818],["سيدي بوسعيد",35.2266,0.2966],["سيدي عبد الجبار",35.379,0.5246],["سيدي عبد المومن",35.5713,0.0522],["سيدي قادة",35.2692,0.3488],["سيڨ",35.4685,-0.184],["عقاز",35.502,-0.2664],["عوف",35.0334,0.3571],["عين فارس",35.417,0.2444],["عين فراح",35.3162,0.7828],["عين فراس",35.1255,-0.1511],["عين فكان",35.1615,-0.0027],["غروس",35.1323,0.401],["غريس",35.1839,0.162],["فرقيق",35.4685,0.1538],["فروحة",35.24,0.1263],["ماقضة",35.1076,0.2966],["ماوسة",35.314,0.2472],["مطمور",35.2624,0.2142],["مـعـسـكـر",35.3185,0.1511],["مقطع الدوز",35.5356,-0.0494],["نسموط",35.1862,0.3845],["واد الأبطال",35.3924,0.6894],["واد التاغية",35.0514,0.0879],["ڤرجوم",35.1143,0.0714]]],[30,"ورقلة",[["البرمة",31.5891,9.1791],["الرويسات",31.8694,5.3366],["حاسي بن عبد ﷲ",31.9603,5.4684],["حاسي مسعود",31.6148,6.0727],["سيدي خويلد",31.9137,5.419],["عين البيضاء",31.8717,5.3888],["نقوسة",32.0744,5.3091],["ورڨلة",31.8974,5.3421]]],[31,"وهران",[["أرزيو",35.8044,-0.3214],["ألبْرَيَ",35.5657,-0.5191],["السانية",35.5859,-0.618],["العنصر",35.6216,-0.8679],["الكرمة",35.5479,-0.5795],["المرسى الكبير",35.6751,-0.7196],["بئر الجير",35.6729,-0.5548],["بن فريحة",35.6283,-0.4202],["بوتليليس",35.5076,-0.9009],["بوسفر",35.6461,-0.8102],["بوفاطيس",35.6149,-0.412],["حاسي بن عقبة",35.664,-0.4669],["حاسي مفسوخ",35.7376,-0.3735],["حاسيْ بُونِيف",35.635,-0.4999],["سيدي الشحمي",35.5859,-0.5191],["سيدي بن يبقى",35.7643,-0.3955],["طفراوي",35.4182,-0.5273],["عين البية",35.751,-0.2829],["عين الكرمة",35.5836,-0.975],["عيْن التُرْكْ",35.6662,-0.7498],["مسرغين",35.5546,-0.7306],["مَرس ألحَجَاج",35.7198,-0.1675],["وادى تليلات",35.4853,-0.4504],["وهران",35.6372,-0.6482],["ڨديل",35.7175,-0.423],["ﺑﻃﻴﻭة",35.7398,-0.2609]]],[32,"البيض",[["الخيثر",34.0777,0.0742],["الشقيق",34.1027,1.2277],["الـبـيـض",33.6146,1.019],["الكاف الاحمر",33.7837,0.6317],["بريزينة",33.0317,1.2607],["بوعلام",33.6626,1.5353],["بوقطب",33.9775,0.0879],["توسمولين",33.5849,0.3076],["روقاصة",33.9525,0.9256],["ستيتين",33.6924,1.2222],["سيدي سليمان",33.7814,1.7303],["سيدي طيفور",33.6512,1.6837],["سيدي عامر",33.7015,1.4337],["غسول",33.3099,1.203],["كراكدة",33.2525,0.9586]]],[33,"إليزي",[["إلـيـزي",26.4361,8.4842],["إن أميناس",27.9677,9.5663],["برج عمر ادريس",28.0793,6.817],["دبداب",29.8978,9.4208]]],[34,"برج بوعريريج",[["آث سيذى پراهم.",36.1645,4.3341],["أولاد ابراھم",35.8067,5.0757],["أولاد دحمان",36.3018,3.4662],["إلماين",36.3018,4.7488],["الحرازة",36.0913,4.2242],["الحمادية",35.9157,4.7461],["الرابطة",35.8579,4.7488],["العش",35.8846,4.6829],["العشير",36.0025,4.6335],["العناصر",36.1357,4.4907],["القصور",35.9269,4.5978],["القلة",36.1977,4.6609],["المھير",36.0535,4.3835],["بئر قصد علي",36.0846,5.0345],["برج بوعريريج",36.0025,4.7653],["برج زمورة",36.2288,4.856],["برج غدير",35.8356,4.8889],["بليمور",35.9157,4.8807],["بن داود",36.0757,4.1721],["تاقلعيت",35.7064,4.9988],["تسمارت",36.2044,4.823],["تفرڨ",36.2531,4.7324],["تقصطر",35.9825,5.0812],["ثنية النصر",36.1667,4.6005],["جعافرة",36.2288,4.6637],["حسناوة",36.0891,4.7955],["خليل",36.1113,5.029],["رأس الوادي",35.8846,5.0372],["سيدي مبارك",36.0402,4.9109],["عين تاغروت",36.0646,5.0757],["عين تسرة",35.9713,5.0015],["غيلاسة",35.8067,4.9054],["مجانة",36.0669,4.6692],["منصورة",36.018,4.4604]]],[35,"بومرداس",[["أفير",36.7048,3.7024],["أولاد عيسى",36.7444,3.815],["أولاد موسى",36.621,3.3673],["أولاد ھداج",36.6563,3.3508],["الأربعطاش",36.5725,3.3728],["الثنية",36.6651,3.5541],["الخروبة",36.5946,3.4058],["الناصرية",36.6849,3.8287],["برج منايل",36.6783,3.7244],["بغلية",36.7532,3.8617],["بن شود",36.7994,3.8809],["بنى عمران",36.6056,3.5925],["بودواو",36.6695,3.4058],["بودواو البحرى",36.7114,3.3865],["بوزقزة قدارة",36.5615,3.4799],["بومرداس",36.7048,3.4662],["تمزريت",36.61,3.8068],["تورقة",36.7312,3.9468],["تيجلابين",36.6651,3.4964],["جنات",36.8148,3.7244],["حمادى",36.6144,3.2684],["خميس الخشنة",36.5858,3.3289],["دلس",36.85,3.9139],["زموري",36.7202,3.6008],["سوق الحد",36.6277,3.5898],["سي مصطفى",36.6629,3.6145],["سيدي داود",36.7884,3.8507],["شعبة العامر",36.5703,3.6996],["عمال",36.5725,3.5898],["قورصو",36.6937,3.4332],["لقاطة",36.6871,3.6832],["يسر",36.6607,3.6667]]],[36,"الطارف",[["البسباس",36.6387,7.847],["الذرعان",36.621,7.7509],["الزيتونة",36.6056,8.2343],["السوارخ",36.8192,8.5638],["الشافية",36.5483,8.0392],["الشط",36.7664,7.8745],["الطارف",36.7048,8.3139],["العيون",36.8082,8.5968],["القالة",36.8324,8.443],["بحيرة الطيور",36.7136,8.1189],["برحان",36.7752,8.1244],["بن مهيدى",36.7092,7.9047],["بوثلجة",36.4401,8.1052],["بوحجار",36.4401,8.1052],["بوقوس",36.5968,8.3688],["حمام بنى صالح",36.4577,8.0338],["رمل سوق",36.7224,8.5364],["زريزر",36.6651,7.8937],["شبيطة مختار",36.6937,7.7426],["شهانى",36.5836,7.7756],["عصفور",36.6122,7.9761],["عين العسل",36.7246,8.3826],["عين الكرمة",36.5306,8.2013],["وادى الزيتون",36.4025,8.0585]]],[37,"تندوف",[["أم العسل",28.2983,-6.5341],["تندوف",27.5972,-8.1491]]],[38,"تسمسيلت",[["أولاد بسام",35.6227,1.8649],["الاربعاء",35.8501,1.4749],["الازھرية",35.8746,1.5601],["العيون",35.6316,1.9995],["المعاصم",35.5959,1.5546],["اليوسفية",35.8857,2.1121],["برج الامير عبد القادر",35.8523,2.2714],["برج بونعامة",35.7855,1.6177],["بنى شعيب",35.7565,1.799],["بنى لحسن",35.7499,1.6891],["بوقايد",35.8278,1.6205],["تاملاحت",35.7499,1.6232],["تـيـسـمـسـيـلـت",35.5445,1.8127],["ثنية الاحد",35.8078,2.0297],["خميستى",35.6026,1.9501],["سيدي العنترى",35.6383,1.4035],["سيدي بوتوشنت",35.761,1.9501],["سيدي سليمان",35.7967,1.6809],["سيدي عابد",35.6807,1.7056],["عمارى",35.5132,1.6617],["لارجم",35.6852,1.5491],["ملعب",35.6517,1.3321]]],[39,"الوادي",[["أورماس",33.3477,6.7813],["البياضة",33.2697,6.9159],["الحمراية",34.047,6.2292],["الدبيلة",33.4418,6.9379],["الرڨيبة",33.499,6.7126],["العقلة",33.1801,6.9461],["المڨرن",33.5174,6.9489],["النخلة",33.2123,6.9516],["الوادي",33.3018,6.8665],["بلدية حساني عبد الكريم",33.412,6.8939],["بن ڨشة",33.9331,7.3361],["تريفاوى",33.3569,6.9351],["تغزوت",33.4097,6.795],["حاسى خليفة",33.5357,7.0285],["دوار الماء",33.1962,7.3746],["رباح",33.2146,6.9104],["سيدي عون",33.4761,6.9022],["طالب العربي",33.6615,7.5174],["كوينين",33.3386,6.8253],["مية ونسة",33.1318,6.7044],["وادى العلندة",33.164,6.7566],["ڨمار",33.428,6.7978]]],[40,"خنشلة",[["أمصارة",35.1749,6.5726],["أولاد رشاش",35.2333,7.3526],["الحامة",35.3991,7.0834],["الرميلة",35.5065,6.9351],["المحمل",35.3095,7.2125],["الولجة",34.851,6.6797],["انسيغة",35.3342,7.1439],["بابار",35.1053,7.0999],["بغاي",35.4573,7.1136],["بوحمامة",35.2557,6.7456],["تامزة",35.2535,6.8335],["تاوزيانت",35.4506,6.7538],["جلال",34.8533,6.8994],["خنشلة",35.3678,7.1439],["خيران",34.9344,6.7593],["ششار",34.9749,7.0038],["شلية",35.3006,6.7786],["عين الطويلة",35.3723,7.3526],["قايس",35.4305,6.9241],["متوسة",35.5356,7.2455],["يابوس",35.3454,6.6412]]],[41,"سوق أهراس",[["أم العظائم",35.9702,7.6025],["أولاد ادريس",36.2875,8.0173],["أولاد مؤمن",36.3472,8.399],["الحدادة",36.1678,8.3386],["الحنانشة",36.1545,7.8333],["الدريعة",36.0524,7.8827],["الرقوبة",36.0191,7.7179],["الزعرورية",36.1634,7.9568],["الزوابى",36.0524,7.4432],["المراهنة",36.1345,8.1738],["المشروحة",36.2941,7.836],["بئر بوحوش",35.9858,7.468],["تاورة",36.1057,8.042],["ترقالت",35.839,7.5613],["تيفاش",36.0924,7.6987],["خميسة",36.1257,7.6602],["سافل الويدان",35.9213,7.4625],["سدراتة",36.0658,7.5311],["سوق أهراس",36.2232,7.9541],["سيدي فرج",36.0902,8.1958],["عين الزانة",36.3384,8.1903],["عين السلطان",36.1146,7.3691],["لخضارة",36.221,8.3167],["مداوروش",36.0124,7.8195],["وادى الكبريت",35.8701,7.9156],["ويلان",36.2653,8.1216]]],[42,"تيبازة",[["أحمر العين",36.4158,2.5626],["أغبال",36.429,1.8402],["الأرهاط",36.4953,1.8018],["الحطاطبة",36.5107,2.6752],["الداموس",36.4865,1.7056],["الشعيبة",36.5615,2.7301],["القليعة",36.5769,2.7658],["الناظور",36.5063,2.3923],["بني ميلك",36.3538,1.7496],["بو اسماعيل",36.5791,2.6889],["بورقيقة",36.4312,2.4747],["بوهارون",36.5615,2.6559],["تيبازة",36.5284,2.45],["حجرة النص",36.5107,2.0517],["حجوط",36.4489,2.4142],["خميستي",36.5637,2.6807],["دواودة",36.6034,2.7823],["سيدي راشد",36.4997,2.5323],["سيدي سميان",36.4401,2.0984],["سيدي عمر",36.4798,2.3071],["سيدي غيلاس",36.5196,2.1231],["شرشال",36.5461,2.1973],["عين تڨورايت",36.5416,2.6093],["فوكة",36.6034,2.7493],["مراد",36.4135,2.428],["مسلمون",36.4997,2.0023],["مناصر",36.4312,2.2412],["ڨوراية",36.5041,1.9061]]],[43,"ميلة",[["أحمد راشدي",36.3273,6.1249],["أولاد خلوف",35.9947,6.1386],["الشيقارة",36.4975,6.221],["العياضى برباس",36.3782,5.8804],["القرارم قوقة",36.4533,6.3336],["المشيرة",35.948,6.232],["بن يحيى عبد الرحمان",36.17,6.0123],["بوحاتم",36.241,6.015],["تاجنانت",36.0524,6.0013],["ترعى بينان",36.4688,6.1221],["تسالة لمطاي",36.2786,5.5893],["تسدان حدادة",36.345,5.9464],["تلاغمة",36.0524,6.3638],["تيبرقنت",36.3472,6.0397],["حمالة",36.5085,6.3391],["دراحي بوصلاح",36.2764,5.9573],["رواشد",36.2121,6.2677],["زغاية",36.4047,6.1716],["سيدي خليفة",36.2875,6.3007],["سيدي مروان",36.4577,6.2622],["شلغوم العيد",36.1035,6.1661],["عميرة أراس",36.2587,6.3968],["عين البيضاء حريش",36.3361,5.8997],["عين التين",36.3339,6.3254],["عين ملوك",36.2121,6.1771],["فرجيوة",36.345,5.9464],["ميلة",36.387,6.2677],["مينار زرزة",36.2542,5.5399],["وادى النجاء",36.3671,6.1221],["وادى سقان",36.1079,6.4188],["وادي العثمانية",36.1856,6.2869],["يحيى بنى قشة",36.1722,5.592]]],[44,"عين الدفلى",[["الحسنية",35.8824,1.9171],["العامرة",36.2398,1.8457],["العبادية",36.2044,1.6837],["العطاف",36.1578,1.6699],["الماين",35.9869,1.7578],["المخاطرية",36.2376,1.9611],["بئر ولد خليفة",36.1179,2.233],["بالعاص",35.918,1.8512],["بربوش",36.0358,2.4829],["برج الأمير خالد",36.058,2.2055],["بطحية",35.8512,1.8402],["بن علال",36.2465,2.1588],["بوراشد",36.1046,1.9281],["بومدفع",36.3063,2.4774],["تاشتة زقاغة",36.2863,1.6507],["تبركانين",36.1024,1.6342],["جليدة",36.1357,2.0847],["جمعة أولاد الشيخ",36.0136,2.005],["جندل",36.1534,2.4088],["حسينية",36.2531,2.4005],["حمام ريغة",36.3196,2.4005],["خميس مليانة",36.1955,2.2],["روينة",36.1867,1.8155],["زدين",36.1024,1.8512],["سيدي لخضر",36.2022,2.1616],["طارق بن زياد",35.9358,2.1506],["عريب",36.2199,2.0654],["عين االشياخ",36.0935,2.4033],["عين البنيان",36.291,2.472],["عين التركى",36.2686,2.3016],["عين السلطان",36.1822,2.2961],["عين بويحى",36.2199,1.7661],["عين دفلة - عين الدفلى",36.2,1.9693],["مليانة",36.2266,2.211],["وادى الشرفاء",36.1357,2.5159],["وادى جمعة",35.7354,0.6839]]],[45,"النعامة",[["البيوض",33.6969,-0.1346],["النــعـامـة",33.195,-0.3131],["تيوت",32.7041,-0.4202],["جنين بورزق",32.3057,-0.8047],["صفيصيفة",32.6648,-0.8679],["عسلة",32.9372,-0.0769],["عين الصفراء",32.6879,-0.585],["عين بن خليل",33.2226,-0.7635],["قصدير",33.6443,-1.3596],["مشرية",33.4841,-0.2829],["مغرار",32.4495,-0.5795],["مكمن بن عمر",33.6512,-0.7278]]],[46,"عين تموشنت",[["أغلال",35.1356,-1.0684],["أولاد الكيحل",35.3039,-1.236],["أولاد بوجمعة",35.4092,-1.192],["الأمير عبد القادر",35.1603,-1.4035],["الحساسنة",35.2075,-0.986],["العامرية",35.4607,-1.0162],["المالح",35.3286,-1.0931],["المساعيد",35.4763,-1.1234],["بني صاف",35.2366,-1.3843],["بوزجار",35.5099,-1.1673],["تارقة",35.3532,-1.1783],["تامزوغة",35.3443,-0.6564],["حاسى الغلة",35.389,-1.0519],["حمام بو حجر",35.3151,-0.9695],["سيدي الصافي",35.2165,-1.3129],["سيدي بن عدة",35.2411,-1.181],["سيدي بومدين",35.2882,-0.8926],["سيدي وريلش",35.1244,-1.5051],["شعبة اللحم",35.2703,-1.1014],["شنتوف",35.2389,-1.03],["عـيـن تـمـوشـنـت",35.2254,-1.1398],["عقب الليل",35.0705,-0.9915],["عين الاربعاء",35.342,-0.8817],["عين الطلبة",35.1828,-1.2497],["عين الكيحل",35.1401,-1.1948],["وادى الصباح",35.3084,-0.8102],["وادى برقش",35.1581,-0.9833],["ولهاصة الغرابة",35.1671,-1.5051]]],[47,"غرداية",[["العطف",32.4101,3.7491],["الڨرارة",32.7226,4.4934],["بريان",32.7919,3.7628],["بونورة",32.4194,3.7079],["زلفانة",32.612,3.312],["سبسب",32.0965,3.5898],["ضاية بن ضحوة",32.4704,3.6063],["غرداية",32.4171,3.6832],["متليلي الشعانبة",32.2058,3.6282],["منصورة",31.9125,3.7463]]],[48,"غليزان",[["أولاد سيدي ميهوب",35.9752,0.6916],["أولاد يعيش",35.7788,0.9998],["الحاسى",35.7075,1.0547],["الحمادنة",35.8367,0.7498],["الحمري",36.042,-0.379],["العلجة",35.8479,1.1206],["القطارة",36.0236,0.8157],["المطمار",35.6673,0.4614],["بلعسل بوزقزة",35.7766,0.4999],["بن داود",35.6562,0.5191],["بني درقن",35.7164,0.7993],["بني زنتيس",36.048,0.6647],["جيديوة",35.8657,0.8295],["حد الشقالة",35.616,1.1481],["دار بن عبد الله",35.6383,0.6866],["رمكة",35.7922,1.3321],["زمورة",35.6539,0.7498],["سوق الحد",35.8924,1.2469],["سيدي امحمد بن علي",36.0791,0.8432],["سيدي بن عودة",35.54,0.5878],["سيدي خطاب",35.8479,0.5109],["سيدي سعادة",35.6227,0.206],["سيدي لزرق",35.5803,0.7745],["عمي موسى",35.8033,1.1179],["عين الرحمة",35.5602,0.3928],["عين طارق",35.7164,1.1316],["غيليزان",35.6696,0.5493],["قلعة",35.5177,0.3296],["لحلاف",35.8301,0.9805],["مازونة",36.0635,0.8762],["مديونة",36.0524,0.7498],["مرجة سيدي عابد",36.0139,0.9897],["مندس",35.587,0.8624],["وادى الجمعة",35.7343,0.6812],["وادي السلام",35.5155,0.9256],["وادي رهيو",35.9035,0.9174],["يلل",35.6584,0.3543],["ﻭﺍﺭﻳﺯﺍﻥ",35.9813,0.8981]]],[49,"تيميمون",[["أوقروت",28.75,0.2412],["أولاد سعيد",29.4217,0.2254],["أولاد عيسى",29.4202,-0.1045],["المطارفة",28.5978,-0.1587],["تيميمون",29.2536,0.2187],["دﻟﺪول",34.2081,3.2544],["زاوية دباغ",29.7088,0.6955],["شروين",29.0189,-0.2691],["طالمين",27.9766,-0.204],["قصر قدور",29.5798,0.3644]]],[50,"برج باجي مختار",[["برج باجي مختار",22.9676,-3.9464],["تيمياوين",20.9259,0.7959]]],[51,"أولاد جلال",[["أولاد جلال",34.4175,4.9713],["أولاد رحمة",34.6258,4.5572],["البسباس",36.7204,7.7544],["الدوسن",34.6198,4.9863],["راس الميعاد",34.0268,4.1597],["سيدي خالد",34.3846,4.84]]],[52,"بني عباس",[["أولاد خدير",29.2559,-1.0642],["إقلي",30.4528,-2.3001],["الوطى",29.8541,-1.865],["بني عباس",30.1302,-2.1783],["بني يخلف",29.5802,-1.6128],["تامترت",29.9167,-1.9088],["تيمودى",29.3196,-1.1358],["قصابى",29.0984,-1.0022],["كرزاز",29.4602,-1.4553]]],[53,"عين صالح",[["عـيـن غــار",27.1038,1.8905],["عين صالح",27.1955,2.4666],["فقارة الزوى",27.3604,2.8385]]],[54,"عين قزام",[["تين زاوتين",20.4281,2.0907],["عين قزام",20.3875,4.7892]]],[55,"تقرت",[["الحجيرة",32.548,5.5124],["الزاوية العابدية",33.072,6.0809],["الطيبات",33.019,6.3995],["العالية",32.6313,5.4245],["المقارين",33.1272,6.0947],["المنقر",33.0467,6.405],["بليدة عامر",32.8854,5.9793],["بن ناصر",33.0444,6.4407],["تبسبست",33.0536,6.0809],["تماسين",32.9568,6.0233],["توقرت",33.0351,6.0672],["سيدي سليمان",33.2238,6.0919],["نزلة",33.0167,6.0507]]],[56,"جانت",[["برج الحواس",24.5146,9.451],["جانت",24.4821,9.4839]]],[57,"المغير",[["أم الطيور",34.0879,5.8337],["المغير",33.8852,5.9244],["تندلة",33.6112,6.0342],["جامعة",33.467,5.9903],["سطيل",34.1948,5.9134],["سيدي خليل",33.7734,5.9601],["سيدي عمران",33.4303,6.0123],["مرارة",33.5883,5.2872]]],[58,"المنيعة",[["المنيعة",30.5197,2.8812],["حاسي الفحل",31.5364,3.6749],["حاسي قارة",30.4842,2.9141]]],[59,"أفلو",[["أفلو",34.1121,2.0835],["الحاج المشري",33.9573,1.5909],["الغيشة",33.9298,2.1396],["بريدة",33.9496,1.7465],["بيضاء",33.7874,2.8829],["تاويالة",33.8716,1.8531],["سبقاق",34.0285,1.9293],["سيدي بوزيد",35.0364,9.4595],["عين سيدي علي",34.1667,1.5412],["قلتة سيدي سعد",34.2984,1.9323],["وادي مرة",34.1667,2.3079],["وادي مزي",33.941,2.4231]]],[60,"بريكة",[["أمدوكال",35.1132,5.0065],["أولاد عمار",35.4638,5.1227],["الجزار",35.5181,5.1947],["بريكة",35.3699,5.1424],["بيطام",35.1772,4.9981],["تيلاطو",35.3131,5.4911],["سقانة",35.338,5.4072],["عزيل عبد القادر",35.3234,4.6952]]],[61,"القنطرة",[["البرانس",34.971,5.6413],["القنطرة",35.2053,5.5063],["جمورة",35.0989,5.6955],["عين زعطوط",35.1705,5.786],["لوطاية",34.9773,5.4402]]],[62,"بئر العاتر",[["العقلة",35.1833,7.4579],["بئر العاتر",34.7546,8.0234],["فـــــــركـــــان",34.5579,7.3995],["نقرين",34.4858,7.5028]]],[63,"العريشة",[["البويھي",34.896,-1.3151],["العريشة",34.2202,-1.2724],["الغور",34.6356,-1.1625],["سيدي الجيلالي",34.4459,-1.5762]]],[64,"قصر الشلالة",[["الحمادية",35.4613,1.8652],["الرشايقة",35.4099,1.9613],["بوقرة",35.5543,1.9567],["زمالة الأمير عبد القادر",34.8998,2.2794],["سرغين",35.2558,2.4738],["قصر الشلالة",35.2197,2.3003]]],[65,"عين وسارة",[["البيرين",35.6316,3.2061],["الخميس",35.2877,2.5915],["القرنيني",35.2001,2.678],["بنهار",35.4848,3.0055],["بويرة الأحداب",35.2444,3.1338],["حاسي فدول",35.4392,2.1992],["حد الصحاري",35.3538,3.3463],["سيدي لعجال",35.4434,2.4941],["عين افقة",35.4297,3.4118],["عين وسارة",35.4466,2.8712]]],[66,"مسعد",[["ام العظام",33.7196,4.5251],["دلدول",34.6672,3.2993],["سد رحال",33.9518,3.2189],["سلمانة",34.1763,3.5904],["عمورة",34.3554,3.866],["فيض البطمة",34.5304,3.7719],["قتارة",33.1614,4.6789],["مسعد",34.1659,3.4682]]],[67,"قصر البخاري",[["أم الجليل",35.8304,2.6069],["أولاد عنتر",35.9546,2.5264],["أولاد معرف",35.7949,2.9103],["أولاد هلال",36.0035,2.3924],["الشهبونية",35.5847,2.4969],["العوينات",35.8638,2.9964],["الكاف الأخضر",35.9219,3.1958],["المفاتحة",35.8822,2.8141],["بوعيش",35.6098,2.1731],["بوغار",35.9372,2.6327],["بوغزول",35.6795,2.6265],["تافراوت",35.9953,3.2744],["دراڨ",35.8432,2.2165],["سانڨ",35.8406,2.761],["سيدي دامد",35.8219,3.2307],["شلالة العذاورة",35.9605,3.3358],["شنيڨل",35.9572,3.4658],["عزيز",35.7544,2.2227],["عين القصير",35.776,3.3282],["عين بوسيف",35.8348,3.0031],["قصر البخاري",35.875,2.6862]]],[68,"بوسعادة",[["أولاد سليمان",34.9247,4.7197],["أولاد سيدي ابراهيم",35.3496,3.9983],["الحوامد",35.1665,4.3638],["الزرزور",35.0536,4.7163],["الهامل",35.1213,3.9996],["بن الزوه",35.4561,3.9871],["بن سرور",34.993,4.4258],["بوسعادة",35.2131,4.0429],["بير الفضة",34.8183,3.7172],["تامسة",35.2028,3.7451],["جبل مساعد",34.9864,4.0132],["خبانة",35.3114,4.3379],["سليم",34.9545,3.7465],["سيدي عامر",35.366,3.6834],["سيدي محمد",34.7726,4.1441],["عين الريش",34.492,3.8159],["عين الملح",34.7888,4.0208],["عين فارس",34.7427,4.3576],["مجدل",35.0619,3.344],["محمد بوضياف",34.8994,4.356],["مسيف",35.315,4.5858],["منعة",35.1324,3.4554],["ولتام",35.1127,4.198]]],[69,"الأبيض سيدي الشيخ",[["أربوات",33.0225,0.5823],["الابيض سيدي الشيخ",32.8311,0.5383],["البنود",32.2453,0.2444],["المھارة",33.2456,0.3653],["بوسمغون",32.7965,0.0192],["شلالة",32.9672,0.0549],["عين العراك",33.3443,0.7388]]]];
+const ALG=DZ.findIndex(w=>w[0]===16);
+
+const CITIES=[
+ {name:"الجزائر العاصمة",lat:36.7538,lng:3.0588,tz:1},
+ {name:"وهران",lat:35.6971,lng:-0.6308,tz:1},
+ {name:"قسنطينة",lat:36.365,lng:6.6147,tz:1},
+ {name:"عنابة",lat:36.9,lng:7.7667,tz:1},
+ {name:"ورقلة",lat:31.9527,lng:5.3335,tz:1},
+ {name:"تلمسان",lat:34.8828,lng:-1.3167,tz:1},
+ {name:"البجاية",lat:36.7509,lng:5.0567,tz:1},
+ {name:"مكة المكرمة",lat:21.4225,lng:39.8262,tz:3},
+ {name:"المدينة المنورة",lat:24.4686,lng:39.6142,tz:3},
+ {name:"القدس",lat:31.7683,lng:35.2137,tz:2},
+ {name:"القاهرة",lat:30.0444,lng:31.2357,tz:2},
+ {name:"تونس",lat:36.8065,lng:10.1815,tz:1},
+ {name:"الرباط",lat:34.0209,lng:-6.8416,tz:1},
+ {name:"دبي",lat:25.2048,lng:55.2708,tz:4},
+ {name:"باريس",lat:48.8566,lng:2.3522,tz:1},
+ {name:"لندن",lat:51.5074,lng:-0.1278,tz:0},
+];
+const METHODS={
+ MWL:{fajr:18,isha:17,label:"رابطة العالم الإسلامي"},
+ EGYPT:{fajr:19.5,isha:17.5,label:"الهيئة المصرية"},
+ KARACHI:{fajr:18,isha:18,label:"كراتشي"},
+ ISNA:{fajr:15,isha:15,label:"أمريكا الشمالية"},
+ MAKKAH:{fajr:18.5,ishaMin:90,label:"أم القرى"}
+};
+const PR_NAMES={fajr:"الفجر",sunrise:"الشروق",dhuhr:"الظهر",asr:"العصر",maghrib:"المغرب",isha:"العشاء"};
+const DEF={wilaya:ALG,commune:0,method:"MWL",manual:null,theme:"light",color:"gold",font:"cairo",h12:false,clockStyle:"analog",vol:0.9,vibrate:true,adhanOn:true,adhanStyle:"full",adhanVoice:"built",notifyBefore:15,fajrAlarm:false,fajrBeforeMin:20,fajrGradual:true,lang:"ar",worldCities:[],eventAdjust:{},khatma:{},tasbihTotal:0,tasbihCount:0,tasbihDhikr:0,notify:false};
+let S=Object.assign({},DEF,JSON.parse(localStorage.getItem("raf_settings")||"{}"));
+if(typeof S.wilaya!=="number"){S.wilaya=ALG;S.commune=0;delete S.city;}
+function saveS(){localStorage.setItem("raf_settings",JSON.stringify(S));}
+const $=id=>document.getElementById(id);
+function toast(m){m=tr(m);const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600);}
+/* ---------- HIJRI ---------- */
+const hijriFmt=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"numeric",year:"numeric"});
+function hijriOf(d){try{const p=hijriFmt.formatToParts(d);const g=k=>+p.find(x=>x.type===k).value.replace(/[^0-9\u0660-\u0669]/g,"").replace(/[\u0660-\u0669]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c));return{d:g("day"),m:g("month"),y:g("year")};}catch(e){return null;}}
+const H_MONTHS=["محرّم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
+const AR_MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const DAYS_AR=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+/* ---------- I18N ---------- */
+const I18N_LANGS=[["ar","العربية"],["fr","Français"],["en","English"],["es","Español"],["tr","Türkçe"],["ur","اردو"]];
+const I18N={fr:{"الرئيسية": "Accueil","حفظ القرآن": "Mémorisation du Coran", "السورة": "La sourate", "من آية": "De l'ayah", "إلى آية": "À l'ayah", "عرض الآيات": "Afficher les versets", "إخفاء النص": "Masquer le texte", "إظهار النص": "Afficher le texte", "تسجيل التسميع": "Enregistrement de la récitation", "🎙 سجّل تسميعك": "🎙 Enregistre ta récitation", "⏹ إيقاف التسجيل": "⏹ Arrêter l'enregistrement", "لا تسجيلات بعد.": "Aucun enregistrement.", "حذف": "Supprimer", "التقدم": "Progression", "حفظتها": "mémorisés", "تسميعك يُحفظ على جهازك فقط.": "Ta récitation reste sur ton appareil.", "انتهى التسجيل": "Enregistrement terminé", "التسجيل يحتاج إذن الميكروفون": "Le micro est requis pour enregistrer",  "المنبه": "Réveil", "الصلاة": "Prière", "الأناشيد": "Anachids", "التقويم": "Calendrier", "المزيد": "Plus", "الساعة العالمية": "Horloge mondiale", "ساعة الإيقاف": "Chronomètre", "المؤقت": "Minuteur", "السبحة": "Chapelet", "الأذكار": "Adhkâr", "القرآن": "Coran", "المكتبة": "Bibliothèque", "الإعدادات": "Paramètres", "الفجر": "Fajr", "الشروق": "Lever du soleil", "الظهر": "Dhuhr", "العصر": "Asr", "المغرب": "Maghrib", "العشاء": "Isha", "مواقيت الصلاة اليوم": "Horaires de prière du jour", "مواقيت اليوم": "Horaires du jour", "مواقيت هذا الشهر": "Horaires de ce mois", "بداية النور": "Début de la lumière", "انتهت صلوات اليوم — بارك الله في ليلك": "Les prières du jour sont terminées — qu'Allah bénisse votre nuit", "الطقس": "Météo", "جارٍ التحميل…": "Chargement…", "الصلاة القادمة: ": "Prochaine prière : ", "بعد ": "dans ", " س ": " h ", " د ": " min ", "ث": " s", "تبقى ": "Il reste ", " دقائق على صلاة ": " minutes avant la prière ", "حان الآن وقت صلاة ": "C'est l'heure de la prière ", "الأذان — صلاة ": "Adhan — prière ", "قسم رمضان المبارك": "Section Ramadan", "فتح قسم رمضان": "Ouvrir la section Ramadan", "تعديل تواريخ المناسبات": "Modifier les dates des événements", "التواريخ تقديرية وحسب الرؤية؛ عدّلها من الزر إن اختلفت.": "Les dates sont approximatives selon l'observation de la lune ; corrigez-les via le bouton si besoin.", "لا مناسبات.": "Aucun événement.", "الوضع الليلي": "Mode sombre", "نظام 12 ساعة": "Format 12 heures", "ساعة إلكترونية (رقمية)": "Horloge numérique", "لون التطبيق (يغيّر كل ألوان الواجهة)": "Couleur de l'app (change toutes les couleurs)", "نمط الكتابة": "Police d'écriture", "مستوى الصوت": "Volume", "الاهتزاز": "Vibration", "إشعارات التطبيق": "Notifications", "لغة التطبيق": "Langue de l'application", "بياناتك محفوظة على جهازك فقط ولا تُرسل لأي خادم.": "Vos données restent sur votre appareil et ne sont envoyées à aucun serveur.", "نسخة احتياطية (تنزيل)": "Sauvegarde (télécharger)", "استعادة نسخة": "Restaurer une sauvegarde", "إعادة التطبيق للإعدادات الافتراضية": "Réinitialiser l'application", "أناشيد": "Anachids", "أدعية بالصوت": "Invocations audio", "الأذان": "Adhan", "ركن الأطفال": "Coin des enfants", "أناشيد مختارة": "Anachids choisis", "أناشيدك": "Vos anachids", "＋ رفع نشيد من جهازك (يذهب لقسم الأناشيد ويمكن جعله نغمة للمنبه)": "＋ Ajouter un nasheed depuis l'appareil (va dans la section Anachids, utilisable comme sonnerie)", "＋ رفع أذان من جهازك (يصبح نغمة المنبه والأذان)": "＋ Ajouter un adhan depuis l'appareil (devient la sonnerie du réveil et de l'adhan)", "رجوع": "Retour", "اختر من المكتبة…": "Choisissez dans la bibliothèque…", "قصص الأنبياء": "Récits des prophètes", "أسئلة وأجوبة دينية": "Questions-réponses religieuses", "▶ تشغيل": "▶ Lecture", "⏸ إيقاف": "⏸ Pause", "تم تغيير لون التطبيق": "Couleur modifiée", "تم تغيير اللغة": "Langue modifiée", "تم تغيير الولاية": "Wilaya modifiée", "أعيدت الإعدادات": "Paramètres réinitialisés", "نزّلت النسخة الاحتياطية": "Sauvegarde téléchargée", "استعيدت النسخة": "Sauvegarde restaurée", "ملف غير صالح": "Fichier invalide", "▶ الصوت يشتغل الآن": "▶ Lecture en cours", "تعذر تحميل الصوت — تحقق من الإنترنت": "Impossible de charger le son — vérifiez Internet", "مواقيت هذه العاصمة غير متوفرة": "Horaires de cette capitale indisponibles", "مواقيت ": "Horaires de ", " (توقيت العاصمة)": " (heure de la capitale)", "أيام التكرار": "Jours de répétition", "بدون اختيار: يكرر يومياً": "Sans sélection : répète chaque jour", "عواصم دول العالم": "Capitales du monde", "🌍 عرض عواصم دول العالم حسب القارات": "🌍 Voir les capitales du monde par continents", "اضغط على أي دولة لعرض مواقيت عاصمتها بتوقيتها المحلي": "Touchez un pays pour voir les horaires de sa capitale à l'heure locale", "استيقظ على طاعة الله، واجعل فجرَك بداية نورك": "Éveille-toi à l'adoration d'Allah, et que l'aube soit le début de ta lumière"},en:{"الرئيسية": "Home","حفظ القرآن": "Quran Memorization", "السورة": "Surah", "من آية": "From ayah", "إلى آية": "To ayah", "عرض الآيات": "Show verses", "إخفاء النص": "Hide text", "إظهار النص": "Show text", "تسجيل التسميع": "Record your recitation", "🎙 سجّل تسميعك": "🎙 Record your recitation", "⏹ إيقاف التسجيل": "⏹ Stop recording", "لا تسجيلات بعد.": "No recordings yet.", "حذف": "Delete", "التقدم": "Progress", "حفظتها": "memorized", "تسميعك يُحفظ على جهازك فقط.": "Your recitations stay on your device.", "انتهى التسجيل": "Recording saved", "التسجيل يحتاج إذن الميكروفون": "Microphone permission is needed",  "المنبه": "Alarms", "الصلاة": "Prayer", "الأناشيد": "Nasheeds", "التقويم": "Calendar", "المزيد": "More", "الساعة العالمية": "World Clock", "ساعة الإيقاف": "Stopwatch", "المؤقت": "Timer", "السبحة": "Tasbih", "الأذكار": "Remembrances", "القرآن": "Quran", "المكتبة": "Library", "الإعدادات": "Settings", "الفجر": "Fajr", "الشروق": "Sunrise", "الظهر": "Dhuhr", "العصر": "Asr", "المغرب": "Maghrib", "العشاء": "Isha", "مواقيت الصلاة اليوم": "Today's Prayer Times", "مواقيت اليوم": "Today's Times", "مواقيت هذا الشهر": "This Month's Times", "بداية النور": "The start of light", "انتهت صلوات اليوم — بارك الله في ليلك": "Today's prayers are over — may Allah bless your night", "الطقس": "Weather", "جارٍ التحميل…": "Loading…", "الصلاة القادمة: ": "Next prayer: ", "بعد ": "in ", " س ": " h ", " د ": " min ", "ث": " s", "تبقى ": "There are ", " دقائق على صلاة ": " minutes until ", "حان الآن وقت صلاة ": "Time for the prayer ", "الأذان — صلاة ": "Adhan — prayer ", "قسم رمضان المبارك": "Ramadan Section", "فتح قسم رمضان": "Open Ramadan section", "تعديل تواريخ المناسبات": "Edit event dates", "التواريخ تقديرية وحسب الرؤية؛ عدّلها من الزر إن اختلفت.": "Dates are approximate and based on moon sighting; adjust them with the button if needed.", "لا مناسبات.": "No events.", "الوضع الليلي": "Dark mode", "نظام 12 ساعة": "12-hour format", "ساعة إلكترونية (رقمية)": "Digital clock", "لون التطبيق (يغيّر كل ألوان الواجهة)": "App color (changes all interface colors)", "نمط الكتابة": "Font style", "مستوى الصوت": "Volume", "الاهتزاز": "Vibration", "إشعارات التطبيق": "Notifications", "لغة التطبيق": "App language", "بياناتك محفوظة على جهازك فقط ولا تُرسل لأي خادم.": "Your data stays on your device and is never sent to any server.", "نسخة احتياطية (تنزيل)": "Backup (download)", "استعادة نسخة": "Restore backup", "إعادة التطبيق للإعدادات الافتراضية": "Reset app to defaults", "أناشيد": "Nasheeds", "أدعية بالصوت": "Audio duas", "الأذان": "Adhan", "ركن الأطفال": "Kids corner", "أناشيد مختارة": "Selected nasheeds", "أناشيدك": "Your nasheeds", "＋ رفع نشيد من جهازك (يذهب لقسم الأناشيد ويمكن جعله نغمة للمنبه)": "＋ Upload a nasheed from your device (goes to the Nasheeds section and can be your alarm tone)", "＋ رفع أذان من جهازك (يصبح نغمة المنبه والأذان)": "＋ Upload an adhan from your device (becomes the alarm and adhan tone)", "رجوع": "Back", "اختر من المكتبة…": "Choose from the library…", "قصص الأنبياء": "Stories of the prophets", "أسئلة وأجوبة دينية": "Religious Q&A", "▶ تشغيل": "▶ Play", "⏸ إيقاف": "⏸ Stop", "تم تغيير لون التطبيق": "App color changed", "تم تغيير اللغة": "Language changed", "تم تغيير الولاية": "Wilaya changed", "أعيدت الإعدادات": "Settings reset", "نزّلت النسخة الاحتياطية": "Backup downloaded", "استعيدت النسخة": "Backup restored", "ملف غير صالح": "Invalid file", "▶ الصوت يشتغل الآن": "▶ Now playing", "تعذر تحميل الصوت — تحقق من الإنترنت": "Couldn't load the sound — check your internet", "مواقيت هذه العاصمة غير متوفرة": "Times for this capital unavailable", "مواقيت ": "Times for ", " (توقيت العاصمة)": " (capital local time)", "أيام التكرار": "Repeat days", "بدون اختيار: يكرر يومياً": "No selection: repeats daily", "عواصم دول العالم": "World capitals", "🌍 عرض عواصم دول العالم حسب القارات": "🌍 View world capitals by continent", "اضغط على أي دولة لعرض مواقيت عاصمتها بتوقيتها المحلي": "Tap a country to see its capital's times in local time", "استيقظ على طاعة الله، واجعل فجرَك بداية نورك": "Wake up to the worship of Allah, and let dawn be the start of your light"},es:{"الرئيسية": "Inicio","حفظ القرآن": "Memorización del Corán", "السورة": "Surah", "من آية": "Desde la aleya", "إلى آية": "Hasta la aleya", "عرض الآيات": "Mostrar versículos", "إخفاء النص": "Ocultar texto", "إظهار النص": "Mostrar texto", "تسجيل التسميع": "Grabar tu recitación", "🎙 سجّل تسميعك": "🎙 Graba tu recitación", "⏹ إيقاف التسجيل": "⏹ Detener grabación", "لا تسجيلات بعد.": "Aún no hay grabaciones.", "حذف": "Eliminar", "التقدم": "Progreso", "حفظتها": "memorizadas", "تسميعك يُحفظ على جهازك فقط.": "Tus recitaciones se quedan en tu dispositivo.", "انتهى التسجيل": "Grabación guardada", "التسجيل يحتاج إذن الميكروفون": "Se necesita permiso del micrófono",  "المنبه": "Alarmas", "الصلاة": "Oración", "الأناشيد": "Nasheeds", "التقويم": "Calendario", "المزيد": "Más", "الساعة العالمية": "Reloj mundial", "ساعة الإيقاف": "Cronómetro", "المؤقت": "Temporizador", "السبحة": "Rosario", "الأذكار": "Letanías", "القرآن": "Corán", "المكتبة": "Biblioteca", "الإعدادات": "Ajustes", "الفجر": "Fajr", "الشروق": "Amanecer", "الظهر": "Dhuhr", "العصر": "Asr", "المغرب": "Maghrib", "العشاء": "Isha", "مواقيت الصلاة اليوم": "Horarios de oración de hoy", "مواقيت اليوم": "Horarios de hoy", "مواقيت هذا الشهر": "Horarios de este mes", "بداية النور": "Inicio de la luz", "انتهت صلوات اليوم — بارك الله في ليلك": "Las oraciones de hoy terminaron — que Allah bendiga tu noche", "الطقس": "El tiempo", "جارٍ التحميل…": "Cargando…", "الصلاة القادمة: ": "Próxima oración: ", "بعد ": "en ", " س ": " h ", " د ": " min ", "ث": " s", "تبقى ": "Quedan ", " دقائق على صلاة ": " minutos para la oración ", "حان الآن وقت صلاة ": "Es la hora de la oración ", "الأذان — صلاة ": "Adán — oración ", "قسم رمضان المبارك": "Sección de Ramadán", "فتح قسم رمضان": "Abrir la sección de Ramadán", "تعديل تواريخ المناسبات": "Editar fechas de eventos", "التواريخ تقديرية وحسب الرؤية؛ عدّلها من الزر إن اختلفت.": "Las fechas son aproximadas según la observación de la luna; ajústalas con el botón si es necesario.", "لا مناسبات.": "Sin eventos.", "الوضع الليلي": "Modo oscuro", "نظام 12 ساعة": "Formato 12 horas", "ساعة إلكترونية (رقمية)": "Reloj digital", "لون التطبيق (يغيّر كل ألوان الواجهة)": "Color de la app (cambia todos los colores)", "نمط الكتابة": "Tipo de letra", "مستوى الصوت": "Volumen", "الاهتزاز": "Vibración", "إشعارات التطبيق": "Notificaciones", "لغة التطبيق": "Idioma de la app", "بياناتك محفوظة على جهازك فقط ولا تُرسل لأي خادم.": "Tus datos se guardan solo en tu dispositivo y no se envían a ningún servidor.", "نسخة احتياطية (تنزيل)": "Copia de seguridad (descargar)", "استعادة نسخة": "Restaurar copia", "إعادة التطبيق للإعدادات الافتراضية": "Restablecer la aplicación", "أناشيد": "Nasheeds", "أدعية بالصوت": "Dúas en audio", "الأذان": "Adán", "ركن الأطفال": "Rincón infantil", "أناشيد مختارة": "Nasheeds seleccionados", "أناشيدك": "Tus nasheeds", "＋ رفع نشيد من جهازك (يذهب لقسم الأناشيد ويمكن جعله نغمة للمنبه)": "＋ Sube un nasheed desde tu dispositivo (va a la sección Nasheeds y puede ser tono de alarma)", "＋ رفع أذان من جهازك (يصبح نغمة المنبه والأذان)": "＋ Sube un adhan desde tu dispositivo (se vuelve el tono de alarma y adhan)", "رجوع": "Volver", "اختر من المكتبة…": "Elige de la biblioteca…", "قصص الأنبياء": "Historias de los profetas", "أسئلة وأجوبة دينية": "Preguntas religiosas", "▶ تشغيل": "▶ Reproducir", "⏸ إيقاف": "⏸ Pausar", "تم تغيير لون التطبيق": "Color cambiado", "تم تغيير اللغة": "Idioma cambiado", "تم تغيير الولاية": "Wilaya cambiada", "أعيدت الإعدادات": "Ajustes restablecidos", "نزّلت النسخة الاحتياطية": "Copia descargada", "استعيدت النسخة": "Copia restaurada", "ملف غير صالح": "Archivo no válido", "▶ الصوت يشتغل الآن": "▶ Sonando", "تعذر تحميل الصوت — تحقق من الإنترنت": "No se pudo cargar el sonido — revisa Internet", "مواقيت هذه العاصمة غير متوفرة": "Horarios de esta capital no disponibles", "مواقيت ": "Horarios de ", " (توقيت العاصمة)": " (hora de la capital)", "أيام التكرار": "Días de repetición", "بدون اختيار: يكرر يومياً": "Sin selección: se repite a diario", "عواصم دول العالم": "Capitales del mundo", "🌍 عرض عواصم دول العالم حسب القارات": "🌍 Ver capitales del mundo por continentes", "اضغط على أي دولة لعرض مواقيت عاصمتها بتوقيتها المحلي": "Toca un país para ver los horarios de su capital en hora local", "استيقظ على طاعة الله، واجعل فجرَك بداية نورك": "Despierta a la adoración de Alá, y que el alba sea el inicio de tu luz"},tr:{"الرئيسية": "Ana Sayfa","حفظ القرآن": "Kur'an Hıfzı", "السورة": "Sure", "من آية": "Ayet no", "إلى آية": "Ayet no", "عرض الآيات": "Ayetleri göster", "إخفاء النص": "Metni gizle", "إظهار النص": "Metni göster", "تسجيل التسميع": "Okuma kaydı", "🎙 سجّل تسميعك": "🎙 Okumanı kaydet", "⏹ إيقاف التسجيل": "⏹ Kaydı durdur", "لا تسجيلات بعد.": "Henüz kayıt yok.", "حذف": "Sil", "التقدم": "İlerleme", "حفظتها": "ezberlendi", "تسميعك يُحفظ على جهازك فقط.": "Kayıtların cihazında kalır.", "انتهى التسجيل": "Kayıt tamamlandı", "التسجيل يحتاج إذن الميكروفون": "Mikrofon izni gerekli",  "المنبه": "Alarmalar", "الصلاة": "Namaz", "الأناشيد": "İlahiler", "التقويم": "Takvim", "المزيد": "Daha Fazla", "الساعة العالمية": "Dünya Saati", "ساعة الإيقاف": "Kronometre", "المؤقت": "Zamanlayıcı", "السبحة": "Tespih", "الأذكار": "Zikirler", "القرآن": "Kur'an", "المكتبة": "Kütüphane", "الإعدادات": "Ayarlar", "الفجر": "Fajr", "الشروق": "Güneş", "الظهر": "Öğle", "العصر": "İkindi", "المغرب": "Akşam", "العشاء": "Yatsı", "مواقيت الصلاة اليوم": "Bugünün Namaz Vakitleri", "مواقيت اليوم": "Bugünün Vakitleri", "مواقيت هذا الشهر": "Bu Ayın Vakitleri", "بداية النور": "Nurun başlangıcı", "انتهت صلوات اليوم — بارك الله في ليلك": "Bugünün namazları bitti — Allah gecenizi mübarek etsin", "الطقس": "Hava", "جارٍ التحميل…": "Yükleniyor…", "الصلاة القادمة: ": "Sonraki namaz: ", "بعد ": "sonra ", " س ": " sa ", " د ": " dk ", "ث": " sn", "تبقى ": "Kalan: ", " دقائق على صلاة ": " dakika sonra namaz: ", "حان الآن وقت صلاة ": "Namaz vakti girdi: ", "الأذان — صلاة ": "Ezan — namaz ", "قسم رمضان المبارك": "Ramazan Bölümü", "فتح قسم رمضان": "Ramazan bölümünü aç", "تعديل تواريخ المناسبات": "Olay tarihlerini düzenle", "التواريخ تقديرية وحسب الرؤية؛ عدّلها من الزر إن اختلفت.": "Tarihler ayın görünümüne göredir; gerekirse düğmeyle düzeltin.", "لا مناسبات.": "Etkinlik yok.", "الوضع الليلي": "Karanlık mod", "نظام 12 ساعة": "12 saat düzeni", "ساعة إلكترونية (رقمية)": "Dijital saat", "لون التطبيق (يغيّر كل ألوان الواجهة)": "Uygulama rengi (tüm renkleri değiştirir)", "نمط الكتابة": "Yazı tipi", "مستوى الصوت": "Ses seviyesi", "الاهتزاز": "Titreşim", "إشعارات التطبيق": "Bildirimler", "لغة التطبيق": "Uygulama dili", "بياناتك محفوظة على جهازك فقط ولا تُرسل لأي خادم.": "Verileriniz yalnızca cihazınızda kalır, hiçbir sunucuya gönderilmez.", "نسخة احتياطية (تنزيل)": "Yedekle (indir)", "استعادة نسخة": "Yedeği geri yükle", "إعادة التطبيق للإعدادات الافتراضية": "Uygulamayı sıfırla", "أناشيد": "İlahiler", "أدعية بالصوت": "Sesli dualar", "الأذان": "Ezan", "ركن الأطفال": "Çocuk köşesi", "أناشيد مختارة": "Seçme ilahiler", "أناشيدك": "İlahileriniz", "＋ رفع نشيد من جهازك (يذهب لقسم الأناشيد ويمكن جعله نغمة للمنبه)": "＋ Cihazından ilahi yükle (İlahiler bölümüne gider, alarm sesi olabilir)", "＋ رفع أذان من جهازك (يصبح نغمة المنبه والأذان)": "＋ Cihazından ezan yükle (alarm ve ezan sesi olur)", "رجوع": "Geri", "اختر من المكتبة…": "Kütüphaneden seçin…", "قصص الأنبياء": "Peygamber kıssaları", "أسئلة وأجوبة دينية": "Dini soru-cevap", "▶ تشغيل": "▶ Oynat", "⏸ إيقاف": "⏸ Durdur", "تم تغيير لون التطبيق": "Renk değiştirildi", "تم تغيير اللغة": "Dil değiştirildi", "تم تغيير الولاية": "İl değiştirildi", "أعيدت الإعدادات": "Ayarlar sıfırlandı", "نزّلت النسخة الاحتياطية": "Yedek indirildi", "استعيدت النسخة": "Yedek geri yüklendi", "ملف غير صالح": "Geçersiz dosya", "▶ الصوت يشتغل الآن": "▶ Çalıyor", "تعذر تحميل الصوت — تحقق من الإنترنت": "Ses yüklenemedi — interneti kontrol edin", "مواقيت هذه العاصمة غير متوفرة": "Bu başkentin vakitleri yok", "مواقيت ": "Vakitler: ", " (توقيت العاصمة)": " (başkentin saati)", "أيام التكرار": "Tekrar günleri", "بدون اختيار: يكرر يومياً": "Seçim yok: her gün tekrarlar", "عواصم دول العالم": "Dünya başkentleri", "🌍 عرض عواصم دول العالم حسب القارات": "🌍 Kıtalara göre dünya başkentleri", "اضغط على أي دولة لعرض مواقيت عاصمتها بتوقيتها المحلي": "Bir ülkeye dokun, başkentinin vakitlerini yerel saatle gör", "استيقظ على طاعة الله، واجعل فجرَك بداية نورك": "Allah'a kulluk için uyan, fecir ışığın başlangıcı olsun"},ur:{"الرئيسية": "ہوم","حفظ القرآن": "قرآن کی حفظ", "السورة": "سورہ", "من آية": "آیت سے", "إلى آية": "آیت تک", "عرض الآيات": "آیات دکھائیں", "إخفاء النص": "متن چھپائیں", "إظهار النص": "متن دکھائیں", "تسجيل التسميع": "تلاوت کی ریکارڈنگ", "🎙 سجّل تسميعك": "🎙 اپنی تلاوت ریکارڈ کریں", "⏹ إيقاف التسجيل": "⏹ ریکارڈ روکیں", "لا تسجيلات بعد.": "ابھی کوئی ریکارڈنگ نہیں۔", "حذف": "حذف کریں", "التقدم": "پیش رفت", "حفظتها": "یاد ہو گئیں", "تسميعك يُحفظ على جهازك فقط.": "آپ کی تلاوتیں صرف آپ کے ڈیوائس پر رہتی ہیں۔", "انتهى التسجيل": "ریکارڈ محفوظ ہو گیا", "التسجيل يحتاج إذن الميكروفون": "مائیکروفون کی اجازت درکار ہے",  "المنبه": "الارم", "الصلاة": "نماز", "الأناشيد": "نشیدیں", "التقويم": "کیلنڈر", "المزيد": "مزید", "الساعة العالمية": "عالمی گھڑی", "ساعة الإيقاف": "اسٹاپ واچ", "المؤقت": "ٹائمر", "السبحة": "تسبیح", "الأذكار": "اذکار", "القرآن": "قرآن", "المكتبة": "لائبریری", "الإعدادات": "ترتیبات", "الفجر": "فجر", "الشروق": "طلوعِ آفتاب", "الظهر": "ظہر", "العصر": "عصر", "المغرب": "مغرب", "العشاء": "عشاء", "مواقيت الصلاة اليوم": "آج کے نماز کے اوقات", "مواقيت اليوم": "آج کے اوقات", "مواقيت هذا الشهر": "اس مہینے کے اوقات", "بداية النور": "نور کا آغاز", "انتهت صلوات اليوم — بارك الله في ليلك": "آج کی نمازیں مکمل — اللہ آپ کی رات مبارک فرمائے", "الطقس": "موسم", "جارٍ التحميل…": "لوڈ ہو رہا ہے…", "الصلاة القادمة: ": "اگلی نماز: ", "بعد ": "بعد ", " س ": " گھنٹے ", " د ": " منٹ ", "ث": " سیکنڈ", "تبقى ": "باقی ہے ", " دقائق على صلاة ": " منٹ نماز ", "حان الآن وقت صلاة ": "نماز کا وقت ہو گیا: ", "الأذان — صلاة ": "اذان — نماز ", "قسم رمضان المبارك": "رمضان سیکشن", "فتح قسم رمضان": "رمضان سیکشن کھولیں", "تعديل تواريخ المناسبات": "تاریخوں میں ترمیم", "التواريخ تقديرية وحسب الرؤية؛ عدّلها من الزر إن اختلفت.": "تاریخے اندازاً اور چاند دیکھنے پر مبنی ہیں؛ ضرورت ہو تو بٹن سے درست کریں۔", "لا مناسبات.": "کوئی واقعہ نہیں۔", "الوضع الليلي": "ڈارک موڈ", "نظام 12 ساعة": "12 گھنٹے کا نظام", "ساعة إلكترونية (رقمية)": "ڈیجیٹل گھڑی", "لون التطبيق (يغيّر كل ألوان الواجهة)": "ایپ کا رنگ (سارے رنگ بدلتے ہیں)", "نمط الكتابة": "فونٹ", "مستوى الصوت": "آواز کی سطح", "الاهتزاز": "وائبریشن", "إشعارات التطبيق": "اطلاعات", "لغة التطبيق": "ایپ کی زبان", "بياناتك محفوظة على جهازك فقط ولا تُرسل لأي خادم.": "آپ کا ڈیٹا صرف آپ کے ڈیوائس پر محفوظ ہے، کسی سرور پر نہیں جاتا۔", "نسخة احتياطية (تنزيل)": "بیک اپ (ڈاؤن لوڈ)", "استعادة نسخة": "بیک اپ بحال کریں", "إعادة التطبيق للإعدادات الافتراضية": "ایپ ڈیفالٹ پر ری سیٹ", "أناشيد": "نشیدیں", "أدعية بالصوت": "آڈیو دعائیں", "الأذان": "اذان", "ركن الأطفال": "بچوں کا حصہ", "أناشيد مختارة": "منتخب نشیدیں", "أناشيدك": "آپ کی نشیدیں", "＋ رفع نشيد من جهازك (يذهب لقسم الأناشيد ويمكن جعله نغمة للمنبه)": "＋ ڈیوائس سے نشید اپلوڈ کریں (نشید سیکشن میں جاتا ہے اور الارم ٹون بن سکتا ہے)", "＋ رفع أذان من جهازك (يصبح نغمة المنبه والأذان)": "＋ ڈیوائس سے اذان اپلوڈ کریں (الارم اور اذان کی آواز بن جاتی ہے)", "رجوع": "واپس", "اختر من المكتبة…": "لائبریری سے منتخب کریں…", "قصص الأنبياء": "انبیاء کے قصے", "أسئلة وأجوبة دينية": "مذہبی سوال جواب", "▶ تشغيل": "▶ چلائیں", "⏸ إيقاف": "⏸ روکیں", "تم تغيير لون التطبيق": "رنگ بدل دیا گیا", "تم تغيير اللغة": "زبان بدل دی گئی", "تم تغيير الولاية": "ضلع بدل دیا گیا", "أعيدت الإعدادات": "ترتیبات ری سیٹ ہوگئیں", "نزّلت النسخة الاحتياطية": "بیک اپ ڈاؤن لوڈ ہوگیا", "استعيدت النسخة": "بیک اپ بحال ہوگیا", "ملف غير صالح": "غلط فائل", "▶ الصوت يشتغل الآن": "▶ چل رہا ہے", "تعذر تحميل الصوت — تحقق من الإنترنت": "آواز لوڈ نہیں ہوئی — انٹرنیٹ چیک کریں", "مواقيت هذه العاصمة غير متوفرة": "اس راجدھانی کے اوقات موجود نہیں", "مواقيت ": "اوقات ", " (توقيت العاصمة)": " (راجدھانی کا وقت)", "أيام التكرار": "دہرانے کے دن", "بدون اختيار: يكرر يومياً": "انتخاب نہ ہو تو روزانہ دہرائے", "عواصم دول العالم": "دنیا کے راجدھانی", "🌍 عرض عواصم دول العالم حسب القارات": "🌍 براعظموں کے حساب سے دنیا کے راجدھانی", "اضغط على أي دولة لعرض مواقيت عاصمتها بتوقيتها المحلي": "کسی ملک پر ٹیپ کریں، اس کے راجدھانی کے اوقات مقامی وقت میں دیکھیں", "استيقظ على طاعة الله، واجعل فجرَك بداية نورك": "اللہ کی عبادت کے لیے جاگو اور صبح کو اپنی روشنی کا آغاز بناؤ"}};
+const I18N_MON={"fr": ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"], "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], "es": ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"], "tr": ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"], "ur": ["جنوری", "فروری", "مارچ", "اپریل", "مئی", "جون", "جولائی", "اگست", "ستمبر", "اکتوبر", "نومبر", "دسمبر"]};
+const I18N_DAY={"fr": ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"], "en": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "es": ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"], "tr": ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"], "ur": ["اتوار", "پیر", "منگل", "بدھ", "جمعرات", "جمعہ", "ہفتہ"]};
+function tr(s){const L=I18N[S.lang];return(L&&L[s])||s;}
+function prName(k){return tr(PR_NAMES[k]);}
+function moName(m){return S.lang==="ar"?AR_MONTHS[m]:((I18N_MON[S.lang]||[])[m]||AR_MONTHS[m]);}
+function dayName(i){return S.lang==="ar"?DAYS_AR[i]:((I18N_DAY[S.lang]||[])[i]||DAYS_AR[i]);}
+function trW(c){const w=WCODE[c];return w?[tr(w[0]),w[1]]:w;}
+function applyLang(){
+ document.documentElement.lang=S.lang;
+ document.documentElement.dir=(S.lang==="ar"||S.lang==="ur")?"rtl":"ltr";
+ const L=I18N[S.lang]||{};const w=document.createTreeWalker(document.body,4);const seen=[];let n;
+ while(n=w.nextNode()){const p=n.parentElement;if(!p||p.closest("script,style,svg"))continue;const t=n.nodeValue.trim();if(t)seen.push([n,p,t]);}
+ seen.forEach(a=>{const nd=a[0],p=a[1],t=a[2];if(!p.dataset.i18a)p.dataset.i18a=t;const key=p.dataset.i18a,v=L[key];
+  if(v)nd.nodeValue=v;else if(S.lang==="ar"&&t!==key&&nd.nodeValue.trim()===t)nd.nodeValue=nd.nodeValue.replace(t,key);});
+}
+/* ---------- PRAYER TIMES ---------- */
+const rad=d=>d*Math.PI/180, deg=r=>r*180/Math.PI, fix=a=>((a%360)+360)%360;
+function sunPos(jd){const D=jd-2451545.0,g=fix(357.529+0.98560028*D),q=fix(280.459+0.98564736*D);
+ const L=fix(q+1.915*Math.sin(rad(g))+0.020*Math.sin(rad(2*g))),e=23.439-0.00000036*D;
+ const RA=deg(Math.atan2(Math.cos(rad(e))*Math.sin(rad(L)),Math.cos(rad(L))))/15;
+ return{decl:deg(Math.asin(Math.sin(rad(e))*Math.sin(rad(L)))),eqt:q/15-((RA+24)%24)};}
+function prayerTimes(date,lat,lng,tz,methodKey){
+ const M=METHODS[methodKey]||METHODS.MWL;
+ const tzo=(typeof tz==="number")?tz:(-date.getTimezoneOffset()/60);const jd=Math.floor(date.getTime()/86400000+2440587.5-tzo/24)+0.5;
+ function midDay(t){const sp=sunPos(jd+t);return fix(12+tz-spn(lng)-sp.eqt);}
+ function spn(l){return l/15;}
+ function T(alt,t,ccw){const sp=sunPos(jd+t);const noon=12+tz-spn(lng)-sp.eqt;
+  const v=(Math.sin(rad(alt))-Math.sin(rad(sp.decl))*Math.sin(rad(lat)))/(Math.cos(rad(sp.decl))*Math.cos(rad(lat)));
+  if(v>1||v<-1)return NaN;const a=deg(Math.acos(v))/15;return noon+(ccw?-a:a);}
+ function asrT(t,f){const sp=sunPos(jd+t);const angle=deg(Math.atan(1/(f+Math.tan(rad(Math.abs(lat-sp.decl))))));return T(angle,t,false);}
+ let fajr=T(-M.fajr,5/24,true),sunrise=T(-0.833,6/24,true),dhuhr=midDay(12/24)+0/60;
+ let asr=asrT(12/24,1),maghrib=T(-0.833,18/24,false);
+ let isha=M.ishaMin?maghrib+M.ishaMin/60:T(-M.isha,18.25,false);
+ [fajr,sunrise,dhuhr,asr,maghrib,isha].forEach((v,i,arr)=>{if(isNaN(v))arr[i]=null;});
+ if(dhuhr!==null)dhuhr+=1/60; if(maghrib!==null)maghrib+=2/60; if(fajr!==null)fajr+=2/60; if(isha!==null)isha+=2/60; if(sunrise!==null)sunrise+=2/60; if(asr!==null)asr+=2/60;
+ return{fajr,sunrise,dhuhr,asr,maghrib,isha};
+}
+function fmtT(h){if(h===null||isNaN(h))return"--:--";h=(h+24)%24;let H=Math.floor(h),Mn=Math.floor((h-H)*60);if(Mn===60){Mn=0;H=(H+1)%24;}
+ let ap="";let HH=H;
+ if(S.h12){ap=H>=12?" م":" ص";HH=H%12||12;return HH+":"+String(Mn).padStart(2,"0")+ap;}
+ return String(HH).padStart(2,"0")+":"+String(Mn).padStart(2,"0");}
+function loc(){if(S.manual)return{lat:+S.manual.lat,lng:+S.manual.lng,tz:+S.manual.tz||1};const w=DZ[S.wilaya]||DZ[ALG];const c=w[2][S.commune]||w[2][0];return{lat:c[1],lng:c[2],tz:1};}
+/* ---------- CLOCK / HOME ---------- */
+function pad2(n){return String(n).padStart(2,"0");}
+function tick(){
+ const now=new Date();let H=now.getHours(),M=now.getMinutes(),Se=now.getSeconds();
+ let disp; if(S.h12){disp=(H%12||12)+":"+pad2(M)+(H>=12?" م":" ص");}else{disp=pad2(H)+":"+pad2(M);}
+ $("homeDigital").innerHTML=disp+'<small id="homeSec">:'+pad2(Se)+'</small>';
+ const g=new Intl.DateTimeFormat(S.lang==="ar"?"ar":S.lang,{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
+ const hj=hijriOf(now);
+ $("homeDate").innerHTML=g+'<br><span class="hijri">'+(hj?hj.d+" "+H_MONTHS[hj.m-1]+" "+hj.y+" هـ":"")+" — سنة 2027 مبدأ التطبيق</span>";
+ drawAnalog(H,M,Se);applyClockStyle();
+ updateNextPrayer(now);
+ checkAlarms(now);
+ checkPrayerAudio(now);
+}
+function applyClockStyle(){const w=document.querySelector(".analog-wrap"),el=$("homeDigital");if(!w||!el)return;if(S.clockStyle==="digital"){w.style.display="none";el.style.fontSize="3.6rem";}else{w.style.display="flex";el.style.fontSize="2.2rem";}}
+function drawAnalog(H,M,Se){
+ const c=$("analog");if(!c)return;const ctx=c.getContext("2d");const w=260,cx=130,cy=130,r=118;
+ ctx.clearRect(0,0,w,w);
+ ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--panel");ctx.fill();
+ ctx.lineWidth=4;ctx.strokeStyle="var(--gold)";ctx.stroke();
+ for(let i=0;i<12;i++){const a=rad(i*30-90);ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*(r-10),cy+Math.sin(a)*(r-10));ctx.lineTo(cx+Math.cos(a)*(r-2),cy+Math.sin(a)*(r-2));ctx.strokeStyle=i%3===0?"var(--gold)":"#9db3a8";ctx.lineWidth=i%3===0?4:2;ctx.stroke();}
+ function hand(a,len,wd,col){ctx.beginPath();ctx.moveTo(cx,cy);const aa=rad(a-90);ctx.lineTo(cx+Math.cos(aa)*len,cy+Math.sin(aa)*len);ctx.strokeStyle=col;ctx.lineWidth=wd;ctx.lineCap="round";ctx.stroke();}
+ const em=getComputedStyle(document.documentElement).getPropertyValue("--emerald").trim()||"#0b3d2e";
+ hand((H%12)*30+M*.5,60,6,em);hand(M*6+Se*.1,88,4,em);hand(Se*6,92,2,"var(--gold)");
+ ctx.beginPath();ctx.arc(cx,cy,5,0,7);ctx.fillStyle="var(--gold)";ctx.fill();
+}
+function todayTimes(){const l=loc();return prayerTimes(new Date(),l.lat,l.lng,l.tz,S.method);}
+function updateNextPrayer(now){
+ const t=todayTimes();const names=["fajr","dhuhr","asr","maghrib","isha"];
+ let next=null,nextH=null;
+ for(const n of names){const v=t[n];if(v===null)continue;const d=new Date(now);d.setHours(Math.floor(v),Math.round((v%1)*60),0,0);if(d>now){next=n;nextH=v;break;}}
+ const el=$("nextPrayerBox");const el2=$("homePrayers");
+ el2.innerHTML=names.map(n=>{const hj=prName(n);const cls=n==="fajr"?"prow fajr":"prow";
+  return '<div class="'+cls+'"><div class="pname">'+hj+(n==="fajr"?'<span class="badge-fajr">بداية النور</span>':"")+'</div><div class="ptime">'+fmtT(t[n])+"</div></div>";}).join("");
+ if(next){const d=new Date(now);d.setHours(Math.floor(nextH),Math.round((nextH%1)*60),0,0);
+  const diff=d-now;const h=Math.floor(diff/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
+  el.innerHTML=tr("الصلاة القادمة: ")+"<b>"+prName(next)+"</b> "+tr("بعد ")+"<b>"+h+tr(" س ")+m+tr(" د ")+s+tr(" ث")+"</b>";}
+ else{el.innerHTML="انتهت صلوات اليوم — بارك الله في ليلك";}
+ const pt=$("prayerTimesList");if(pt){pt.innerHTML=names.map(n=>'<div class="'+(n==="fajr"?"prow fajr":"prow")+'"><div class="pname">'+prName(n)+'</div><div class="ptime">'+fmtT(todayTimes()[n])+"</div></div>").join("");}
+}
+const SURAHS=[["سُورَةُ ٱلْفَاتِحَةِ", 7], ["سُورَةُ البَقَرَةِ", 286], ["سُورَةُ آلِ عِمۡرَانَ", 200], ["سُورَةُ النِّسَاءِ", 176], ["سُورَةُ المَائـِدَةِ", 120], ["سُورَةُ الأَنۡعَامِ", 165], ["سُورَةُ الأَعۡرَافِ", 206], ["سُورَةُ الأَنفَالِ", 75], ["سُورَةُ التَّوۡبَةِ", 129], ["سُورَةُ يُونُسَ", 109], ["سُورَةُ هُودٍ", 123], ["سُورَةُ يُوسُفَ", 111], ["سُورَةُ الرَّعۡدِ", 43], ["سُورَةُ إِبۡرَاهِيمَ", 52], ["سُورَةُ الحِجۡرِ", 99], ["سُورَةُ النَّحۡلِ", 128], ["سُورَةُ الإِسۡرَاءِ", 111], ["سُورَةُ الكَهۡفِ", 110], ["سُورَةُ مَرۡيَمَ", 98], ["سُورَةُ طه", 135], ["سُورَةُ الأَنبِيَاءِ", 112], ["سُورَةُ الحَجِّ", 78], ["سُورَةُ المُؤۡمِنُونَ", 118], ["سُورَةُ النُّورِ", 64], ["سُورَةُ الفُرۡقَانِ", 77], ["سُورَةُ الشُّعَرَاءِ", 227], ["سُورَةُ النَّمۡلِ", 93], ["سُورَةُ القَصَصِ", 88], ["سُورَةُ العَنكَبُوتِ", 69], ["سُورَةُ الرُّومِ", 60], ["سُورَةُ لُقۡمَانَ", 34], ["سُورَةُ السَّجۡدَةِ", 30], ["سُورَةُ الأَحۡزَابِ", 73], ["سُورَةُ سَبَإٍ", 54], ["سُورَةُ فَاطِرٍ", 45], ["سُورَةُ يسٓ", 83], ["سُورَةُ الصَّافَّاتِ", 182], ["سُورَةُ صٓ", 88], ["سُورَةُ الزُّمَرِ", 75], ["سُورَةُ غَافِرٍ", 85], ["سُورَةُ فُصِّلَتۡ", 54], ["سُورَةُ الشُّورَىٰ", 53], ["سُورَةُ الزُّخۡرُفِ", 89], ["سُورَةُ الدُّخَانِ", 59], ["سُورَةُ الجَاثِيَةِ", 37], ["سُورَةُ الأَحۡقَافِ", 35], ["سُورَةُ مُحَمَّدٍ", 38], ["سُورَةُ الفَتۡحِ", 29], ["سُورَةُ الحُجُرَاتِ", 18], ["سُورَةُ قٓ", 45], ["سُورَةُ الذَّارِيَاتِ", 60], ["سُورَةُ الطُّورِ", 49], ["سُورَةُ النَّجۡمِ", 62], ["سُورَةُ القَمَرِ", 55], ["سُورَةُ الرَّحۡمَٰن", 78], ["سُورَةُ الوَاقِعَةِ", 96], ["سُورَةُ الحَدِيدِ", 29], ["سُورَةُ المُجَادلَةِ", 22], ["سُورَةُ الحَشۡرِ", 24], ["سُورَةُ المُمۡتَحنَةِ", 13], ["سُورَةُ الصَّفِّ", 14], ["سُورَةُ الجُمُعَةِ", 11], ["سُورَةُ المُنَافِقُونَ", 11], ["سُورَةُ التَّغَابُنِ", 18], ["سُورَةُ الطَّلَاقِ", 12], ["سُورَةُ التَّحۡرِيمِ", 12], ["سُورَةُ المُلۡكِ", 30], ["سُورَةُ القَلَمِ", 52], ["سُورَةُ الحَاقَّةِ", 52], ["سُورَةُ المَعَارِجِ", 44], ["سُورَةُ نُوحٍ", 28], ["سُورَةُ الجِنِّ", 28], ["سُورَةُ المُزَّمِّلِ", 20], ["سُورَةُ المُدَّثِّرِ", 56], ["سُورَةُ القِيَامَةِ", 40], ["سُورَةُ الإِنسَانِ", 31], ["سُورَةُ المُرۡسَلَاتِ", 50], ["سُورَةُ النَّبَإِ", 40], ["سُورَةُ النَّازِعَاتِ", 46], ["سُورَةُ عَبَسَ", 42], ["سُورَةُ التَّكۡوِيرِ", 29], ["سُورَةُ الانفِطَارِ", 19], ["سُورَةُ المُطَفِّفِينَ", 36], ["سُورَةُ الانشِقَاقِ", 25], ["سُورَةُ البُرُوجِ", 22], ["سُورَةُ الطَّارِقِ", 17], ["سُورَةُ الأَعۡلَىٰ", 19], ["سُورَةُ الغَاشِيَةِ", 26], ["سُورَةُ الفَجۡرِ", 30], ["سُورَةُ البَلَدِ", 20], ["سُورَةُ الشَّمۡسِ", 15], ["سُورَةُ اللَّيۡلِ", 21], ["سُورَةُ الضُّحَىٰ", 11], ["سُورَةُ الشَّرۡحِ", 8], ["سُورَةُ التِّينِ", 8], ["سُورَةُ العَلَقِ", 19], ["سُورَةُ القَدۡرِ", 5], ["سُورَةُ البَيِّنَةِ", 8], ["سُورَةُ الزَّلۡزَلَةِ", 8], ["سُورَةُ العَادِيَاتِ", 11], ["سُورَةُ القَارِعَةِ", 11], ["سُورَةُ التَّكَاثُرِ", 8], ["سُورَةُ العَصۡرِ", 3], ["سُورَةُ الهُمَزَةِ", 9], ["سُورَةُ الفِيلِ", 5], ["سُورَةُ قُرَيۡشٍ", 4], ["سُورَةُ المَاعُونِ", 7], ["سُورَةُ الكَوۡثَرِ", 3], ["سُورَةُ الكَافِرُونَ", 6], ["سُورَةُ النَّصۡرِ", 3], ["سُورَةُ المَسَدِ", 5], ["سُورَةُ الإِخۡلَاصِ", 4], ["سُورَةُ الفَلَقِ", 5], ["سُورَةُ النَّاسِ", 6]];
+/* ---------- QURAN ---------- */
+const Q_AUDIO={hafs:[["مشاري العفاسي","https://server8.mp3quran.net/afs/"],["عبد الباسط","https://server7.mp3quran.net/basit/"],["ماهر المعيقلي","https://server12.mp3quran.net/maher/"]],warsh:[["ياسين الجزائري 🇩🇿","https://cdn.mp3quran.net/audio/yassen-jazairi/r1/"],["رشيد بلعالية 🇩🇿","https://cdn.mp3quran.net/audio/rachid-belalia/r1/"],["أحمد الطرابلسي 🇹🇳","https://cdn.mp3quran.net/audio/ahmad-tarabulsi/r1/"],["مشاري العفاسي","https://server8.mp3quran.net/afs/"],["عبد الباسط","https://server7.mp3quran.net/basit/"],["ماهر المعيقلي","https://server12.mp3quran.net/maher/"]]};
+function loadQuran(r,cb){const w=r==="hafs"?"QHAFS":"QWARSH";if(window[w])return cb();const s=document.createElement("script");s.src="quran-"+r+".js";s.onload=cb;s.onerror=()=>alert("تعذر تحميل المصحف");document.head.appendChild(s);}
+function arNum(n){return String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);}
+function quranSheet(){
+ S.quranR=S.quranR||"warsh";
+ openSheet('<h3>القرآن الكريم</h3><div class="field"><label>الرواية</label><select id="qRiwa"><option value="warsh"'+(S.quranR==="warsh"?" selected":"")+'>ورش عن نافع</option><option value="hafs"'+(S.quranR==="hafs"?" selected":"")+'>حفص عن عاصم</option></select></div><div id="qList"></div><div id="qReader" style="display:none"></div>');
+ const renderList=()=>{$("qList").innerHTML=SURAHS.map((s,i)=>'<div class="qrow" data-qs="'+i+'"><div class="t1">'+(i+1)+'. '+s[0].replace(/^سُورَةُ\s*/,"").replace(/^سورة\s*/,"")+'</div><span>'+s[1]+' آية</span></div>').join("");
+  document.querySelectorAll("[data-qs]").forEach(b=>b.addEventListener("click",()=>readSurah(+b.dataset.qs)));};
+ const renderReader=(i)=>{loadQuran(S.quranR,()=>{
+  const txt=window[S.quranR==="hafs"?"QHAFS":"QWARSH"][i];
+  $("qReader").style.display="";$("qList").style.display="none";
+  $("qReader").innerHTML='<div class="center" style="margin-bottom:8px"><b style="font-size:1.1rem">'+SURAHS[i][0]+'</b></div><p class="qayah">'+txt.map((t,k)=>t+' <span style="color:var(--gold);font-family:Amiri">﴿'+arNum(k+1)+'﴾</span>').join(' ')+'</p><div class="center" style="margin-top:12px"><button class="btn ghost" id="qPrev"'+(i===0?" disabled":"")+'>السابقة</button> <button class="btn ghost" id="qBack">الفهرس</button> <button class="btn ghost" id="qNext"'+(i===113?" disabled":"")+'>التالية</button></div><div class="field" style="margin-top:10px"><label>الاستماع</label><select id="qRec">'+Q_AUDIO[S.quranR].map((r,j)=>'<option value="'+j+'">'+r[0]+'</option>').join("")+'</select><audio id="qAud" controls style="width:100%;margin-top:8px" src="'+Q_AUDIO[S.quranR][0][1]+String(i+1).padStart(3,"0")+'.mp3"></audio></div><div class="field"><label>قراء الأطفال</label><div id="qKids">'+Q_KIDS.map((k,j)=>'<div class="qrow" data-qk="'+j+'"><div class="t1">'+k[0]+'</div><span>▶</span></div>').join("")+'</div></div>';
+  $("qBack").addEventListener("click",()=>{$("qReader").style.display="none";$("qList").style.display="";});
+  $("qPrev").addEventListener("click",()=>renderReader(i-1));
+  $("qNext").addEventListener("click",()=>renderReader(i+1));
+  $("qRec").addEventListener("change",e=>{$("qAud").src=Q_AUDIO[S.quranR][+e.target.value][1]+String(i+1).padStart(3,"0")+".mp3";$("qAud").play().catch(()=>{});});
+ });};
+ function readSurah(i){renderReader(i);}
+ renderList();
+ $("qRiwa").addEventListener("change",e=>{S.quranR=e.target.value;saveS();renderList();$("qReader").style.display="none";$("qList").style.display="";});
+}
+
+/* ---------- HIFZ ---------- */
+const hzState=()=>{S.hifz=S.hifz||{};S.hifz.mem=S.hifz.mem||{};S.hifz.recs=S.hifz.recs||[];return S.hifz;};
+function hzDB(){return new Promise((res,rej)=>{const r=indexedDB.open("rafHifz",1);r.onupgradeneeded=e=>{const d=e.target.result;if(!d.objectStoreNames.contains("recs"))d.createObjectStore("recs");};r.onsuccess=e=>res(e.target.result);r.onerror=()=>rej(r.error);});}
+async function hzPut(id,blob){const db=await hzDB();return new Promise((res,rej)=>{const t=db.transaction("recs","readwrite");t.objectStore("recs").put(blob,id);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);});}
+async function hzGet(id){const db=await hzDB();return new Promise((res,rej)=>{const t=db.transaction("recs","readonly");const q=t.objectStore("recs").get(id);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});}
+async function hzDel(id){const db=await hzDB();return new Promise((res,rej)=>{const t=db.transaction("recs","readwrite");t.objectStore("recs").delete(id);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);});}
+function hzSName(i){return SURAHS[i][0].replace(/^سُورَةُ\s*/,"").replace(/^سورة\s*/,"");}
+function hifzSheet(){
+ S.quranR=S.quranR||"warsh";const H=hzState();let hzRange=null,hzHide=false,hzRec=null,hzChunks=[],hzRecId=null,hzBtn=null;
+ openSheet('<h3>'+tr("حفظ القرآن")+'</h3><div class="field"><label>'+tr("السورة")+'</label><select id="hzSura">'+SURAHS.map((s,i)=>'<option value="'+i+'">'+(i+1)+'. '+hzSName(i)+' — '+s[1]+'</option>').join("")+'</select></div><div style="display:flex;gap:8px"><div class="field" style="flex:1"><label>'+tr("من آية")+'</label><input type="number" id="hzA1" min="1" value="1"></div><div class="field" style="flex:1"><label>'+tr("إلى آية")+'</label><input type="number" id="hzA2" min="1" value="5"></div></div><div class="center" style="margin:4px 0 8px;gap:8px"><button class="btn" id="hzShow">'+tr("عرض الآيات")+'</button><button class="btn ghost" id="hzHideBtn">'+tr("إخفاء النص")+'</button></div><div id="hzBody"></div><div class="field"><label>'+tr("تسجيل التسميع")+'</label><div class="center" style="margin:4px 0"><button class="btn gold" id="hzRecBtn">'+tr("🎙 سجّل تسميعك")+'</button></div><div id="hzRecs"></div><p class="muted" style="margin-top:4px">'+tr("تسميعك يُحفظ على جهازك فقط.")+'</p></div>');
+ const si=()=>+document.getElementById("hzSura").value;
+ const rng=()=>{const a1=Math.max(1,+document.getElementById("hzA1").value||1);const n=SURAHS[si()][1];const a2=Math.min(n,Math.max(a1,+document.getElementById("hzA2").value||a1));return{si:si(),a1:a1,a2:a2};};
+ const prog=()=>{const m=H.mem[hzRange.si]||[];let c=0;for(let k=hzRange.a1;k<=hzRange.a2;k++)if(m.includes(k))c++;return{c:c,n:hzRange.a2-hzRange.a1+1};};
+ const renderBody=()=>{
+  loadQuran(S.quranR,()=>{
+   const txt=window[S.quranR==="hafs"?"QHAFS":"QWARSH"][hzRange.si];
+   let out='<div class="field">';
+   for(let k=hzRange.a1;k<=hzRange.a2;k++){const done=(H.mem[hzRange.si]||[]).includes(k);
+    out+='<div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px"><input type="checkbox" data-hzm="'+k+'"'+(done?" checked":"")+' style="margin-top:6px"><div style="flex:1;font-size:1.05rem;line-height:2">'+(hzHide?'<span style="letter-spacing:8px;color:var(--muted)">•••</span>':txt[k-1])+' <span style="color:var(--gd);font-family:Amiri">﴿'+arNum(k)+'﴾</span></div></div>';}
+   const p=prog();
+   out+='</div><div class="field"><label>'+tr("التقدم")+'</label><div style="height:10px;background:var(--line);border-radius:6px;overflow:hidden"><div id="hzFill" style="height:100%;background:var(--gd);width:'+Math.round(p.c/p.n*100)+'%;transition:width .3s"></div></div><div class="muted" style="text-align:center;margin-top:4px" id="hzPct">'+p.c+' / '+p.n+' '+tr("حفظتها")+'</div></div>';
+   document.getElementById("hzBody").innerHTML=out;
+   document.querySelectorAll("[data-hzm]").forEach(cb=>cb.addEventListener("change",()=>{const s=hzRange.si;H.mem[s]=H.mem[s]||[];const k=+cb.dataset.hzm;const ix=H.mem[s].indexOf(k);if(cb.checked&&ix<0)H.mem[s].push(k);if(!cb.checked&&ix>=0)H.mem[s].splice(ix,1);saveS();const q=prog();document.getElementById("hzFill").style.width=Math.round(q.c/q.n*100)+"%";document.getElementById("hzPct").textContent=q.c+" / "+q.n+" "+tr("حفظتها");}));
+  });};
+ const renderRecs=()=>{
+  const el=document.getElementById("hzRecs");if(!el)return;
+  el.innerHTML=H.recs.length?H.recs.map((r,j)=>'<div class="row"><div class="t1">'+hzSName(r.si)+' ﴿'+arNum(r.a1)+'-'+arNum(r.a2)+'﴾</div><button class="del" data-hzp="'+j+'" style="min-width:38px">▶</button><button class="del" data-hzd="'+j+'">'+tr("حذف")+'</button></div>').join(""):'<p class="muted">'+tr("لا تسجيلات بعد.")+'</p>';
+  el.querySelectorAll("[data-hzp]").forEach(b=>b.addEventListener("click",async()=>{const r=H.recs[+b.dataset.hzp];const blob=await hzGet(r.id);if(!blob){toast(tr("ملف غير صالح"));return;}new Audio(URL.createObjectURL(blob)).play();toast(tr("▶ الصوت يشتغل الآن"));}));
+  el.querySelectorAll("[data-hzd]").forEach(b=>b.addEventListener("click",async()=>{const j=+b.dataset.hzd;const r=H.recs[j];await hzDel(r.id).catch(()=>{});H.recs.splice(j,1);saveS();renderRecs();}));};
+ document.getElementById("hzShow").addEventListener("click",()=>{hzRange=rng();renderBody();});
+ document.getElementById("hzHideBtn").addEventListener("click",e=>{if(!hzRange){hzRange=rng();}hzHide=!hzHide;e.target.textContent=hzHide?tr("إظهار النص"):tr("إخفاء النص");renderBody();});
+ renderRecs();
+ document.getElementById("hzRecBtn").addEventListener("click",async e=>{
+  if(hzRec){hzRec.stop();return;}
+  if(!hzRange)hzRange=rng();
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});
+   hzRec=new MediaRecorder(st);hzChunks=[];hzRecId="h"+Date.now();
+   hzRec.ondataavailable=ev=>{if(ev.data.size)hzChunks.push(ev.data);};
+   hzRec.onstop=async()=>{st.getTracks().forEach(t=>t.stop());const blob=new Blob(hzChunks,{type:hzRec.mimeType||"audio/webm"});const r={id:hzRecId,si:hzRange.si,a1:hzRange.a1,a2:hzRange.a2,ts:Date.now()};try{await hzPut(hzRecId,blob);}catch(err){}
+    H.recs.unshift(r);saveS();hzRec=null;hzBtn.textContent=tr("🎙 سجّل تسميعك");renderRecs();toast(tr("انتهى التسجيل"));};
+   hzRec.start();hzBtn=e.target;e.target.textContent=tr("⏹ إيقاف التسجيل");toast("⏺ "+tr("تسجيل التسميع"));
+  }catch(err){toast(tr("التسجيل يحتاج إذن الميكروفون"));}
+ });
+}
+/* ---------- NAV ---------- */
+function go(name){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ $("screen-"+name).classList.add("active");
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.go===name));
+ window.scrollTo(0,0);}
+document.querySelectorAll("#nav button,[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+$("btnMore").addEventListener("click",()=>go("more"));
+function openSheet(html){$("sheetContent").innerHTML=html;$("sheetOverlay").classList.add("show");}
+$("sheetOverlay").addEventListener("click",e=>{if(e.target===$("sheetOverlay"))$("sheetOverlay").classList.remove("show");});
+function closeSheet(){$("sheetOverlay").classList.remove("show");}
+/* ---------- AUDIO ENGINE ---------- */
+let AC=null;
+function ac(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC;}
+let ringNodes=null;
+function startTone(kind,{gradual=false,vol=1}={}){
+ stopTone();
+ const a=ac();const g=a.createGain();g.connect(a.destination);
+ const t0=a.currentTime;
+ if(gradual)g.gain.setValueAtTime(0.001,t0),g.gain.linearRampToValueAtTime(vol*0.5,t0+30);
+ else g.gain.setValueAtTime(vol*0.5,t0);
+ const src=a.createBufferSource();
+ const len=a.sampleRate*2,buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);
+ for(let i=0;i<len;i++){const p=i/a.sampleRate;d[i]=(Math.sin(2*Math.PI*440*p)+0.5*Math.sin(2*Math.PI*660*p)+0.3*Math.sin(2*Math.PI*880*p))*Math.exp(-3*((p*2)%1));}
+ src.buffer=buf;src.loop=true;src.connect(g);src.start();
+ ringNodes={g,src};
+}
+function stopTone(){if(ringNodes){try{ringNodes.src.stop();}catch(e){}ringNodes=null;}}
+let vibrateInt=null;
+function startVibrate(){if(!navigator.vibrate)return;if(vibrateInt)return;vibrateInt=setInterval(()=>navigator.vibrate([600,300]),1100);}
+function stopVibrate(){if(vibrateInt){clearInterval(vibrateInt);vibrateInt=null;}}
+/* ---------- IndexedDB for user files ---------- */
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open("raf-db",1);
+ r.onupgradeneeded=e=>{e.target.result.createObjectStore("files",{keyPath:"id"});};
+ r.onsuccess=e=>res(e.target.result);r.onerror=()=>rej(r.error);});}
+async function idbPut(o){const db=await idb();return new Promise((res,rej)=>{const tx=db.transaction("files","readwrite");tx.objectStore("files").put(o);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
+async function idbAll(){const db=await idb();return new Promise((res,rej)=>{const q=db.transaction("files").objectStore("files").getAll();q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});}
+async function idbDel(id){const db=await idb();return new Promise(res=>{const tx=db.transaction("files","readwrite");tx.objectStore("files").delete(id);tx.oncomplete=res;});}
+let FILE_URLS={};
+async function loadFileUrls(){FILE_URLS={};(await idbAll()).forEach(f=>FILE_URLS[f.id]=URL.createObjectURL(f.blob));}
+/* ---------- ALARMS ---------- */
+let ALARMS=JSON.parse(localStorage.getItem("raf_alarms")||"[]");
+function saveAlarms(){localStorage.setItem("raf_alarms",JSON.stringify(ALARMS));}
+function renderAlarms(){
+ const el=$("alarmList");
+ if(!ALARMS.length){el.innerHTML='<p class="muted" style="margin-bottom:10px">لا منبهات بعد. أضف أول منبه لك.</p>';return;}
+ el.innerHTML=ALARMS.map(a=>{
+  const days=a.days&&a.days.length?a.days.map(d=>["ح","ن","ث","ر","خ","ج","س"][d]).join(" "):"يومياً";
+  let toneName="نغمة مدمجة";
+  if(a.tone&&a.tone.type==="file")toneName=(a.tone.name||"ملف");
+  if(a.tone&&a.tone.type==="nasheed")toneName="نشيد: "+(a.tone.name||"");
+  if(a.tone&&a.tone.type==="adhan")toneName="الأذان";
+  return '<div class="list-item"><label class="switch"><input type="checkbox" data-alarm-toggle="'+a.id+'" '+(a.enabled?"checked":"")+'><span></span></label>'+
+   '<div class="grow"><div class="t1" style="direction:ltr;text-align:right">'+pad2(a.h)+":"+pad2(a.m)+'</div><div class="t2">'+(a.label||"منبه")+" · "+days+" · "+toneName+(a.gradual?" · متدرّج":"")+(a.vibrate?" · اهتزاز":"")+'</div></div>'+
+   '<button class="del" data-alarm-del="'+a.id+'">حذف</button></div>';}).join("");
+ el.querySelectorAll("[data-alarm-toggle]").forEach(i=>i.addEventListener("change",e=>{const a=ALARMS.find(x=>x.id===e.target.dataset.alarmToggle);a.enabled=e.target.checked;a.lastFired=null;saveAlarms();}));
+ el.querySelectorAll("[data-alarm-del]").forEach(i=>i.addEventListener("click",e=>{ALARMS=ALARMS.filter(x=>x.id!==e.target.dataset.alarmDel);saveAlarms();renderAlarms();}));
+}
+function nasheedOptions(){const opts=['<option value="built">نغمة مدمجة لطيفة</option>','<option value="adhan">الأذان</option>'];
+ if(FILE_URLS["__adhan"])opts.push('<option value="__adhan">أذان مرفوع من جهازك</option>');
+ Object.keys(FILE_URLS).filter(id=>id!=="__adhan").forEach(id=>{const f=NASHEEDS.find(x=>x.id===id);opts.push('<option value="'+id+'">'+(f?f.name:"ملف")+"</option>");});
+ return opts.join("");}
+let NASHEEDS=JSON.parse(localStorage.getItem("raf_nasheeds")||"[]");
+function saveNasheeds(){localStorage.setItem("raf_nasheeds",JSON.stringify(NASHEEDS));}
+$("btnAddAlarm").addEventListener("click",()=>{
+ openSheet('<h3>منبه جديد</h3>'+
+ '<div class="field"><label>الوقت</label><input type="time" id="alTime" value="05:30"></div>'+
+ '<div class="field"><label>التسمية</label><input type="text" id="alLabel" placeholder="مثال: الاستيقاظ لصلاة الفجر"></div>'+
+ '<div class="field"><label>'+tr("أيام التكرار")+'</label><div class="chips" id="alDays">'+["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"].map((d,i)=>'<button class="chip" data-d="'+i+'">'+dayName(i)+"</button>").join("")+'</div><p class="muted">'+tr("بدون اختيار: يكرر يومياً")+'</p></div>'+
+ '<div class="field"><label>الصوت</label><select id="alTone">'+nasheedOptions()+'</select></div>'+
+ '<div class="row"><div class="t1">صوت متدرّج</div><label class="switch"><input type="checkbox" id="alGradual" checked><span></span></label></div>'+
+ '<div class="row"><div class="t1">اهتزاز</div><label class="switch"><input type="checkbox" id="alVib" checked><span></span></label></div>'+
+ '<div class="row"><div class="t1">غفوة (دقائق)</div><input type="number" id="alSnooze" value="5" min="1" max="30" style="width:80px"></div>'+
+ '<button class="btn" id="alSave" style="width:100%;margin-top:10px">حفظ المنبه</button>');
+ let days=new Set();
+ document.querySelectorAll("#alDays .chip").forEach(c=>c.addEventListener("click",()=>{const d=+c.dataset.d;if(days.has(d)){days.delete(d);c.classList.remove("on");}else{days.add(d);c.classList.add("on");}}));
+ $("alSave").addEventListener("click",()=>{
+  const v=$("alTime").value.split(":");const tid=$("alTone").value;
+  let tone={type:"built"};if(tid==="adhan")tone={type:"adhan"};else if(tid!=="built"){const n=NASHEEDS.find(x=>x.id===tid)||Object.keys(FILE_URLS).includes(tid);tone=n?{type:"nasheed",id:tid,name:tid==="__adhan"?"أذان مرفوع من جهازك":(NASHEEDS.find(x=>x.id===tid)||{name:"ملف"}).name}:{type:"file",id:tid,name:"ملف"};}
+  ALARMS.push({id:Date.now()+"",h:+v[0],m:+v[1],label:$("alLabel").value,days:[...days],enabled:true,tone,gradual:$("alGradual").checked,vibrate:$("alVib").checked,snooze:+$("alSnooze").value||5,lastFired:null});
+  saveAlarms();renderAlarms();closeSheet();toast("تم حفظ المنبه");});
+});
+/* alarm engine */
+let ringing=null;
+function checkAlarms(now){
+ const key=pad2(now.getHours())+":"+pad2(now.getMinutes());
+ ALARMS.forEach(a=>{
+  if(!a.enabled)return;
+  if(a.h!==now.getHours()||a.m!==now.getMinutes())return;
+  if(a.days&&a.days.length&&!a.days.includes(now.getDay()))return;
+  if(a.lastFired===key+"-"+now.toDateString())return;
+  a.lastFired=key+"-"+now.toDateString();saveAlarms();
+  fireAlarm(a);});
+}
+function fireAlarm(a){
+ ringing={alarm:a};
+ $("ringTime").textContent=pad2(a.h)+":"+pad2(a.m);
+ $("ringLabel").textContent=a.label||"المنبه";
+ $("ringOverlay").classList.add("show");
+ playToneFor(a);
+ if(a.vibrate)startVibrate();
+ if(S.notify&&Notification&&Notification.permission==="granted"){try{new Notification("رجال الفجر",{body:(a.label||"المنبه")+" — "+pad2(a.h)+":"+pad2(a.m)});}catch(e){}}
+}
+function playToneFor(a){
+ const t=a.tone||{type:"built"};
+ if(t.type==="built")startTone("built",{gradual:a.gradual,vol:S.vol});
+ else{const url=FILE_URLS[t.id];const au=$("playerAudio");
+  if(url){au.src=url;au.loop=true;au.volume=a.gradual?0.05:S.vol;if(a.gradual){au.volume=0.05;let i=0;const iv=setInterval(()=>{i++;au.volume=Math.min(S.vol,0.05+i*0.02);if(i>40)clearInterval(iv);},1000);}au.play().catch(()=>{});ringing.audioEl=au;}
+  else startTone("built",{gradual:a.gradual,vol:S.vol});}
+}
+function stopRing(){
+ stopTone();stopVibrate();
+ if(ringing&&ringing.audioEl){ringing.audioEl.pause();ringing.audioEl.loop=false;}
+ $("ringOverlay").classList.remove("show");
+ if(ringing&&ringing.snoozed){const a=ringing.alarm;const d=new Date(Date.now()+a.snooze*60000);
+  ALARMS.push(Object.assign({},a,{id:Date.now()+"1",h:d.getHours(),m:d.getMinutes(),days:[],enabled:true,lastFired:null}));saveAlarms();renderAlarms();}
+ ringing=null;
+}
+$("ringStop").addEventListener("click",()=>{if(ringing)ringing.snoozed=false;stopRing();});
+$("ringSnooze").addEventListener("click",()=>{if(ringing)ringing.snoozed=true;stopRing();toast("غفوة "+(ringing?ringing.alarm.snooze:5)+" دقائق");});
+/* ---------- ADHAN ENGINE ---------- */
+let lastPrayerKey=null;
+function checkPrayerAudio(now){
+ if(!S.adhanOn)return;
+ const t=todayTimes();const names=["fajr","dhuhr","asr","maghrib","isha"];
+ const key=now.toDateString();
+ for(const n of names){const v=t[n];if(v===null)continue;
+  const d=new Date(now);d.setHours(Math.floor(v),Math.round((v%1)*60),0,0);
+  const k=key+n;
+  if(Math.abs(d-now)<60000&&lastPrayerKey!==k){lastPrayerKey=k;playAdhan(n);return;}
+  if(S.notifyBefore>0&&S.notify&&Notification&&Notification.permission==="granted"){
+   const nb=new Date(d.getTime()-S.notifyBefore*60000);
+   const kb="nb"+k+key;
+   if(Math.abs(nb-now)<60000&&!window["_"+kb]){window["_"+kb]=1;try{new Notification("رجال الفجر",{body:tr("تبقى ")+S.notifyBefore+tr(" دقائق على صلاة ")+prName(n)});}catch(e){}}}
+ }
+}
+function playAdhan(prayerName){
+ if(S.adhanStyle==="short"){startTone("short");setTimeout(stopTone,8000);toast(tr("حان الآن وقت صلاة ")+prName(prayerName));return;}
+ if(S.adhanVoice==="file"&&FILE_URLS["__adhan"]){const au=$("playerAudio");au.src=FILE_URLS["__adhan"];au.volume=S.vol;au.play().catch(()=>{});toast(tr("الأذان — صلاة ")+prName(prayerName));}
+ else{toast(tr("حان الآن وقت صلاة ")+prName(prayerName));startTone("adhan");setTimeout(stopTone,15000);}
+}
+/* ---------- NASHEED LIBRARY ---------- */
+const NCATS=["الكل","الفجر والصلاة","تحفيزية للاستيقاظ","رمضان","الأخلاق والوالدين","هادئة","أذان","المفضلة"];
+let ncat="الكل",plIndex=-1,plRepeat=false,plShuffle=false,plNowId=null;
+function renderNasheeds(){
+ const tabs=$("nasheedTabs");
+ tabs.innerHTML=NCATS.map(c=>'<button class="'+(c===ncat?"on":"")+'" data-c="'+c+'">'+c+"</button>").join("");
+ tabs.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ncat=b.dataset.c;renderNasheeds();}));
+ let items=NASHEEDS;
+ if(ncat==="المفضلة")items=items.filter(n=>n.fav);else if(ncat!=="الكل")items=items.filter(n=>n.cat===ncat);
+ const el=$("nasheedList");
+ el.innerHTML=items.length?items.map(n=>'<div class="list-item"><div class="grow"><div class="t1">'+n.name+'</div><div class="t2">'+n.cat+(n.fav?" · مفضلة":"")+'</div></div><button class="btn small" data-play="'+n.id+'">▶ تشغيل</button><button class="del" data-fav="'+n.id+'">'+(n.fav?"★":"☆")+'</button><button class="del" data-ndel="'+n.id+'">حذف</button></div>').join(""):'<p class="muted" style="margin-bottom:10px">لا أناشيد في هذا التصنيف بعد. ارفع نشيداً من جهازك، وسيتوفر كنغمة للمنبه أيضاً.</p>';
+ el.querySelectorAll("[data-play]").forEach(b=>b.addEventListener("click",()=>playNasheed(b.dataset.play)));
+ el.querySelectorAll("[data-fav]").forEach(b=>b.addEventListener("click",()=>{const n=NASHEEDS.find(x=>x.id===b.dataset.fav);n.fav=!n.fav;saveNasheeds();renderNasheeds();}));
+ el.querySelectorAll("[data-ndel]").forEach(b=>b.addEventListener("click",async()=>{const id=b.dataset.ndel;await idbDel(id);delete FILE_URLS[id];NASHEEDS=NASHEEDS.filter(x=>x.id!==id);saveNasheeds();renderNasheeds();}));
+}
+function openNasheedUpload(){
+ openSheet('<h3>رفع نشيد</h3><div class="field"><label>اسم النشيد</label><input type="text" id="nsName" placeholder="اسم النشيد"></div>'+
+ '<div class="field"><label>التصنيف</label><select id="nsCat">'+NCATS.slice(1).map(c=>"<option>"+c+"</option>").join("")+'</select></div>'+
+ '<div class="field"><label>الملف الصوتي (mp3)</label><input type="file" id="nsFile" accept="audio/*"></div>'+
+ '<button class="btn" id="nsSave" style="width:100%">إضافة للمكتبة</button>');
+ $("nsSave").addEventListener("click",async()=>{
+  const f=$("nsFile").files[0];if(!f){toast("اختر ملفاً صوتياً أولاً");return;}
+  const id="f"+Date.now();
+  await idbPut({id,blob:f});loadFileUrls();
+  NASHEEDS.push({id,name:$("nsName").value||f.name,cat:$("nsCat").value,fav:false});
+  saveNasheeds();renderNasheeds();closeSheet();toast("أضيف النشيد — تجده في قسم الأناشيد");});
+}
+$("btnAddNasheed").addEventListener("click",openNasheedUpload);
+function syncNasBtns(){const au=$("playerAudio");document.querySelectorAll("[data-play]").forEach(b=>{const on=b.dataset.play===plNowId&&!au.paused;b.innerHTML=on?"⏸ إيقاف":"▶ تشغيل";});}
+function playNasheed(id){
+ plIndex=NASHEEDS.findIndex(n=>n.id===id);if(plIndex<0)return;
+ const n=NASHEEDS[plIndex];const au=$("playerAudio");
+ if(plNowId===id&&!au.paused){au.pause();plNowId=null;syncNasBtns();return;}
+ plNowId=id;au.src=FILE_URLS[n.id]||"";au.loop=plRepeat;au.volume=S.vol;au.play().catch(()=>{});
+ $("player").style.display="flex";$("plName").textContent=n.name;$("plCat").textContent=n.cat;
+ $("favPath").setAttribute("fill",n.fav?(COLORS[S.color]||COLORS.gold)[2]:"#e8c96a");syncNasBtns();
+}
+$("playerAudio").addEventListener("pause",()=>syncNasBtns());
+$("playerAudio").addEventListener("play",()=>syncNasBtns());
+$("plPlay").addEventListener("click",()=>{const au=$("playerAudio");if(au.paused){au.play();$("plPlayIcon").innerHTML='<path d="M7 5v14l12-7z"/>';}else{au.pause();$("plPlayIcon").innerHTML='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';}});
+$("plNext").addEventListener("click",()=>{if(!NASHEEDS.length)return;playNasheed(NASHEEDS[(plIndex+1)%NASHEEDS.length].id);});
+$("plPrev").addEventListener("click",()=>{if(!NASHEEDS.length)return;playNasheed(NASHEEDS[(plIndex-1+NASHEEDS.length)%NASHEEDS.length].id);});
+$("plRepeat").addEventListener("click",()=>{plRepeat=!plRepeat;$("playerAudio").loop=plRepeat;toast(plRepeat?"التكرار مفعّل":"التكرار موقوف");});
+$("plFav").addEventListener("click",()=>{if(plIndex<0)return;const n=NASHEEDS[plIndex];n.fav=!n.fav;saveNasheeds();$("favPath").setAttribute("fill",n.fav?(COLORS[S.color]||COLORS.gold)[2]:"#e8c96a");renderNasheeds();});
+$("playerAudio").addEventListener("ended",()=>{if(plRepeat)return;if(plShuffle&&NASHEEDS.length)playNasheed(NASHEEDS[Math.floor(Math.random()*NASHEEDS.length)].id);else if(plIndex<NASHEEDS.length-1)playNasheed(NASHEEDS[plIndex+1].id);});
+/* ---------- CALENDAR ---------- */
+let calY=2027,calM=11;
+function renderCalendar(){
+ const first=new Date(calY,calM,1);const start=new Date(first);start.setDate(1-first.getDay());
+ const yName=$("calMonthName");yName.textContent=moName(calM)+" "+calY;
+ $("calYearLbl").textContent=calY;
+ const grid=$("calGrid");grid.innerHTML=DAYS_AR.map((d,i)=>'<div class="dow">'+dayName(i)+"</div>").join("");
+ const evs=yearEvents(calY);
+ for(let i=0;i<42;i++){
+  const d=new Date(start);d.setDate(start.getDate()+i);
+  const hj=hijriOf(d);
+  const isOther=d.getMonth()!==calM;
+  const isFri=d.getDay()===5;
+  const isToday=d.toDateString()===new Date().toDateString();
+  const ev=evs.find(e=>e.date.toDateString()===d.toDateString());
+  const cls="day"+(isFri?" fri":"")+(isToday?" today":"");
+  const st=isOther?'style="opacity:.35"':"";
+  const cell='<div class="'+cls+'" '+st+' data-day="'+d.toISOString()+'" title="'+(ev?ev.name:"")+'">'+
+   '<span class="gd">'+d.getDate()+"</span>"+(hj?'<span class="hd">'+hj.d+"</span>":"")+(ev?'<span class="dot"></span>':"")+"</div>";
+  grid.insertAdjacentHTML("beforeend",cell);
+ }
+ grid.querySelectorAll("[data-day]").forEach(c=>c.addEventListener("click",()=>daySheet(new Date(c.dataset.day))));
+ const evEl=$("calEvents");
+ evEl.innerHTML=evs.map(e=>'<div class="ev"><span class="d">'+e.date.getDate()+" "+moName(e.date.getMonth())+'</span><span>'+e.name+"</span></div>").join("")||'<p class="muted">لا مناسبات.</p>';
+}
+const OCC=[
+ {hM:9,hD:1,name:"أول رمضان"},
+ {hM:10,hD:1,name:"عيد الفطر"},
+ {hM:12,hD:10,name:"عيد الأضحى"},
+ {hM:1,hD:1,name:"رأس السنة الهجرية"},
+ {hM:1,hD:10,name:"يوم عاشوراء"},
+ {hM:3,hD:12,name:"المولد النبوي"}
+];
+function yearEvents(y){
+ const evs=[];const start=new Date(y,0,1);
+ for(let i=0;i<(y===2026?366:365);i++){
+  const d=new Date(start);d.setDate(start.getDate()+i);
+  const hj=hijriOf(d);if(!hj)continue;
+  const occ=OCC.find(o=>o.hM===hj.m&&o.hD===hj.d);
+  if(occ){const adj=S.eventAdjust[occ.name];const dd=adj?new Date(y,0,1+adj-1):d;
+   evs.push({name:occ.name,date:adj?new Date(new Date(d).setDate(d.getDate()+adj)):d});}
+ }
+ const seen=new Set();return evs.filter(e=>{const k=e.name+e.date.toDateString();if(seen.has(k)||e.date.getFullYear()!==y&&e.date.getFullYear()!==y-1&&e.date.getFullYear()!==y+1)return false;seen.add(k);return e.date.getFullYear()===y;});
+}
+$("calPrev").addEventListener("click",()=>{calM--;if(calM<0){calM=11;calY--;}renderCalendar();});
+$("calNext").addEventListener("click",()=>{calM++;if(calM>11){calM=0;calY++;}renderCalendar();});
+function daySheet(d){
+ const notes=JSON.parse(localStorage.getItem("raf_notes")||"{}");
+ const k=d.toDateString();
+ openSheet('<h3>'+new Intl.DateTimeFormat(S.lang==="ar"?"ar":S.lang,{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(d)+"</h3>"+
+ '<p class="muted">'+(hijriOf(d)?hijriOf(d).d+" "+H_MONTHS[hijriOf(d).m-1]+" "+hijriOf(d).y+" هـ":"")+"</p>"+
+ '<div class="field"><label>ملاحظة / موعد شخصي</label><textarea id="dayNote" style="width:100%;min-height:80px;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--panel2);color:var(--text);font-family:inherit">'+(notes[k]||"")+"</textarea></div>"+
+ '<button class="btn" id="daySave" style="width:100%">حفظ</button>');
+ $("daySave").addEventListener("click",()=>{const v=$("dayNote").value;if(v)notes[k]=v;else delete notes[k];localStorage.setItem("raf_notes",JSON.stringify(notes));closeSheet();toast("حفظت الملاحظة");});
+}
+$("btnEditEvents").addEventListener("click",()=>{
+ openSheet('<h3>تعديل تواريخ المناسبات</h3><p class="muted">عدّل الفرق بالأيام (سالب = أسبق) حسب رؤية الهلال في منطقتك.</p>'+
+ OCC.map(o=>'<div class="row"><div class="t1">'+o.name+'</div><input type="number" data-ev="'+o.name+'" value="'+(S.eventAdjust[o.name]||0)+'" style="width:80px"></div>').join("")+
+ '<button class="btn" id="evSave" style="width:100%;margin-top:10px">حفظ التعديلات</button>');
+ $("evSave").addEventListener("click",()=>{document.querySelectorAll("[data-ev]").forEach(i=>{const v=+i.value;const n=i.dataset.ev;if(v)S.eventAdjust[n]=v;else delete S.eventAdjust[n];});saveS();renderCalendar();closeSheet();toast("حفظت التعديلات");});
+});
+/* ---------- RAMADAN ---------- */
+$("btnRamadan").addEventListener("click",()=>{
+ const y=calY;const evs=yearEvents(y);const rm=evs.find(e=>e.name==="أول رمضان");const eid=evs.find(e=>e.name==="عيد الفطر");
+ const rmD=rm?rm.date:new Date(y,1,8);
+ const days=Math.ceil((rmD-new Date())/86400000);
+ const l=loc();
+ let rows="";for(let i=0;i<Math.min(10,30);i++){const d=new Date(rmD);d.setDate(rmD.getDate()+i);const pt=prayerTimes(d,l.lat,l.lng,l.tz,S.method);
+  rows+="<tr><td>"+(i+1)+"</td><td>"+d.getDate()+" "+moName(d.getMonth())+"</td><td>"+fmtT(pt.fajr-10/60)+"</td><td>"+fmtT(pt.fajr)+"</td><td>"+fmtT(pt.maghrib)+"</td></tr>";}
+ const kh=S.khatma;const done=Object.values(kh).filter(Boolean).length;
+ openSheet('<h3>رمضان المبارك</h3>'+
+ '<div class="countline">تبدأ رمضان '+(rm?new Intl.DateTimeFormat(S.lang==="ar"?"ar":S.lang,{day:"numeric",month:"long"}).format(rmD):"—")+"<br>باقي <b>"+Math.max(0,days)+" يوم</b>"+(eid?"<br>عيد الفطر بعد <b>"+Math.max(0,Math.ceil((eid.date-new Date())/86400000))+" يوم</b>":"")+"</div>"+
+ '<p class="muted" style="margin:10px 0 4px">دعاء الإفطار: ذهب الظمأ وابتلّت العروق وثبت الأجر إن شاء الله</p>'+
+ '<h3 style="margin-top:14px">جدول الإمساك والإفطار (أيام رمضان الأولى)</h3><table class="tbl"><tr><th>اليوم</th><th>التاريخ</th><th>السحور</th><th>الإمساك</th><th>الإفطار</th></tr>'+rows+"</table>"+
+ '<h3 style="margin-top:14px">جدول ختم القرآن</h3><div class="prog"><i style="width:'+(done/30*100)+'%"></i></div><p class="muted">'+done+" من 30 جزءاً</p>"+
+ '<div class="chips" style="margin-top:8px">'+Array.from({length:30},(_,i)=>'<button class="chip '+(kh[i+1]?"on":"")+'" data-jz="'+(i+1)+'">جزء '+(i+1)+"</button>").join("")+"</div>");
+ document.querySelectorAll("[data-jz]").forEach(b=>b.addEventListener("click",()=>{const j=b.dataset.jz;kh[j]=!kh[j];S.khatma=kh;saveS();$("btnRamadan").click();}));
+});
+/* ---------- ATHKAR ---------- */
+const ATHKAR={
+ "أذكار الصباح":[["أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ","مسلم"],
+ ["اللَّهُ أَكْبَرُ كَبِيرًا وَالْحَمْدُ لِلَّهِ كَثِيرًا وَسُبْحَانَ اللَّهِ بُكْرَةً وَأَصِيلًا","النسائي"],
+ ["أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ","مسلم"],
+ ["اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا","ابن ماجه"],
+ ["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ","مسلم"],
+ ["اللَّهُمَّ عَافِنِي فِي بَدَنِي وَسَمْعِي وَبَصَرِي","أبو داود"]],
+ "أذكار المساء":[["أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ","مسلم"],
+ ["بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ","الترمذي"],
+ ["اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ","الترمذي"],
+ ["أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ مِائَةَ مَرَّةٍ","البخاري"]],
+ "أذكار النوم":[["بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا","البخاري"],
+ ["اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ وَفَوَّضْتُ أَمْرِي إِلَيْكَ","البخاري"],
+ ["قراءة آية الكرسي وسورتي الإخلاص والمعوذتين","السنّة"]],
+ "أذكار الاستيقاظ":[["الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ","البخاري"],
+ ["لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ","النسائي"]],
+ "أذكار بعد الصلاة":[["اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ","مسلم"],
+ ["سُبْحَانَ اللَّهِ (33) وَالْحَمْدُ لِلَّهِ (33) وَاللَّهُ أَكْبَرُ (33)","مسلم"],
+ ["اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ","أبو داود"]],
+ "أدعية متنوعة":[["رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","البقرة 201"],
+ ["اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى","مسلم"],
+ ["رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي","طه 25-26"]]
+};
+let athkarFav=JSON.parse(localStorage.getItem("raf_athkar_fav")||"[]");
+function athkarSheet(){
+ const cats=Object.keys(ATHKAR);
+ openSheet('<h3>الأذكار</h3><div class="tabs">'+cats.map((c,i)=>'<button data-ath="'+i+'" class="'+(i===0?"on":"")+'">'+c+"</button>").join("")+"</div>"+
+ '<div id="athList"></div>');
+ const show=i=>{$("athList").innerHTML=ATHKAR[cats[i]].map((a,j)=>'<div class="athkar-item">'+a[0]+'<span class="src">'+a[1]+"</span></div>").join("");};
+ show(0);
+ document.querySelectorAll("[data-ath]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-ath]").forEach(x=>x.classList.remove("on"));b.classList.add("on");show(+b.dataset.ath);}));
+}
+/* ---------- TASBIH ---------- */
+const DHIKR=["سُبْحَانَ اللَّهِ","الْحَمْدُ لِلَّهِ","اللَّهُ أَكْبَرُ","لَا إِلَٰهَ إِلَّا اللَّهُ","أَسْتَغْفِرُ اللَّهَ"];
+function tasbihSheet(){
+ openSheet('<h3>السبحة الإلكترونية</h3>'+
+ '<div class="field"><label>الذكر</label><select id="tbDhikr">'+DHIKR.map((d,i)=>'<option value="'+i+'">'+d+"</option>").join("")+"</select></div>"+
+ '<div class="tasbih-circle" id="tbCircle"><div id="tbCount">'+S.tasbihCount+'</div><div style="font-size:.8rem;color:#cfe0d6">اضغط للتسبيح</div></div>'+
+ '<div class="center"><button class="btn small ghost" id="tbReset">تصفير العدّاد</button> <button class="btn small ghost" id="tbTotal">المجموع: '+S.tasbihTotal+"</button></div>"+
+ '<p class="muted center">الاهتزاز عند كل تسبيحة '+(S.vibrate?"مفعّل":"موقوف")+" — عدّادك محفوظ تلقائياً</p>");
+ $("tbDhikr").value=S.tasbihDhikr;
+ $("tbCircle").addEventListener("click",()=>{S.tasbihCount++;S.tasbihTotal++;S.tasbihDhikr=+$("tbDhikr").value;$("tbCount").textContent=S.tasbihCount;saveS();if(S.vibrate&&navigator.vibrate)navigator.vibrate(60);});
+ $("tbReset").addEventListener("click",()=>{S.tasbihCount=0;saveS();$("tbCount").textContent="0";});
+ $("tbTotal").addEventListener("click",()=>toast("مجموع تسبيحاتك: "+S.tasbihTotal));
+}
+/* ---------- TOOLS ---------- */
+function toolsSheet(kind){
+ if(kind==="quran"){quranSheet();return;}
+ if(kind==="hifz"){hifzSheet();return;}
+ if(kind==="library"){librarySheet();return;}
+ if(kind==="world"){
+  openSheet('<h3>الساعة العالمية</h3><div id="worldList"></div><div class="field"><label>أضف مدينة</label><select id="wcAdd"><option value="">اختر مدينة…</option>'+CITIES.map((c,i)=>'<option value="'+i+'">'+c.name+"</option>").join("")+'</select></div>');
+  const render=()=>{$("worldList").innerHTML=S.worldCities.length?S.worldCities.map((wi,j)=>{const c=CITIES[wi];const t=new Date(Date.now()+(c.tz*60+new Date().getTimezoneOffset())*60000);
+   return '<div class="row"><div class="t1">'+c.name+'</div><div style="direction:ltr;font-weight:900">'+pad2(t.getHours())+":"+pad2(t.getMinutes())+'</div><button class="del" data-wcdel="'+j+'">حذف</button></div>';}).join(""):'<p class="muted">لم تضف مدناً بعد.</p>';
+   document.querySelectorAll("[data-wcdel]").forEach(b=>b.addEventListener("click",()=>{S.worldCities.splice(+b.dataset.wcdel,1);saveS();render();}));};
+  render();
+  $("wcAdd").addEventListener("change",e=>{if(e.target.value!==""){S.worldCities.push(+e.target.value);saveS();render();}});
+ }
+ if(kind==="stopwatch"){
+  openSheet('<h3>ساعة الإيقاف</h3><div class="bigtime" id="swDisp">00:00.0</div><div class="center"><button class="btn" id="swStart">ابدأ</button> <button class="btn ghost" id="swReset">تصفير</button></div><div id="swLaps" class="muted" style="margin-top:10px;text-align:center"></div>');
+  let t0=null,acc=0,iv=null;
+  const fmt=ms=>pad2(Math.floor(ms/60000))+":"+pad2(Math.floor(ms%60000/1000))+"."+Math.floor(ms%1000/100);
+  $("swStart").addEventListener("click",()=>{if(t0){acc+=Date.now()-t0;t0=null;clearInterval(iv);$("swStart").textContent="ابدأ";$("swLaps").innerHTML+="قيمة: "+fmt(acc)+"<br>";}else{t0=Date.now();$("swStart").textContent="توقّف";iv=setInterval(()=>{$("swDisp").textContent=fmt(acc+Date.now()-t0);},100);}});
+  $("swReset").addEventListener("click",()=>{t0=null;acc=0;clearInterval(iv);$("swDisp").textContent="00:00.0";$("swStart").textContent="ابدأ";$("swLaps").innerHTML="";});
+ }
+ if(kind==="timer"){
+  openSheet('<h3>المؤقت</h3><div class="field"><label>الدقائق</label><input type="number" id="tmMin" value="10" min="1"></div>'+
+  '<div class="chips"><button class="chip" data-t="5">5 د</button><button class="chip" data-t="10">10 د</button><button class="chip" data-t="15">15 د (دراسة)</button><button class="chip" data-t="25">25 د (بومودورو)</button><button class="chip" data-t="45">45 د (عمل)</button></div>'+
+  '<button class="btn" id="tmStart" style="width:100%;margin-top:10px">ابدأ المؤقت</button><div class="bigtime" id="tmDisp"></div>');
+  document.querySelectorAll("[data-t]").forEach(c=>c.addEventListener("click",()=>$("tmMin").value=c.dataset.t));
+  $("tmStart").addEventListener("click",()=>{const mins=+$("tmMin").value;const end=Date.now()+mins*60000;
+   const iv=setInterval(()=>{const left=end-Date.now();if(left<=0){clearInterval(iv);startTone("timer",{vol:S.vol});setTimeout(stopTone,6000);toast("انتهى الوقت");$("tmDisp").textContent="";}else $("tmDisp").textContent=pad2(Math.floor(left/60000))+":"+pad2(Math.floor(left%60000/1000));},250);closeSheet();toast("بدأ المؤقت");});
+ }
+ if(kind==="tasbih")tasbihSheet();
+ if(kind==="athkar")athkarSheet();
+ if(kind==="settings")settingsSheet();
+}
+/* ---------- LIBRARY ---------- */
+const ADHAN_LIB=[{"c": "الجزائر", "items": [{"n": "رابح بن دراح الجزائري", "u": "https://media.assabile.com/assabile/adhan_3435370/0bf83c80b583.mp3"}, {"n": "وليد مهساس", "u": "https://media.assabile.com/assabile/adhan_3435370/c2f99053fed8.mp3"}, {"n": "رياض الجزائري", "u": "https://media.assabile.com/assabile/adhan_3435370/c1e523eb696f.mp3"}, {"n": "حاج سليمان مختار", "u": "https://media.assabile.com/assabile/adhan_3435370/251cb703bcad.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/5e35645d76b2.mp3"}]}, {"c": "تونس", "items": [{"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/09215c77c5f0.mp3"}]}, {"c": "مكة", "items": [{"n": "محمد رمضان سعد", "u": "https://media.assabile.com/assabile/adhan_3435370/e9bb86af0d30.mp3"}, {"n": "علي بن أحمد ملا", "u": "https://media.assabile.com/assabile/adhan_3435370/54944191e2e2.mp3"}, {"n": "علي بن أحمد ملا", "u": "https://media.assabile.com/assabile/adhan_3435370/a3c148ae770f.mp3"}, {"n": "علي بن أحمد ملا", "u": "https://media.assabile.com/assabile/adhan_3435370/a4ab138564ce.mp3"}, {"n": "علي بن أحمد ملا", "u": "https://media.assabile.com/assabile/adhan_3435370/77873f64ead9.mp3"}, {"n": "علي بن أحمد ملا", "u": "https://media.assabile.com/assabile/adhan_3435370/166d1f7c435a.mp3"}, {"n": "علي بن أحمد ملا", "u": "https://media.assabile.com/assabile/adhan_3435370/3b44ab2cf844.mp3"}, {"n": "علي بن أحمد ملا", "u": "https://media.assabile.com/assabile/adhan_3435370/e78f06a068fc.mp3"}, {"n": "محمد خليل رمل", "u": "https://media.assabile.com/assabile/adhan_3435370/c7ba5fb672b3.mp3"}, {"n": "نايف صالح فيده", "u": "https://media.assabile.com/assabile/adhan_3435370/7f701468a8dc.mp3"}, {"n": "فاروق عبد الرحمن حضراوي", "u": "https://media.assabile.com/assabile/adhan_3435370/1aadb2df7d5c.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/518b4e081437.mp3"}]}, {"c": "المدينة", "items": [{"n": "عصام بخاري", "u": "https://media.assabile.com/assabile/adhan_3435370/7487fa449eeb.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/b30ca9a3e115.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/c84496bf1a8c.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/efc564e3b1d2.mp3"}]}, {"c": "القدس", "items": [{"n": "نور الدين حمزة المغربي", "u": "https://media.assabile.com/assabile/adhan_3435370/768559b47c2e.mp3"}, {"n": "ناجي قزاز", "u": "https://media.assabile.com/assabile/adhan_3435370/c888cbd50d15.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/03fb23407291.mp3"}]}, {"c": "مصر", "items": [{"n": "عمران منصور", "u": "https://media.assabile.com/assabile/adhan_3435370/68b0e4999e85.mp3"}, {"n": "عبد الله الذهبي", "u": "https://media.assabile.com/assabile/adhan_3435370/c2f802f38c47.mp3"}, {"n": "إبراهيم جبر أبو رحيق", "u": "https://media.assabile.com/assabile/adhan_3435370/e37acc95ebe1.mp3"}, {"n": "محمود الطوخي", "u": "https://media.assabile.com/assabile/adhan_3435370/bdf9f3101b4c.mp3"}, {"n": "أحمد علي", "u": "https://media.assabile.com/assabile/adhan_3435370/f77eba62a35f.mp3"}, {"n": "عبد الباسط عبد الصمد", "u": "https://media.assabile.com/assabile/adhan_3435370/1a014366658c.mp3"}, {"n": "عبد الباسط عبد الصمد", "u": "https://media.assabile.com/assabile/adhan_3435370/0e56abfb1eb3.mp3"}, {"n": "عبد الباسط عبد الصمد", "u": "https://media.assabile.com/assabile/adhan_3435370/566852c1d145.mp3"}, {"n": "عبد الباسط عبد الصمد", "u": "https://media.assabile.com/assabile/adhan_3435370/d336be9b95d7.mp3"}, {"n": "عبد الباسط عبد الصمد", "u": "https://media.assabile.com/assabile/adhan_3435370/02f1bec971bb.mp3"}, {"n": "عبد الباسط عبد الصمد", "u": "https://media.assabile.com/assabile/adhan_3435370/1125f640d83b.mp3"}, {"n": "عبد الباسط عبد الصمد", "u": "https://media.assabile.com/assabile/adhan_3435370/4318b757fd42.mp3"}, {"n": "مصطفى إسماعيل", "u": "https://media.assabile.com/assabile/adhan_3435370/dd5f42239b71.mp3"}, {"n": "محمود خليل الحصري", "u": "https://media.assabile.com/assabile/adhan_3435370/cdb24a4bd658.mp3"}, {"n": "محمد صديق المنشاوي", "u": "https://media.assabile.com/assabile/adhan_3435370/5771e6a59f2b.mp3"}, {"n": "محمد صديق المنشاوي", "u": "https://media.assabile.com/assabile/adhan_3435370/a2b25725149e.mp3"}, {"n": "ابو العينين شعيشع", "u": "https://media.assabile.com/assabile/adhan_3435370/414827669391.mp3"}, {"n": "أحمد نعينع", "u": "https://media.assabile.com/assabile/adhan_3435370/97ff79250506.mp3"}, {"n": "أحمد نعينع", "u": "https://media.assabile.com/assabile/adhan_3435370/da48b2a26635.mp3"}, {"n": "محمود علي البنا", "u": "https://media.assabile.com/assabile/adhan_3435370/48f9d6984758.mp3"}, {"n": "محمد رفعت", "u": "https://media.assabile.com/assabile/adhan_3435370/d8a3a72860e8.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/b97727c9dffc.mp3"}]}, {"c": "المغرب", "items": [{"n": "عمر القزابري", "u": "https://media.assabile.com/assabile/adhan_3435370/f77bff859f61.mp3"}, {"n": "كمال محمد المروش", "u": "https://media.assabile.com/assabile/adhan_3435370/dedbc7c0f60c.mp3"}]}, {"c": "السعودية", "items": [{"n": "حسن صلاح بعلول", "u": "https://media.assabile.com/assabile/adhan_3435370/a031983fa2b6.mp3"}, {"n": "ياسر الدوسري", "u": "https://media.assabile.com/assabile/adhan_3435370/f5370aa1a7e2.mp3"}, {"n": "ناصر القطامي", "u": "https://media.assabile.com/assabile/adhan_3435370/6f509ec934a4.mp3"}, {"n": "ناصر القطامي", "u": "https://media.assabile.com/assabile/adhan_3435370/d3aa494b7320.mp3"}, {"n": "حمدان المالكي", "u": "https://media.assabile.com/assabile/adhan_3435370/2bdf5fda46cf.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/81c22585afb5.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/d03e858bb952.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/101c4a790ab1.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/5a91acdece6e.mp3"}]}, {"c": "الكويت", "items": [{"n": "أحمد الطرابلسي", "u": "https://media.assabile.com/assabile/adhan_3435370/ebfa3977664d.mp3"}, {"n": "أحمد الطرابلسي", "u": "https://media.assabile.com/assabile/adhan_3435370/0ac57c399dc8.mp3"}, {"n": "أحمد الطرابلسي", "u": "https://media.assabile.com/assabile/adhan_3435370/37a192967b75.mp3"}, {"n": "أحمد الطرابلسي", "u": "https://media.assabile.com/assabile/adhan_3435370/9302b5c2153b.mp3"}, {"n": "أحمد الطرابلسي", "u": "https://media.assabile.com/assabile/adhan_3435370/31f4182515ea.mp3"}, {"n": "مشاري بن راشد العفاسي", "u": "https://media.assabile.com/assabile/adhan_3435370/b45e93f1efb3.mp3"}, {"n": "مشاري بن راشد العفاسي", "u": "https://media.assabile.com/assabile/adhan_3435370/e9ab8052fdb8.mp3"}, {"n": "مشاري بن راشد العفاسي", "u": "https://media.assabile.com/assabile/adhan_3435370/ddb21f7363eb.mp3"}, {"n": "مشاري بن راشد العفاسي", "u": "https://media.assabile.com/assabile/adhan_3435370/b91e1c5095cd.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/a4af4ff71c86.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/cd03fc75a7f2.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/c6bbb7699f82.mp3"}]}, {"c": "قطر", "items": [{"n": "ياسر عبد الله الحوري", "u": "https://media.assabile.com/assabile/adhan_3435370/1e21d991e100.mp3"}, {"n": "أحمد فخرو", "u": "https://media.assabile.com/assabile/adhan_3435370/ac58ff63de71.mp3"}, {"n": "أحمد العمادي", "u": "https://media.assabile.com/assabile/adhan_3435370/232673ccf543.mp3"}, {"n": "أحمد العمادي", "u": "https://media.assabile.com/assabile/adhan_3435370/3cf9690b4671.mp3"}, {"n": "أحمد العمادي", "u": "https://media.assabile.com/assabile/adhan_3435370/b22e0b06946e.mp3"}, {"n": "حسن خلفان", "u": "https://media.assabile.com/assabile/adhan_3435370/ebdaa88540dd.mp3"}, {"n": "صالح النابت", "u": "https://media.assabile.com/assabile/adhan_3435370/ac16894fd536.mp3"}, {"n": "علي حسن عبد الخالق", "u": "https://media.assabile.com/assabile/adhan_3435370/27662a08c410.mp3"}, {"n": "معاذ القاسمي", "u": "https://media.assabile.com/assabile/adhan_3435370/492b38278518.mp3"}, {"n": "ناصر العبد الجبار", "u": "https://media.assabile.com/assabile/adhan_3435370/f0c25ce57633.mp3"}]}, {"c": "العراق", "items": [{"n": "ياسين العساف", "u": "https://media.assabile.com/assabile/adhan_3435370/b0c404561e49.mp3"}]}, {"c": "الأردن", "items": [{"n": "محمد ناصرالدين الالباني", "u": "https://media.assabile.com/assabile/adhan_3435370/affead740cb6.mp3"}]}, {"c": "فلسطين", "items": [{"n": "صهيب هاني خطبا", "u": "https://media.assabile.com/assabile/adhan_3435370/7879228bc194.mp3"}]}, {"c": "سوريا", "items": [{"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/a5a348cb518f.mp3"}]}, {"c": "لبنان", "items": [{"n": "السيد متولي العال", "u": "https://media.assabile.com/assabile/adhan_3435370/152f81cfd66c.mp3"}, {"n": "عبد الرزاق صالح", "u": "https://media.assabile.com/assabile/adhan_3435370/83d71480327a.mp3"}]}, {"c": "الإمارات", "items": [{"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/19de39ba56eb.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/c1dea6614fdb.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/bb596a0f509b.mp3"}]}, {"c": "عمان", "items": [{"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/062d856eb556.mp3"}]}, {"c": "تركيا", "items": [{"n": "أنور دومان", "u": "https://media.assabile.com/assabile/adhan_3435370/4da17588fe1b.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/3073e5ff27a5.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/baab3a1b17ef.mp3"}]}];
+const Q_KIDS=[["تلاوة ١ — الحسن برعية", "https://archive.org/download/makkah-live-shabab-1/MakkahLive.Net_1.mp3"], ["تلاوة ٢ — محمود حجازي", "https://archive.org/download/makkah-live-shabab-1/MakkahLive.Net_2.mp3"], ["تلاوة ٣ — أحمد سعود", "https://archive.org/download/makkah-live-shabab-1/MakkahLive.Net_3.mp3"], ["تلاوة ٤ — محمد طه", "https://archive.org/download/makkah-live-shabab-1/MakkahLive.Net_4.mp3"], ["تلاوة ٥ — يوسف كالو", "https://archive.org/download/makkah-live-shabab-1/MakkahLive.Net_5.mp3"], ["تلاوة ٦ — محمود أشيتاني", "https://archive.org/download/makkah-live-shabab-1/MakkahLive.Net_6.mp3"], ["تلاوة ٧ — محمد طه", "https://archive.org/download/makkah-live-shabab-1/MakkahLive.Net_7.mp3"], ["تلاوة ٨ — سعد القري", "https://archive.org/download/makkah-live-shabab-1/MakkahLive.Net_8.mp3"], ["تلاوة ٩ — محمد عمر أمين", "https://archive.org/download/makkah-live-shabab-1/MakkahLive.Net_9.mp3"], ["تلاوة ١٠ — أحمد العلمي", "https://archive.org/download/makkah-live-shabab-1/MakkahLive.Net_10.mp3"], ["تلاوة ١١ — الحسن برعية", "https://archive.org/download/makkah-live-shabab-1/MakkahLive.Net_11.mp3"], ["تلاوة ١٢ — خالد عداوي", "https://archive.org/download/makkah-live-shabab-1/MakkahLive.Net_12.mp3"], ["تلاوة ١٣ — محمود أشيتاني", "https://archive.org/download/makkah-live-shabab-1/MakkahLive.Net_13.mp3"], ["تلاوة ١٤ — يوسف السيد", "https://archive.org/download/makkah-live-shabab-1/MakkahLive.Net_14.mp3"]];
+const K_STORIES=[["آدم عليه السلام", "آدم هو أول إنسان خلقَه الله وأول الأنبياء. خلقَه اللهُ من طينٍ ونفخ فيه من روحه، وسجّد له الملائكة كلُّهم. سكن هو وزوجته حواءُ الجنة، ثم أخرجهما اللهُ إلى الأرض بعد ما أكلَا من الشجرة التي نهى عنها الله. تابَ اللهُ عليهما وعلّمَ آدمَ أسماءَ كلِّ شيء، فكان أبَ البشرية كلها."], ["نوح عليه السلام", "نوح نبيٌّ دعا قومَه تسعَمئةَ وخمسين عاماً ليعبدوا الله وحده، فكذّبوه وأذوه. أمرَهُ اللهُ أن يصنع سفينةً كبيرة، فصنعها أمام أعينهم وهم يسخرون منه. لما جاء أمرُ اللهِ ركبَها المؤمنون والحيوانات، فأمطرت السماءُ وفجرت الأرضُ فغرق الكافرون. أنجى اللهُ نوحاً ومن معه، فسبّحَه بندُه وعند الغروب وعند الإشراق."], ["إبراهيم عليه السلام", "إبراهيم هو خليلُ اللهِ وصديقُه. دعا قومَه لعبادة الله وحده وكسرَ الأصنام، فألقوه في نارٍ عظيمة، فقال اللهُ لها: يا نارُ كوني برداً وسلاماً، فلم تضره. رأى في المنام أنه يذبح ابنَه إسماعيل، فسار به وأسلمَ الابنُ وأطاع أبَه، وفداهُ اللهُ بكبشٍ عظيم. وبنا هو وابنُه بيتَ اللهِ الحرام في مكة، ولهذا نقول في الحج لبّيك اللهم لبّيك."], ["يوسف عليه السلام", "يوسف نبيٌّ حلمَ حلمَ أحدَ عشرة كوكباً تسجد له. حقدَ عليه بعض إخوته فألقوه في بئر، ثم بِيع غلاماً بعيداً عن أبيه يعقوب. صبر على ما أصابه في بيت العزيز في مصر والسجن ظلماً، ولم ييأس من رحمة الله. فسّر رؤيا الملك فجعله اللهُ على خزائن مصر. جمعَه اللهُ بأبيه وإخوته بعد فراقٍ طويل، فسجدوا له وأسكنهم مصر."], ["موسى عليه السلام", "موسى هو كليمُ الله، وُلد في مصر أيام فرعون الذي كان يقتل أطفالَ بني إسرائيل. حفظتُهُ اللهُ في بيت فرعون نفسه، ثم خرج إلى مَدْيَن، وهناك أُرسل إليه الوحي واتُّخذ نبياً. أرسله اللهُ إلى فرعون ليدعوه لعبد الله، فكذّبه وتمرّد. انشقَّ لهُ البحرُ بمعجزة من الله فنجا بنو إسرائيل، وغرق فرعون في الماء. أعطاه اللهُ التوراة وكلّمه على طور سيناء."], ["يونس عليه السلام", "يونس نبيٌّ أُرسل إلى أهل نينوى. هربُ منهم في سفينة فألقوه في البحر، فابتلعه حوتٌ عظيم. ظلّ في بطنه يدعو: لا إله إلا أنت سبحانك إني كنتُ من الظالمين، فاستجابَ اللهُ لهُ وأخرجه إلى اليابسة. ثم عاد إلى قومه فآمنوا جميعاً من معجزاته. سبحان الله."], ["أيوب عليه السلام", "أيوب نبيٌّ كان غنياً من مالٍ وذرية وصحة عظيمة، فابتلاهُ اللهُ بفقد كل شيء ومرضٍ شديد طال زمنه. لم يغضب ولم يقول إلا خيراً، بل ظل يذكر الله ويشكره. شفاهُ اللهُ وردهُ ماله وأولاده وأصحابه، فكان مثالَ الصبر الذي يُضرب به المثل حتى اليوم."], ["سليمان عليه السلام", "سليمان نبيٌّ وهبهُ اللهُ ملكاً عظيماً لم يُعطَه أحداً بعده: يفهم كلام الطير والنمل، وتسيّر له الريحُ وتسير له الجيوشُ من الجن والإنس والطير. بنى المسجدَ الأقصى وحكمَ بين الناس بحق. ولما رأى عبور النمل وادياً قال بلسانه: يا أيها النمل ادخلوا مساكنكم، فابتسم ضاحكاً من قولها."], ["عيسى عليه السلام", "عيسى نبيٌّ وُلد من مريم الصديقة بقدرة الله بغير أب، وهو كلمةُ الله ألقاها إلى مريم. بما أنه كان في المهد قال للناس: إني عبدُ الله. كان يبرئُ الأعمى والأبرص بإذن الله، ويحيي الموتى بإذنه. أُنزل عليه الإنجيل، ورفعهُ اللهُ إلى السماء حين حاول قومُه إيذاءه. وسيهبط في آخر الزمان ليحكمَ بالحق، وهو شاهدٌ على الناس يوم القيامة."], ["محمد ﷺ", "محمد رسولُ اللهِ وخاتمُ النبيين. وُلد في مكة يتيماً، وتربى صادقاً أميناً حتى لقّبه قومُه الأمين. لما نزل عليه الوحيُ في غار حراء دعا الناس لعبد الله وحده، فآذوه وطردوه، فهاجر إلى المدينة وبنى فيها أول دولةٍ إسلامية. ثم فُتحت مكة ودخلها منتصراً صائناً عافياً. توفي ﷺ وقد بلغت الرسالةُ كلَّ الناس، وصلى الله عليه وسلّم."]];
+const K_QA=[["كم عدد سور القرآن الكريم؟", "١١٤ سورة."], ["ما أول سورة في القرآن؟", "سورة الفاتحة."], ["ما أطول سورة في القرآن؟", "سورة البقرة."], ["ما أقصر سورة في القرآن؟", "سورة الكوثر."], ["كم عدد أركان الإسلام؟", "خمسة: الشهادتان، الصلاة، الزكاة، الصوم، الحج."], ["كم عدد أركان الإيمان؟", "ستة."], ["كم عدد الصلوات المفروضة في اليوم؟", "خمس صلوات."], ["ما أول ما يُسأل عنه العبد يوم القيامة؟", "الصلاة."], ["ما اسم أول مسجد بُني في الإسلام؟", "مسجد قباء في المدينة."], ["من هو خليل الله؟", "إبراهيم عليه السلام."], ["من هو كليم الله؟", "موسى عليه السلام."], ["ما الكتاب الذي أُنزل على عيسى عليه السلام؟", "الإنجيل."], ["ما الكتاب الذي أُنزل على موسى عليه السلام؟", "التوراة."], ["ما الكتاب الذي أُنزل على داود عليه السلام؟", "الزبور."], ["في أي ليلة نُزل القرآن الكريم؟", "ليلة القدر."], ["ما اسم والد النبي ﷺ؟", "عبد الله بن عبد المطلب."], ["ما اسم أم النبي ﷺ؟", "آمنة بنت وهب."], ["في أي مدينة وُلد النبي ﷺ؟", "مكة المكرمة."], ["في أي مدينة دُفن النبي ﷺ؟", "المدينة المنورة."], ["من هو أول مؤذن في الإسلام؟", "بلال بن رباح رضي الله عنه."], ["كم عدد الأشهر الحرم؟", "أربعة: ذو القعدة، ذو الحجة، المحرم، ورجب."], ["ماذا نقول عند الأكل؟", "بسم الله، وإذا فرغنا نقول: الحمد لله."], ["ماذا نقول عند العطاس؟", "الحمد لله."], ["ماذا نقول عند النوم؟", "باسمك اللهم أموت وأحيا."], ["ماذا نقول عند الاستيقاظ؟", "الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور."]];
+
+const WORLD=[["أفريقيا",[["الجزائر","الجزائر"],["أنغولا","لواندا"],["بنين","بورتو نوفو"],["بوتسوانا","غابورون"],["بوركينا فاسو","واغادوغو"],["بوروندي","غيتيغا"],["الكاميرون","ياوندي"],["الرأس الأخضر","برايا"],["أفريقيا الوسطى","بانغي"],["تشاد","نجامينا"],["جزر القمر","موروني"],["الكونغو الديمقراطية","كينشاسا"],["جمهورية الكونغو","برازافيل"],["ساحل العاج","ياموسوكرو"],["جيبوتي","جيبوتي"],["مصر","القاهرة"],["غينيا الاستوائية","مالابو"],["إريتريا","أسمارا"],["إسواتيني","مبابان"],["إثيوبيا","أديس أبابا"],["الغابون","ليبرفيل"],["غامبيا","بانجول"],["غانا","أكرا"],["غينيا","كوناكري"],["غينيا بيساو","بيساو"],["كينيا","نيروبي"],["ليسوتو","ماسيرو"],["ليبيريا","مونروفيا"],["ليبيا","طرابلس"],["مدغشقر","أنتاناناريفو"],["مالاوي","ليلونغوي"],["مالي","باماكو"],["موريتانيا","نواكشوط"],["موريشيوس","بورت لويس"],["المغرب","الرباط"],["موزمبيق","مابوتو"],["ناميبيا","ويندهوك"],["النيجر","نيامي"],["نيجيريا","أبوجا"],["رواندا","كيغالي"],["ساو تومي وبرينسيبي","ساو تومي"],["السنغال","داكار"],["سيشل","فيكتوريا"],["سيراليون","فريتاون"],["الصومال","مقديشو"],["جنوب أفريقيا","بريتوريا"],["جنوب السودان","جوبا"],["السودان","الخرطوم"],["تنزانيا","دودوما"],["توغو","لومي"],["تونس","تونس"],["أوغندا","كمبالا"],["زامبيا","لوساكا"],["زيمبابوي","هراري"]]],["آسيا",[["أفغانستان","كابل"],["أرمينيا","يريفان"],["أذربيجان","باكو"],["البحرين","المنامة"],["بنغلاديش","دكا"],["بوتان","تيمفو"],["بروناي","بندر سري بكاوان"],["كمبوديا","بنوم بنه"],["الصين","بكين"],["جورجيا","تبليسي"],["الهند","نيودلهي"],["إندونيسيا","جاكرتا"],["إيران","طهران"],["العراق","بغداد"],["اليابان","طوكيو"],["الأردن","عمان"],["كازاخستان","أستانا"],["الكويت","مدينة الكويت"],["قيرغيزستان","بشكيك"],["لاوس","فينتيان"],["لبنان","بيروت"],["ماليزيا","كوالالمبور"],["المالديف","ماليه"],["منغوليا","أولان باتور"],["ميانمار","نايبيدو"],["نيبال","كاتماندو"],["كوريا الشمالية","بيونغ يانغ"],["عمان","مسقط"],["باكستان","إسلام آباد"],["فلسطين","القدس"],["الفلبين","مانيلا"],["قطر","الدوحة"],["السعودية","الرياض"],["سنغافورة","سنغافورة"],["كوريا الجنوبية","سيول"],["سري لانكا","كولومبو"],["سوريا","دمشق"],["تايوان","تايبيه"],["طاجيكستان","دوشانبي"],["تايلند","بانكوك"],["تيمور الشرقية","ديلي"],["تركيا","أنقرة"],["تركمانستان","عشق آباد"],["الإمارات","أبوظبي"],["أوزبكستان","طشقند"],["فيتنام","هانوي"],["اليمن","صنعاء"]]],["أوروبا",[["ألبانيا","تيرانا"],["أندورا","أندورا لا فيلا"],["النمسا","فيينا"],["بيلاروسيا","مينسك"],["بلجيكا","بروكسل"],["البوسنة والهرسك","سراييفو"],["بلغاريا","صوفيا"],["كرواتيا","زغرب"],["التشيك","براغ"],["الدنمارك","كوبنهاغن"],["إستونيا","تالين"],["فنلندا","هلسنكي"],["فرنسا","باريس"],["ألمانيا","برلين"],["اليونان","أثينا"],["المجر","بودابست"],["آيسلندا","ريكيافيك"],["أيرلندا","دبلن"],["إيطاليا","روما"],["كوسوفو","بريشتينا"],["لاتفيا","ريغا"],["ليختنشتاين","فادوتس"],["ليتوانيا","فيلنيوس"],["لوكسمبورغ","لوكسمبورغ"],["مالطا","فاليتا"],["مولدوفا","كيشيناو"],["موناكو","موناكو"],["الجبل الأسود","بودغوريتسا"],["هولندا","أمستردام"],["مقدونيا الشمالية","سكوبيه"],["النرويج","أوسلو"],["بولندا","وارسو"],["البرتغال","لشبونة"],["رومانيا","بوخارست"],["روسيا","موسكو"],["سان مارينو","سان مارينو"],["صربيا","بلغراد"],["سلوفاكيا","براتيسلافا"],["سلوفينيا","ليوبليانا"],["إسبانيا","مدريد"],["السويد","ستوكهولم"],["سويسرا","برن"],["أوكرانيا","كييف"],["المملكة المتحدة","لندن"],["الفاتيكان","الفاتيكان"]]],["أمريكا الشمالية",[["الولايات المتحدة","واشنطن"],["كندا","أوتاوا"],["المكسيك","مكسيكو سيتي"],["غواتيمالا","غواتيمالا سيتي"],["بليز","بلموبان"],["السلفادور","سان سلفادور"],["هندوراس","تيغوسيغالبا"],["نيكاراغوا","ماناغوا"],["كوستاريكا","سان خوسيه"],["بنما","مدينة بنما"],["كوبا","هافانا"],["جامايكا","كينغستون"],["هايتي","بورت أو برانس"],["الدومينيكان","سانتو دومينغو"],["أنتيغوا وبربودا","سانت جونز"],["الباهاما","ناساو"],["بربادوس","بريدجتاون"],["دومينيكا","روزو"],["غرينادا","سانت جورجز"],["سانت كيتس ونيفيس","باسيتير"],["سانت لوسيا","كاستري"],["سانت فينسنت والغرينادين","كينغستاون"],["ترينيداد وتوباغو","بورت أوف سبين"]]],["أمريكا الجنوبية",[["الأرجنتين","بوينس آيرس"],["بوليفيا","لاباز"],["البرازيل","برازيليا"],["تشيلي","سانتياغو"],["كولومبيا","بوغوتا"],["الإكوادور","كيتو"],["غيانا","جورجتاون"],["باراغواي","أسونسيون"],["بيرو","ليما"],["سورينام","باراماريبو"],["أوروغواي","مونتيفيديو"],["فنزويلا","كاراكاس"]]],["أوقيانوسيا",[["أستراليا","كانبرا"],["نيوزيلندا","ويلينغتون"],["فيجي","سوفا"],["بابوا غينيا الجديدة","بورت مورسبي"],["جزر سولومون","هونيارا"],["فانواتو","بورت فيلا"],["ساموا","أبيا"],["تونغا","نوكوألوفا"],["كيريباتي","تاراوا"],["ميكرونيزيا","باليكير"],["جزر مارشال","ماجورو"],["بالاو","نغيرولمود"],["ناورو","يارين"],["توفالو","فونافوتي"]]]];
+const CAPS={"الجزائر":[36.73225,3.08746,"Africa/Algiers"],"أنغولا":[-8.83682,13.23432,"Africa/Luanda"],"بنين":[6.49646,2.60359,"Africa/Porto-Novo"],"بوتسوانا":[-24.65451,25.90859,"Africa/Gaborone"],"بوروندي":[-3.42708,29.92463,"Africa/Bujumbura"],"الكاميرون":[3.86667,11.51667,"Africa/Douala"],"الرأس الأخضر":[14.93152,-23.51254,"Atlantic/Cape_Verde"],"أفريقيا الوسطى":[4.36122,18.55496,"Africa/Bangui"],"تشاد":[12.10672,15.0444,"Africa/Ndjamena"],"جزر القمر":[-11.70216,43.25506,"Indian/Comoro"],"الكونغو الديمقراطية":[-4.32758,15.31357,"Africa/Kinshasa"],"جمهورية الكونغو":[-4.26613,15.28318,"Africa/Brazzaville"],"ساحل العاج":[6.82055,-5.27674,"Africa/Abidjan"],"جيبوتي":[11.58901,43.14503,"Africa/Djibouti"],"مصر":[30.06263,31.24967,"Africa/Cairo"],"غينيا الاستوائية":[1.5925,10.82361,"Africa/Malabo"],"إريتريا":[15.33805,38.93184,"Africa/Asmara"],"إسواتيني":[-26.31667,31.13333,"Africa/Mbabane"],"إثيوبيا":[9.02497,38.74689,"Africa/Addis_Ababa"],"الغابون":[0.39241,9.45356,"Africa/Libreville"],"غامبيا":[13.45274,-16.57803,"Africa/Banjul"],"غانا":[5.55602,-0.1969,"Africa/Accra"],"غينيا":[9.53795,-13.67729,"Africa/Conakry"],"غينيا بيساو":[11.86357,-15.59767,"Africa/Bissau"],"كينيا":[-1.28333,36.81667,"Africa/Nairobi"],"ليسوتو":[-29.31667,27.48333,"Africa/Maseru"],"ليبيريا":[6.30054,-10.7969,"Africa/Monrovia"],"ليبيا":[32.88743,13.18733,"Africa/Tripoli"],"مدغشقر":[-18.91368,47.53613,"Indian/Antananarivo"],"مالاوي":[-13.96692,33.78725,"Africa/Blantyre"],"مالي":[12.60915,-7.97522,"Africa/Bamako"],"موريتانيا":[18.08581,-15.9785,"Africa/Nouakchott"],"موريشيوس":[-20.16194,57.49889,"Indian/Mauritius"],"المغرب":[34.01325,-6.83255,"Africa/Casablanca"],"موزمبيق":[-25.96553,32.58322,"Africa/Maputo"],"ناميبيا":[-22.55941,17.08323,"Africa/Windhoek"],"النيجر":[13.51366,2.1098,"Africa/Niamey"],"نيجيريا":[9.05785,7.49508,"Africa/Lagos"],"رواندا":[-1.94995,30.05885,"Africa/Kigali"],"ساو تومي وبرينسيبي":[0.33756,6.7299,"Africa/Sao_Tome"],"السنغال":[14.6937,-17.44406,"Africa/Dakar"],"سيشل":[-4.62001,55.45501,"Indian/Mahe"],"سيراليون":[8.48714,-13.2356,"Africa/Freetown"],"الصومال":[2.03711,45.34375,"Africa/Mogadishu"],"جنوب أفريقيا":[-25.74486,28.18783,"Africa/Johannesburg"],"جنوب السودان":[4.85165,31.58247,"Africa/Juba"],"السودان":[15.55177,32.53241,"Africa/Khartoum"],"تنزانيا":[-6.17221,35.73947,"Africa/Dar_es_Salaam"],"توغو":[6.12874,1.22154,"Africa/Lome"],"تونس":[36.81897,10.16579,"Africa/Tunis"],"أوغندا":[0.31628,32.58219,"Africa/Kampala"],"زامبيا":[-15.40669,28.28713,"Africa/Lusaka"],"زيمبابوي":[-17.82772,31.05337,"Africa/Harare"],"بوركينا فاسو":[12.36566,-1.53388,"Africa/Ouagadougou"],"أفغانستان":[34.52813,69.17233,"Asia/Kabul"],"أرمينيا":[40.17765,44.5126,"Asia/Yerevan"],"أذربيجان":[40.37767,49.89201,"Asia/Baku"],"البحرين":[26.22787,50.58565,"Asia/Bahrain"],"بنغلاديش":[23.7104,90.40744,"Asia/Dhaka"],"بوتان":[27.46609,89.64191,"Asia/Thimphu"],"بروناي":[4.89035,114.94006,"Asia/Brunei"],"كمبوديا":[11.56245,104.91601,"Asia/Phnom_Penh"],"الصين":[39.9075,116.39723,"Asia/Shanghai"],"جورجيا":[41.69143,44.83412,"Asia/Tbilisi"],"الهند":[28.62137,77.2148,"Asia/Kolkata"],"إندونيسيا":[-6.21462,106.84513,"Asia/Jakarta"],"إيران":[35.69439,51.42151,"Asia/Tehran"],"العراق":[33.34058,44.40088,"Asia/Baghdad"],"اليابان":[35.6895,139.69171,"Asia/Tokyo"],"الأردن":[31.95522,35.94503,"Asia/Amman"],"كازاخستان":[51.1801,71.44598,"Asia/Almaty"],"الكويت":[29.367,47.97429,"Asia/Kuwait"],"قيرغيزستان":[42.87,74.59,"Asia/Bishkek"],"لاوس":[17.96667,102.6,"Asia/Vientiane"],"لبنان":[33.89332,35.50157,"Asia/Beirut"],"ماليزيا":[3.1412,101.68653,"Asia/Kuala_Lumpur"],"المالديف":[4.17521,73.50916,"Indian/Maldives"],"منغوليا":[47.90771,106.88324,"Asia/Ulaanbaatar"],"ميانمار":[19.745,96.12972,"Asia/Yangon"],"نيبال":[27.70169,85.3206,"Asia/Kathmandu"],"كوريا الشمالية":[39.03385,125.75432,"Asia/Pyongyang"],"عمان":[23.58413,58.40778,"Asia/Muscat"],"باكستان":[33.72148,73.04329,"Asia/Karachi"],"الفلبين":[14.6042,120.9822,"Asia/Manila"],"قطر":[25.28545,51.53096,"Asia/Qatar"],"السعودية":[24.68773,46.72185,"Asia/Riyadh"],"سنغافورة":[1.28967,103.85007,"Asia/Singapore"],"كوريا الجنوبية":[37.566,126.9784,"Asia/Seoul"],"سري لانكا":[6.93548,79.84868,"Asia/Colombo"],"سوريا":[33.5102,36.29128,"Asia/Damascus"],"تايوان":[25.05306,121.52639,"Asia/Taipei"],"طاجيكستان":[38.53575,68.77905,"Asia/Dushanbe"],"تايلند":[13.75398,100.50144,"Asia/Bangkok"],"تيمور الشرقية":[-8.55861,125.57361,"Asia/Dili"],"تركيا":[39.91987,32.85427,"Europe/Istanbul"],"تركمانستان":[37.95,58.38333,"Asia/Ashgabat"],"الإمارات":[24.45118,54.39696,"Asia/Dubai"],"أوزبكستان":[41.26465,69.21627,"Asia/Tashkent"],"فيتنام":[21.0245,105.84117,"Asia/Bangkok"],"اليمن":[15.35452,44.20646,"Asia/Aden"],"ألبانيا":[41.32744,19.81866,"Europe/Tirane"],"أندورا":[42.50779,1.52109,"Europe/Andorra"],"النمسا":[48.20849,16.37208,"Europe/Vienna"],"بيلاروسيا":[53.90019,27.56653,"Europe/Minsk"],"بلجيكا":[50.85045,4.34878,"Europe/Brussels"],"البوسنة والهرسك":[43.84864,18.35644,"Europe/Sarajevo"],"بلغاريا":[42.69751,23.32415,"Europe/Sofia"],"كرواتيا":[45.81444,15.97798,"Europe/Zagreb"],"التشيك":[50.08804,14.42076,"Europe/Prague"],"الدنمارك":[55.67594,12.56553,"Europe/Copenhagen"],"إستونيا":[59.43696,24.75353,"Europe/Tallinn"],"فنلندا":[60.16952,24.93545,"Europe/Helsinki"],"فرنسا":[48.85341,2.3488,"Europe/Paris"],"ألمانيا":[52.52437,13.41053,"Europe/Berlin"],"اليونان":[37.98376,23.72784,"Europe/Athens"],"المجر":[47.49835,19.04045,"Europe/Budapest"],"آيسلندا":[64.13548,-21.89541,"Atlantic/Reykjavik"],"أيرلندا":[53.33306,-6.24889,"Europe/Dublin"],"إيطاليا":[41.89193,12.51133,"Europe/Rome"],"كوسوفو":[42.67272,21.16688,"Europe/Belgrade"],"لاتفيا":[56.946,24.10589,"Europe/Riga"],"ليختنشتاين":[47.14151,9.52154,"Europe/Vaduz"],"ليتوانيا":[54.68916,25.2798,"Europe/Vilnius"],"لوكسمبورغ":[49.60982,6.13268,"Europe/Luxembourg"],"مالطا":[35.89968,14.5148,"Europe/Malta"],"مولدوفا":[47.00902,28.85938,"Europe/Chisinau"],"موناكو":[43.73718,7.42145,"Europe/Monaco"],"الجبل الأسود":[42.44124,19.26309,"Europe/Podgorica"],"هولندا":[52.37403,4.88969,"Europe/Amsterdam"],"مقدونيا الشمالية":[41.99646,21.43141,"Europe/Skopje"],"النرويج":[59.91273,10.74609,"Europe/Oslo"],"بولندا":[52.22977,21.01178,"Europe/Warsaw"],"البرتغال":[38.72509,-9.1498,"Europe/Lisbon"],"رومانيا":[44.43225,26.10626,"Europe/Bucharest"],"روسيا":[55.75204,37.61781,"Europe/Moscow"],"سان مارينو":[43.93667,12.44639,"Europe/San_Marino"],"صربيا":[44.80401,20.46513,"Europe/Belgrade"],"سلوفاكيا":[48.14816,17.10674,"Europe/Bratislava"],"سلوفينيا":[46.05108,14.50513,"Europe/Ljubljana"],"إسبانيا":[40.4165,-3.70256,"Europe/Madrid"],"السويد":[59.32938,18.06871,"Europe/Stockholm"],"سويسرا":[46.94809,7.44744,"Europe/Zurich"],"أوكرانيا":[50.45466,30.5238,"Europe/Kyiv"],"المملكة المتحدة":[51.50853,-0.12574,"Europe/London"],"الفاتيكان":[41.90268,12.45414,"Europe/Vatican"],"الولايات المتحدة":[38.89511,-77.03637,"America/New_York"],"كندا":[45.41117,-75.69812,"America/Toronto"],"المكسيك":[19.42847,-99.12766,"America/Mexico_City"],"غواتيمالا":[14.64072,-90.51327,"America/Guatemala"],"بليز":[17.25376,-88.76401,"America/Belize"],"السلفادور":[13.68935,-89.18718,"America/El_Salvador"],"هندوراس":[14.0818,-87.20681,"America/Tegucigalpa"],"نيكاراغوا":[12.13282,-86.2504,"America/Managua"],"كوستاريكا":[9.93388,-84.08489,"America/Costa_Rica"],"بنما":[8.9936,-79.51973,"America/Panama"],"كوبا":[23.13302,-82.38304,"America/Havana"],"جامايكا":[17.99702,-76.79358,"America/Jamaica"],"هايتي":[18.54349,-72.33881,"America/Port-au-Prince"],"الدومينيكان":[18.47186,-69.89232,"America/Santo_Domingo"],"أنتيغوا وبربودا":[17.12096,-61.84329,"America/Antigua"],"الباهاما":[25.05823,-77.34306,"America/Nassau"],"بربادوس":[13.10732,-59.62021,"America/Barbados"],"دومينيكا":[15.30174,-61.38808,"America/Dominica"],"غرينادا":[12.05288,-61.75226,"America/Grenada"],"سانت كيتس ونيفيس":[17.2955,-62.72499,"America/St_Kitts"],"سانت لوسيا":[13.9957,-61.00614,"America/St_Lucia"],"سانت فينسنت والغرينادين":[13.15527,-61.22742,"America/St_Vincent"],"ترينيداد وتوباغو":[10.66668,-61.51889,"America/Port_of_Spain"],"الأرجنتين":[-34.61315,-58.37723,"America/Argentina/Buenos_Aires"],"بوليفيا":[-19.03332,-65.26274,"America/La_Paz"],"البرازيل":[-15.77972,-47.92972,"America/Sao_Paulo"],"تشيلي":[-33.45694,-70.64827,"America/Santiago"],"كولومبيا":[4.60971,-74.08175,"America/Bogota"],"الإكوادور":[-0.22985,-78.52495,"America/Guayaquil"],"غيانا":[6.80448,-58.15527,"America/Guyana"],"باراغواي":[-25.28646,-57.647,"America/Asuncion"],"بيرو":[-12.04318,-77.02824,"America/Lima"],"سورينام":[5.86638,-55.16682,"America/Paramaribo"],"أوروغواي":[-34.90328,-56.18816,"America/Montevideo"],"فنزويلا":[10.48801,-66.87919,"America/Caracas"],"أستراليا":[-35.28346,149.12807,"Australia/Sydney"],"نيوزيلندا":[-41.28664,174.77557,"Pacific/Auckland"],"فيجي":[-18.13683,178.42531,"Pacific/Fiji"],"بابوا غينيا الجديدة":[-9.47723,147.15089,"Pacific/Port_Moresby"],"جزر سولومون":[-9.43333,159.95,"Pacific/Guadalcanal"],"فانواتو":[-17.73648,168.31366,"Pacific/Efate"],"ساموا":[-13.83333,-171.76666,"Pacific/Apia"],"تونغا":[-21.13683,-175.20114,"Pacific/Tongatapu"],"كيريباتي":[1.3278,172.97696,"Pacific/Tarawa"],"ميكرونيزيا":[6.92477,158.16109,"Pacific/Pohnpei"],"جزر مارشال":[7.08971,171.38027,"Pacific/Majuro"],"بالاو":[7.50077,134.6238,"Pacific/Palau"],"ناورو":[-0.55085,166.9252,"Pacific/Nauru"],"توفالو":[-8.52425,179.19417,"Pacific/Funafuti"],"فلسطين":[31.7683,35.2137,"Asia/Jerusalem"]};
+const NASHEED_BUILTIN=[["سمي يوسف — المعلم","https://media.assabile.com/assabile/songs_754122268/mp3/sami-yusuf-18-al-muallim.mp3"],["سمي يوسف — يا الله","https://media.assabile.com/assabile/songs_754122268/mp3/sami-yusuf-9-o-allah.mp3"],["ميس شلش — ليلة الإسراء","https://media.assabile.com/assabile/songs_754122268/mp3/mais-shalash-225-laylat-alisraa.mp3"],["ماهر زين (بدون موسيقى) — نشيد ١","https://archive.org/download/maher--zain----anasheed----anashid----anashed-----all--without---music---mp3/002-.mp3"],["ماهر زين (بدون موسيقى) — نشيد ٢","https://archive.org/download/maher--zain----anasheed----anashid----anashed-----all--without---music---mp3/003-.mp3"],["ماهر زين (بدون موسيقى) — نشيد ٣","https://archive.org/download/maher--zain----anasheed----anashid----anashed-----all--without---music---mp3/005.mp3"],["أبو الغريب — سلام من هو قلبي","https://archive.org/download/Anasheed_AbuElGhrieb/Salam_Mn_Hwa_Qalby.mp3"],["أبو الغريب — يا أمي لا تبكي","https://archive.org/download/Anasheed_AbuElGhrieb/Ya_Omy_La_Tabky.mp3"],["أبو الغريب — أختاه","https://archive.org/download/Anasheed_AbuElGhrieb/Okhtah.mp3"],["أبو الغريب — لن أموت على الفراش","https://archive.org/download/Anasheed_AbuElGhrieb/Lan_Amout_Ala_El_Ferash.mp3"]];
+let libAud=null,libCur=[],libNowUrl=null;
+function setBtnOn(btn,on){if(!btn)return;if(btn.matches("[data-qk] span"))btn.textContent=on?"⏸":"▶";else btn.innerHTML=on?"⏸ إيقاف":"▶ تشغيل";}
+function libResetBtns(){document.querySelectorAll("[data-libp]").forEach(b=>setBtnOn(b,false));document.querySelectorAll("[data-qk] span").forEach(s=>s.textContent="▶");}
+function libStop(){if(libAud){libAud.pause();libAud=null;}libNowUrl=null;libResetBtns();}
+function libPlay(url,btn){if(!url){toast("لا يوجد ملف صوتي");return;}
+ const abs=new URL(url,location.href).href;
+ if(libAud&&libAud.src===abs){if(!libAud.paused){libAud.pause();libNowUrl=null;setBtnOn(btn,false);return;}libAud.play().catch(()=>{});libNowUrl=abs;setBtnOn(btn,true);return;}
+ libStop();try{$("qAud").pause();}catch(_){}
+ libAud=new Audio(url);libNowUrl=abs;
+ libAud.onerror=()=>{toast("تعذر تحميل الصوت — تحقق من الإنترنت");if(libNowUrl===abs){setBtnOn(btn,false);libNowUrl=null;}};
+ libAud.onplaying=()=>{toast("▶ الصوت يشتغل الآن");libResetBtns();setBtnOn(btn,true);};
+ libAud.onpause=()=>{if(libNowUrl===abs)setBtnOn(btn,false);};
+ libAud.onended=()=>{if(libNowUrl===abs){setBtnOn(btn,false);libNowUrl=null;}};
+ setBtnOn(btn,true);
+ libAud.play().catch(()=>{if(libNowUrl===abs)setBtnOn(btn,false);});}
+function libRow(n,i){return '<div class="lrow"><div class="t1">'+n+'</div><button data-libp="'+i+'" title="تشغيل">▶ تشغيل</button><button data-libdl="'+i+'" title="تنزيل الملف">⤓</button></div>';}
+function bindLibPlay(){document.querySelectorAll("[data-libp]").forEach(b=>b.addEventListener("click",()=>{const it=libCur[+b.dataset.libp];if(!it)return;libPlay(Array.isArray(it)?it[1]:it.u,b);}));}
+function libBack(){return '<button class="btn ghost" data-libback style="margin-bottom:8px">رجوع</button>';}
+function libHead(t){return '<div class="lhead">'+t+'</div>';}
+function librarySheet(){
+ openSheet('<h3>المكتبة</h3><div class="libgrid"><button class="libbtn" data-lb="nasheed"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>أناشيد</button><button class="libbtn" data-lb="dua"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21s-7-4.5-9-9a5 5 0 019-3 5 5 0 019 3c-2 4.5-9 9-9 9z"/></svg>أدعية بالصوت</button><button class="libbtn" data-lb="adhan"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2v20M8 6v12M16 6v12M4 10v4M20 10v4"/></svg>الأذان</button><button class="libbtn" data-lb="kids"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>ركن الأطفال</button></div><div id="libBody"><p class="muted">اختر من المكتبة…</p></div>');
+ document.querySelectorAll("[data-lb]").forEach(b=>b.addEventListener("click",()=>{libStop();const k=b.dataset.lb;
+  if(k==="nasheed")return libNash();
+  if(k==="dua")return libDua();
+  if(k==="adhan")return libAdhan();
+  if(k==="kids")return libKids();
+ }));
+}
+function libNash(){
+ let html=libBack()+'<div class="lhead">أناشيد مختارة</div>'+NASHEED_BUILTIN.map((x,i)=>libRow(x[0],i)).join("");
+ html+='<div class="lhead">أناشيدك</div><button class="btn ghost" data-libup="nash" style="width:100%">＋ رفع نشيد من جهازك (يذهب لقسم الأناشيد ويمكن جعله نغمة للمنبه)</button>';
+ $("libBody").innerHTML=html;
+ libCur=NASHEED_BUILTIN.slice();
+ bindLibPlay();
+ document.querySelectorAll("[data-libup]").forEach(b=>b.addEventListener("click",()=>{closeSheet();if(b.dataset.libup==="adhan"){const inp=$("adhanFileInput");if(inp){inp.value="";inp.click();}}else{openNasheedUpload();}}));
+}
+function libDua(){
+ $("libBody").innerHTML=libBack()+'<div class="lhead">أدعية بالصوت</div><div id="libList" class="muted">جارٍ التحميل…</div>';
+ const show=d=>{libCur=d.map(x=>Array.isArray(x)?x:[x.t||x[0],x.u||x[1]]);$("libList").innerHTML=libCur.length?libCur.map((x,i)=>libRow(x[0],i)).join(""):"لا يوجد";bindLibPlay();};
+ const c=localStorage.getItem("libDuas");
+ if(c){try{show(JSON.parse(c));}catch(e){}}
+ if(!c){fetch("https://www.hisnmuslim.com/api/ar/husn_ar.json").then(r=>r.json()).then(d=>{const arr=d["العربية"]||[];const list=arr.map(x=>({t:x.TITLE,u:(x.AUDIO_URL||"").replace("http://","https://")})).filter(x=>x.u);localStorage.setItem("libDuas",JSON.stringify(list));show(list);}).catch(()=>{$("libList").textContent="تعذر التحميل — تحقق من الإنترنت";});}
+}
+function libAdhan(){
+ let html=libBack()+'<div class="lhead">الأذان — الجزائر وتونس والعالم العربي</div>';
+ ADHAN_LIB.forEach(g=>{html+=libHead(g.c)+g.items.map((x,i)=>libRow(x.n,i)).join("");});
+ html+='<button class="btn ghost" data-libup="adhan" style="width:100%;margin-top:8px">＋ رفع أذان من جهازك (يصبح نغمة المنبه والأذان)</button>';
+ $("libBody").innerHTML=html;
+ libCur=ADHAN_LIB.reduce((a,g)=>a.concat(g.items.map(x=>[x.n,x.u])),[]);
+ bindLibPlay();
+}
+function libKids(){
+ $("libBody").innerHTML=libBack()+'<div class="libgrid"><button class="libbtn" data-kb="story">قصص الأنبياء</button><button class="libbtn" data-kb="qa">أسئلة وأجوبة دينية</button></div><div id="libKidsBody"><p class="muted">اختر…</p></div>';
+ document.querySelectorAll("[data-kb]").forEach(b=>b.addEventListener("click",()=>{libStop();const k=b.dataset.kb;
+  if(k==="story")return libStories();
+  if(k==="qa")return libQa();
+ }));
+}
+function libStories(){
+ $("libKidsBody").innerHTML='<div class="lhead">قصص الأنبياء</div>'+K_STORIES.map((s,i)=>'<div class="lrow" data-st="'+i+'" style="cursor:pointer"><div class="t1">'+s[0]+'</div><span>▾</span></div><div class="ltext" data-stb="'+i+'" style="display:none">'+s[1]+'</div>').join("");
+ document.querySelectorAll("[data-st]").forEach(b=>b.addEventListener("click",()=>{const d=document.querySelector('[data-stb="'+b.dataset.st+'"]');if(d)d.style.display=d.style.display==="none"?"":"none";}));
+}
+function libQa(){
+ $("libKidsBody").innerHTML='<div class="lhead">أسئلة وأجوبة دينية</div>'+K_QA.map((s,i)=>'<div class="lrow" data-qa="'+i+'" style="cursor:pointer"><div class="t1">'+s[0]+'</div><span>▾</span></div><div class="ltext" data-qab="'+i+'" style="display:none">'+s[1]+'</div>').join("");
+ document.querySelectorAll("[data-qa]").forEach(b=>b.addEventListener("click",()=>{const d=document.querySelector('[data-qab="'+b.dataset.qa+'"]');if(d)d.style.display=d.style.display==="none"?"":"none";}));
+}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-libback]");if(t){librarySheet();return;}const q=e.target.closest("[data-qk]");if(q){try{$("qAud").pause();}catch(_){}libPlay(Q_KIDS[+q.dataset.qk][1],q.querySelector("span"));}});
+document.addEventListener("click",e=>{const dl=e.target.closest("[data-libdl]");if(dl){const it=libCur[+dl.dataset.libdl];if(!it)return;const url=Array.isArray(it)?it[1]:it.u,nm=Array.isArray(it)?it[0]:it.t;dlLibFile(url,nm);}});
+function dlLibFile(url,nm){if(!url){toast("لا يوجد ملف للتنزيل");return;}toast("جارٍ التنزيل…");fetch(url).then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=(nm||"ملف")+".mp3";document.body.appendChild(a);a.click();a.remove();toast("نُزِّل الملف إلى جهازك");}).catch(()=>{window.open(url,"_blank");toast("فتحنا الملف في نافذة جديدة، اضغط عليه مطولاً واختر تنزيل");});}
+
+document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>toolsSheet(b.dataset.tool)));
+const COLORS={gold:["ذهبي","#d4af37","#e8c96a","#C9A227"],emerald:["زمردي","#10b981","#6ee7b7","#059669"],sky:["سماوي","#38bdf8","#a5f3fc","#0284c7"],violet:["بنفسجي","#a78bfa","#ddd6fe","#7c3aed"],rose:["وردي","#fb7185","#fecdd3","#e11d48"],orange:["برتقالي","#fb923c","#fed7aa","#ea580c"],teal:["فيروزي","#2dd4bf","#99f6e4","#0d9488"],ruby:["ياقوتي","#f43f5e","#fda4af","#be123c"]};
+const FONTS=[["cairo","كايرو (افتراضي)"],["tajawal","تجوال (حديث)"],["amiri","أميري (نسخي)"],["system","خط النظام"]];
+const THEMES={gold:{b:["#3a2a14","#4a381e","#5d4826"],d:["#1a140b","#221a10"],l:"#332818",m:"#a89a83",s:"rgba(58,42,20,.12)"},emerald:{b:["#0b3d2e","#0e4d3a","#12634a"],d:["#0d1f18","#11261d"],l:"#1d3a2e",m:"#9db3a8",s:"rgba(11,61,46,.10)"},sky:{b:["#0b2f4d","#0e3d63","#15507f"],d:["#0b1727","#101f33"],l:"#1d3a5c",m:"#9db3c8",s:"rgba(11,47,77,.10)"},violet:{b:["#2b1b4d","#36235f","#432c75"],d:["#171126","#1e1730"],l:"#332652",m:"#a99fc4",s:"rgba(43,27,77,.10)"},rose:{b:["#4d1228","#5f1833","#762140"],d:["#260912","#30101a"],l:"#521d30",m:"#c39baa",s:"rgba(77,18,40,.10)"},orange:{b:["#4d250c","#5f2f12","#763c19"],d:["#260f06","#301609"],l:"#522a14",m:"#c3a58f",s:"rgba(77,37,12,.10)"},teal:{b:["#0b3d3a","#0e4e49","#14635c"],d:["#06211e","#0a2b28"],l:"#16443f",m:"#93b3ae",s:"rgba(11,61,58,.10)"},ruby:{b:["#4d0b18","#5f0e1f","#771227"],d:["#260509","#300a10"],l:"#521122",m:"#c39ba3",s:"rgba(77,11,24,.10)"}};
+function applyColors(){const c=COLORS[S.color]||COLORS.gold,t=THEMES[S.color]||THEMES.gold,r=document.documentElement.style;r.setProperty("--gold",c[1]);r.setProperty("--gold2",c[2]);r.setProperty("--gd",c[3]);r.setProperty("--emerald",t.b[0]);r.setProperty("--emerald2",t.b[1]);r.setProperty("--emerald3",t.b[2]);r.setProperty("--shadow",t.s);r.setProperty("--panelD",t.d[0]);r.setProperty("--panel2D",t.d[1]);r.setProperty("--lineD",t.l);r.setProperty("--mutedD",t.m);const mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.content=t.b[0];}
+function applyFont(){const m={cairo:"'Cairo','Segoe UI',Tahoma,sans-serif",tajawal:"'Tajawal','Cairo',sans-serif",amiri:"'Amiri','Cairo',serif",system:"'Segoe UI',Tahoma,sans-serif"};document.body.style.fontFamily=m[S.font]||m.cairo;}
+/* ---------- SETTINGS ---------- */
+function settingsSheet(){
+ openSheet('<h3>'+tr("الإعدادات")+'</h3>'+
+ '<div class="row"><div class="t1">'+tr("الوضع الليلي")+'</div><label class="switch"><input type="checkbox" id="stTheme" '+(S.theme==="dark"?"checked":"")+'><span></span></label></div>'+
+ '<div class="row"><div class="t1">'+tr("نظام 12 ساعة")+'</div><label class="switch"><input type="checkbox" id="stH12" '+(S.h12?"checked":"")+'><span></span></label></div>'+
+ '<div class="row"><div class="t1">'+tr("ساعة إلكترونية (رقمية)")+'</div><label class="switch"><input type="checkbox" id="stClock" '+(S.clockStyle==="digital"?"checked":"")+'><span></span></label></div>'+
+ '<div class="field"><label>'+tr("لون التطبيق (يغيّر كل ألوان الواجهة)")+'</label><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">'+Object.keys(COLORS).map(k=>'<button class="swatch'+(S.color===k?" on":"")+'" data-col="'+k+'" title="'+COLORS[k][0]+'" style="background:linear-gradient(135deg,'+COLORS[k][1]+','+COLORS[k][2]+')"></button>').join("")+'</div></div>'+
+ '<div class="field"><label>'+tr("نمط الكتابة")+'</label><select id="stFont">'+FONTS.map(f=>'<option value="'+f[0]+'"'+(S.font===f[0]?" selected":"")+'>'+f[1]+'</option>').join("")+'</select></div>'+
+ '<div class="field"><label>'+tr("لغة التطبيق")+'</label><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">'+I18N_LANGS.map(l=>'<button class="btn small '+(S.lang===l[0]?"gold":"ghost")+'" data-lang="'+l[0]+'">'+l[1]+'</button>').join('')+'</div></div>'+'<div class="row"><div class="t1">'+tr("مستوى الصوت")+'</div><input type="range" id="stVol" min="0" max="1" step="0.05" value="'+S.vol+'" style="width:140px"></div>'+
+ '<div class="row"><div class="t1">'+tr("الاهتزاز")+'</div><label class="switch"><input type="checkbox" id="stVib" '+(S.vibrate?"checked":"")+'><span></span></label></div>'+
+ '<div class="row"><div class="t1">'+tr("إشعارات التطبيق")+'</div><label class="switch"><input type="checkbox" id="stNotif" '+(S.notify?"checked":"")+'><span></span></label></div>'+
+ '<p class="muted" style="margin:10px 0">'+tr("بياناتك محفوظة على جهازك فقط ولا تُرسل لأي خادم.")+'</p>'+
+ '<button class="btn gold" id="stBackup" style="width:100%;margin-bottom:8px">'+tr("نسخة احتياطية (تنزيل)")+'</button>'+
+ '<label class="btn ghost" style="display:block;text-align:center;width:100%;margin-bottom:8px">'+tr("استعادة نسخة")+'<input type="file" id="stRestore" accept=".json" style="display:none"></label>'+
+ '<button class="btn ghost" id="stReset" style="width:100%">'+tr("إعادة التطبيق للإعدادات الافتراضية")+'</button>');
+ $("stTheme").addEventListener("change",e=>{S.theme=e.target.checked?"dark":"light";document.documentElement.dataset.theme=S.theme;saveS();});
+ $("stH12").addEventListener("change",e=>{S.h12=e.target.checked;saveS();});
+ $("stClock").addEventListener("change",e=>{S.clockStyle=e.target.checked?"digital":"analog";saveS();applyClockStyle();});
+ $("stFont").addEventListener("change",e=>{S.font=e.target.value;saveS();applyFont();});
+ document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{S.lang=b.dataset.lang;saveS();applyLang();closeSheet();settingsSheet();toast(tr("تم تغيير اللغة"));}));
+ document.querySelectorAll("[data-col]").forEach(b=>b.addEventListener("click",()=>{S.color=b.dataset.col;saveS();applyColors();document.querySelectorAll("[data-col]").forEach(x=>x.classList.toggle("on",x.dataset.col===S.color));toast("تم تغيير لون التطبيق");}));
+ $("stVol").addEventListener("input",e=>{S.vol=+e.target.value;saveS();});
+ $("stVib").addEventListener("change",e=>{S.vibrate=e.target.checked;saveS();});
+ $("stNotif").addEventListener("change",e=>{if(e.target.checked&&"Notification" in window){Notification.requestPermission().then(p=>{S.notify=p==="granted";saveS();$("stNotif").checked=S.notify;});}else{S.notify=false;saveS();}});
+ $("stBackup").addEventListener("click",()=>{
+  const data={settings:S,alarms:ALARMS,nasheeds:NASHEEDS,notes:localStorage.getItem("raf_notes")||"{}",athkarFav};
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));a.download="rijal-alfajr-backup.json";a.click();toast("نزّلت النسخة الاحتياطية");});
+ $("stRestore").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(d.settings){S=Object.assign({},DEF,d.settings);saveS();}if(d.alarms){ALARMS=d.alarms;saveAlarms();}if(d.nasheeds){NASHEEDS=d.nasheeds;saveNasheeds();}if(d.notes)localStorage.setItem("raf_notes",d.notes);applySettings();renderAlarms();renderNasheeds();renderCalendar();closeSheet();toast("استعيدت النسخة");}catch(err){toast("ملف غير صالح");}};
+  r.readAsText(f);});
+ $("stReset").addEventListener("click",()=>{S=Object.assign({},DEF);saveS();applySettings();closeSheet();toast("أعيدت الإعدادات");});
+}
+/* ---------- WEATHER ---------- */
+const WCODE={0:["صافٍ","☀️"],1:["صافٍ غالباً","🌤"],2:["غائم جزئياً","⛅"],3:["غائم","☁️"],45:["ضباب","🌫"],48:["ضباب","🌫"],51:["رذاذ","🌦"],53:["رذاذ","🌦"],55:["رذاذ","🌦"],61:["مطر خفيف","🌧"],63:["مطر","🌧"],65:["مطر غزير","🌧"],71:["ثلج خفيف","🌨"],73:["ثلج","🌨"],80:["زخات","🌦"],95:["عاصفة رعدية","⛈"]};
+let weatherCache=null;
+function loadWeather(){
+ const el=$("homeWeather");const l=loc();
+ if(weatherCache&&Date.now()-weatherCache.at<1800000){drawWeather(weatherCache.w);return;}
+ if(!navigator.onLine){el.innerHTML='<span class="muted">الطقس يحتاج اتصالاً بالإنترنت</span>';return;}
+ fetch("https://api.open-meteo.com/v1/forecast?latitude="+l.lat+"&longitude="+l.lng+"&current_weather=true&timezone=auto")
+  .then(r=>r.json()).then(w=>{weatherCache={w,at:Date.now()};drawWeather(w);})
+  .catch(()=>{el.innerHTML='<span class="muted">تعذر جلب الطقس الآن</span>';});
+}
+function drawWeather(w){
+ const c=trW(w.current_weather.weathercode)||["—","🌡"];
+ $("homeWeather").innerHTML='<span style="font-size:2rem">'+c[1]+'</span><span class="t">'+Math.round(w.current_weather.temperature)+"°</span><span class='muted'>"+c[0]+"</span>";
+}
+/* ---------- SETTINGS APPLY / INIT ---------- */
+function applySettings(){
+ document.documentElement.dataset.theme=S.theme;applyColors();applyFont();applyLang();
+ const ws=$("wilayaSelect");ws.innerHTML=DZ.map((w,i)=>'<option value="'+i+'">'+w[0]+" - "+w[1]+"</option>").join("");ws.value=S.wilaya;
+ const fillC=()=>{const w=DZ[+ws.value];const cs=$("communeSelect");cs.innerHTML=w[2].map((c,i)=>'<option value="'+i+'">'+c[0]+"</option>").join("");cs.value=Math.min(S.commune,w[2].length-1);};
+ fillC();
+ ws.addEventListener("change",e=>{S.wilaya=+e.target.value;S.commune=0;S.manual=null;saveS();fillC();updateNextPrayer(new Date());renderMonthTable();loadWeather();toast("تم تغيير الولاية");});
+ $("capBtn").addEventListener("click",()=>{const b=$("capBtn"),x=$("capBox");if(x.style.display==="none"){if(!x.innerHTML){x.innerHTML=WORLD.map(g=>'<button class="wcapH" data-cont>'+g[0]+' ('+g[1].length+' دولة)<span>▾</span></button><div class="wcapB" style="display:none">'+g[1].map(c=>'<div class="wcapR" data-cc="'+c[0]+'"><span>'+c[0]+'</span><span>'+c[1]+'</span></div>').join("")+'</div>').join("");x.querySelectorAll("[data-cont]").forEach(hh=>hh.addEventListener("click",()=>{const n=hh.nextElementSibling;n.style.display=n.style.display==="none"?"":"none";}));
+ x.querySelectorAll("[data-cc]").forEach(r=>r.addEventListener("click",()=>{const oldD=x.querySelector(".wcapD");if(oldD){oldD.previousElementSibling.classList.remove("open");oldD.remove();}
+  const cc=r.dataset.cc,cap=r.children[1].textContent,d=CAPS[cc];
+  if(!d){toast("مواقيت هذه العاصمة غير متوفرة");return;}
+  let tz=0;try{const p=new Intl.DateTimeFormat("en-US",{timeZone:d[2],timeZoneName:"shortOffset"}).formatToParts(new Date()).find(q=>q.type==="timeZoneName").value;const mm=p.match(/GMT([+-])?(\d{1,2})(?::(\d{2}))?/);if(mm)tz=(mm[1]==="-"?-1:1)*(+mm[2]+(mm[3]?+mm[3]/60:0));}catch(e){}
+  const t=prayerTimes(new Date(),d[0],d[1],tz,S.method);
+  const dv=document.createElement("div");dv.className="wcapD";dv.innerHTML='<b>'+tr("مواقيت ")+cap+tr(" (توقيت العاصمة)")+'</b><div class="wcG"><span>'+tr("الفجر")+'</span><b>'+fmtT(t.fajr)+'</b>'+tr("الشروق")+'</span><b>'+fmtT(t.sunrise)+'</b>'+tr("الظهر")+'</span><b>'+fmtT(t.dhuhr)+'</b>'+tr("العصر")+'</span><b>'+fmtT(t.asr)+'</b>'+tr("المغرب")+'</span><b>'+fmtT(t.maghrib)+'</b>'+tr("العشاء")+'</span><b>'+fmtT(t.isha)+'</b></div>';
+  r.classList.add("open");r.after(dv);}));}x.style.display="";b.textContent="🌍 إخفاء عواصم دول العالم";}else{x.style.display="none";b.textContent="🌍 عرض عواصم دول العالم حسب القارات";}});
+ $("communeSelect").addEventListener("change",e=>{S.commune=+e.target.value;S.manual=null;saveS();updateNextPrayer(new Date());renderMonthTable();loadWeather();toast("تم تغيير البلدية");});
+ const ms=$("methodSelect");ms.value=S.method;
+ ms.addEventListener("change",e=>{S.method=e.target.value;saveS();updateNextPrayer(new Date());renderMonthTable();});
+ if(S.manual){$("latManual").value=S.manual.lat;$("lngManual").value=S.manual.lng;$("tzManual").value=S.manual.tz;}
+ ["latManual","lngManual","tzManual"].forEach(id=>$(id).addEventListener("change",()=>{if($("latManual").value&&$("lngManual").value){S.manual={lat:$("latManual").value,lng:$("lngManual").value,tz:$("tzManual").value||1};saveS();updateNextPrayer(new Date());renderMonthTable();}}));
+ $("adhanOn").checked=S.adhanOn;$("adhanStyle").value=S.adhanStyle;$("adhanVoice").value=S.adhanVoice;$("notifyBefore").value=S.notifyBefore;
+ $("fajrAlarmOn").checked=S.fajrAlarm;$("fajrBeforeMin").value=S.fajrBeforeMin;$("fajrGradual").checked=S.fajrGradual;
+}
+$("adhanOn").addEventListener("change",e=>{S.adhanOn=e.target.checked;saveS();});
+$("adhanStyle").addEventListener("change",e=>{S.adhanStyle=e.target.value;saveS();});
+$("adhanVoice").addEventListener("change",e=>{S.adhanVoice=e.target.value;saveS();});
+$("notifyBefore").addEventListener("change",e=>{S.notifyBefore=+e.target.value;saveS();});
+$("fajrAlarmOn").addEventListener("change",e=>{S.fajrAlarm=e.target.checked;saveS();toast(S.fajrAlarm?"منبه الفجر مفعّل":"منبه الفجر موقوف");});
+$("fajrBeforeMin").addEventListener("change",e=>{S.fajrBeforeMin=+e.target.value||20;saveS();});
+$("fajrGradual").addEventListener("change",e=>{S.fajrGradual=e.target.checked;saveS();});
+$("btnUseLocation").addEventListener("click",()=>{
+ if(!navigator.geolocation){toast("جهازك لا يدعم تحديد الموقع");return;}
+ navigator.geolocation.getCurrentPosition(p=>{
+  const off=-new Date().getTimezoneOffset()/60;
+  S.manual={lat:p.coords.latitude.toFixed(3),lng:p.coords.longitude.toFixed(3),tz:off};saveS();applySettings();updateNextPrayer(new Date());renderMonthTable();loadWeather();toast("حددنا موقعك");},
+ ()=>toast("ما قدرناش نجيبوا موقعك — استعمل المدينة"),{timeout:10000});
+});
+function renderMonthTable(){
+ const l=loc();const now=new Date();const y=now.getFullYear(),m=now.getMonth();
+ const dim=new Date(y,m+1,0).getDate();
+ let h="<tr><th>اليوم</th><th>التاريخ</th><th>الفجر</th><th>الظهر</th><th>العصر</th><th>المغرب</th><th>العشاء</th></tr>";
+ for(let d=1;d<=dim;d++){const dt=new Date(y,m,d);const pt=prayerTimes(dt,l.lat,l.lng,l.tz,S.method);
+  h+="<tr"+(d===now.getDate()?' style="background:rgba(212,175,55,.14)"':"")+"><td>"+dayName(dt.getDay())+"</td><td>"+d+"</td><td>"+fmtT(pt.fajr)+"</td><td>"+fmtT(pt.dhuhr)+"</td><td>"+fmtT(pt.asr)+"</td><td>"+fmtT(pt.maghrib)+"</td><td>"+fmtT(pt.isha)+"</td></tr>";}
+ $("monthTable").innerHTML=h;
+}
+/* fajr alarm pre-alert in the engine */
+setInterval(()=>{
+ if(!S.fajrAlarm)return;
+ const now=new Date();const t=todayTimes();if(t.fajr===null)return;
+ const d=new Date(now);d.setHours(Math.floor(t.fajr),Math.round((t.fajr%1)*60)-S.fajrBeforeMin,0,0);
+ if(Math.abs(d-now)<60000){fireAlarm({id:"fajr",h:d.getHours(),m:d.getMinutes(),label:"استيقظ لصلاة الفجر — بداية نورك",tone:{type: S.adhanVoice==="file"?"file":"built",id:"__adhan",name:"الأذان"},gradual:S.fajrGradual,vibrate:S.vibrate,snooze:3});}
+},1000);
+$("btnAdhanFile").addEventListener("click",()=>$("adhanFileInput").click());
+$("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;
+ await idbPut({id:"__adhan",blob:f});await loadFileUrls();S.adhanVoice="file";saveS();const sv=$("adhanVoice");if(sv)sv.value="file";toast("تم رفع الأذان — صار صوت المنبه والصلاة");});
+/* ---------- BOOT ---------- */
+window.addEventListener("load",()=>{
+ applySettings();
+ if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{});}
+ loadFileUrls().then(()=>{renderAlarms();renderNasheeds();});
+ renderCalendar();
+ loadWeather();
+ tick();setInterval(tick,1000);
+ setTimeout(()=>$("splash").classList.add("hide"),2400);
+ if("Notification" in window&&Notification.permission==="default")setTimeout(()=>{Notification.requestPermission().then(p=>{S.notify=p==="granted";saveS();});},60000);
+});
+</script>
+</body>
+</html>
