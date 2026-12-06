@@ -594,14 +594,14 @@ function hifzSheet(){
 }
 /* ---------- NAV ---------- */
 let goStack=[];
-function go(name){const cur=document.querySelector(".screen.active");const curName=cur?cur.id.replace("screen-",""):null;
+function go(name,fromBack){const cur=document.querySelector(".screen.active");const curName=cur?cur.id.replace("screen-",""):null;
  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
  $("screen-"+name).classList.add("active");
  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.go===name));
- if(curName&&curName!==name)goStack.push(curName);
+ if(!fromBack&&curName&&curName!==name)goStack.push(curName);
  const bb=$("btnBack");if(bb)bb.style.display=goStack.length?"flex":"none";
  window.scrollTo(0,0);}
-function goBack(){const p=goStack.pop();go(p||"home");}
+function goBack(){const p=goStack.pop();go(p||"home",true);}
 $("btnBack").addEventListener("click",goBack);
 document.querySelectorAll("#nav button,[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
 $("btnMore").addEventListener("click",()=>go("more"));
