@@ -1095,8 +1095,9 @@ async function tfsLoad(){
 function renderTsh(){
  const el=$("tlL");if(!el)return;
  el.innerHTML='<div class="t2" style="margin-bottom:6px">'+tr("اختر نطاق الآيات")+' — '+tr("يعمل بأفضل شكل على كروم")+'</div><div class="field"><label>'+tr("السورة")+'</label><select id="tshS">'+SURAHS.map((s,i)=>'<option value="'+i+'">'+s[0]+'</option>').join('')+'</select></div><div style="display:flex;gap:8px"><div class="field" style="flex:1"><label>'+tr("من آية")+'</label><input type="number" id="tshF" value="1" min="1"></div><div class="field" style="flex:1"><label>'+tr("إلى آية")+'</label><input type="number" id="tshT" value="5" min="1"></div></div><div style="display:flex;gap:8px;justify-content:center"><button class="btn gold" id="tshGo">'+tr("ابدأ التصحيح")+'</button><button class="btn ghost" id="tshStop">'+tr("إيقاف")+'</button></div><div class="t2" id="tshSt" style="margin-top:8px"></div><div id="tshBox" style="margin-top:8px;line-height:2.2"></div>';
- const su=$("tshS");const syncRange=()=>{const len=((S.quranR==="warsh"&&window.QWARSH)?QWARSH:QHAFS)[+su.value].length;$("tshT").max=len;$("tshF").max=len;if(+$("tshT").value>len)$("tshT").value=Math.min(5,len);};
- su.addEventListener("change",syncRange);syncRange();
+ const su=$("tshS");let tshD=null;const syncRange=()=>{tshD=(S.quranR==="warsh"&&window.QWARSH)?window.QWARSH:window.QHAFS;if(!tshD)return;const len=tshD[+su.value].length;$("tshT").max=len;$("tshF").max=len;if(+$("tshT").value>len)$("tshT").value=Math.min(5,len);};
+ su.addEventListener("change",syncRange);
+ loadQuran(S.quranR,syncRange);
  $("tshGo").addEventListener("click",tshStart);
  $("tshStop").addEventListener("click",tshStop);
 }
@@ -1118,7 +1119,7 @@ function tshStop(){if(tshRec){try{tshRec.stop();}catch(_){}}}
 function tshJudge(){
  tshRec=null;$("tshGo").style.display="";
  const si=+$("tshS").value,f=Math.max(1,+$("tshF").value||1);let t=+$("tshT").value||f;t=Math.max(f,Math.min(t,f+9));
- const D=(S.quranR==="warsh"&&window.QWARSH)?QWARSH:QHAFS;
+ const D=(S.quranR==="warsh"&&window.QWARSH)?window.QWARSH:window.QHAFS;if(!D)return;
  let exp=[];for(let a=f;a<=Math.min(t,D[si].length);a++)exp=exp.concat(D[si][a-1].split(/\s+/));
  const EN=exp.map(tshNorm);if(EN.length>400){EN.length=400;exp.length=400;}
  const got=(tshTxt||"").split(/\s+/).map(tshNorm).filter(Boolean);
