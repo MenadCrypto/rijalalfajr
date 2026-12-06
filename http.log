@@ -1,0 +1,78 @@
+127.0.0.1 - - [05/Dec/2026 22:22:41] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:24:24] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:25:22] "GET /?v=23 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:25:23] "GET /icon-192.png?v=7 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:25:23] "GET /manifest.json HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:25:25] "GET /sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:25:25] code 404, message File not found
+127.0.0.1 - - [05/Dec/2026 22:25:25] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [05/Dec/2026 22:25:25] "GET /icon-192.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:25:26] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:25:26] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:25:26] "GET /icon-512.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:25:26] "GET /quran-hafs.js HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:25:27] "GET /quran-warsh.js HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:25:48] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:25:55] "GET /?v=24 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:25:56] "GET /icon-192.png?v=7 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:25:57] "GET /manifest.json HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:25:59] "GET /sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:25:59] code 404, message File not found
+127.0.0.1 - - [05/Dec/2026 22:25:59] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [05/Dec/2026 22:25:59] "GET /icon-192.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:26:00] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:26:00] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:26:00] "GET /icon-512.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:26:01] "GET /quran-hafs.js HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:26:01] "GET /quran-warsh.js HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:26:24] code 404, message File not found
+127.0.0.1 - - [05/Dec/2026 22:26:24] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [05/Dec/2026 22:26:49] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:00] "GET /?v=25 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:01] "GET /icon-192.png?v=7 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:03] "GET /sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:03] code 404, message File not found
+127.0.0.1 - - [05/Dec/2026 22:27:03] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [05/Dec/2026 22:27:03] "GET /manifest.json HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:03] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:03] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:04] "GET /icon-192.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:04] "GET /icon-512.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:04] "GET /quran-hafs.js HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:04] "GET /quran-warsh.js HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:44] code 404, message File not found
+127.0.0.1 - - [05/Dec/2026 22:27:44] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [05/Dec/2026 22:29:04] "GET /?v=25 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:29:04] "GET /icon-192.png?v=7 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:29:06] "GET /sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:29:06] "GET /icon-192.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:29:06] code 404, message File not found
+127.0.0.1 - - [05/Dec/2026 22:29:06] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [05/Dec/2026 22:29:06] "GET /manifest.json HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:29:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:29:06] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:29:06] "GET /icon-512.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:29:06] "GET /quran-warsh.js HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:29:06] "GET /quran-hafs.js HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:29:21] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:29:21] "GET /icon-192.png?v=7 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:29:22] code 404, message File not found
+127.0.0.1 - - [05/Dec/2026 22:29:22] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [05/Dec/2026 22:29:22] "GET /manifest.json HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:29:22] "GET /icon-192.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:29:31] code 404, message File not found
+127.0.0.1 - - [05/Dec/2026 22:29:31] "GET /.well-known/assetlinks.json HTTP/1.1" 404 -
+127.0.0.1 - - [05/Dec/2026 22:29:31] code 404, message File not found
+127.0.0.1 - - [05/Dec/2026 22:29:31] "GET /.well-known/assetlinks.json HTTP/1.1" 404 -
+127.0.0.1 - - [05/Dec/2026 22:29:35] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:29:36] "GET /icon-192.png?v=7 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:29:39] code 404, message File not found
+127.0.0.1 - - [05/Dec/2026 22:29:39] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [05/Dec/2026 22:29:40] "GET /manifest.json HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:29:41] "GET /icon-192.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:30:25] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:30:25] "GET /sw.js HTTP/1.1" 304 -
+127.0.0.1 - - [05/Dec/2026 22:30:25] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:30:26] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:30:48] "GET /sw.js HTTP/1.1" 304 -
+127.0.0.1 - - [05/Dec/2026 22:31:57] "GET /sw.js HTTP/1.1" 304 -
