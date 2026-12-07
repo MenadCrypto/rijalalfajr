@@ -102,6 +102,12 @@ select,input[type=text],input[type=time],input[type=number]{width:100%;padding:1
 .switch span:before{content:"";position:absolute;width:21px;height:21px;border-radius:50%;background:#fff;top:3px;inset-inline-start:3px;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .switch input:checked + span{background:var(--emerald)}
 .switch input:checked + span:before{transform:translateX(-21px)}
+.tgl{position:relative;display:inline-flex;flex:none;cursor:pointer}
+.tgl input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.tgl i{width:42px;height:42px;border-radius:12px;background:var(--line);color:#8aa398;display:flex;align-items:center;justify-content:center;transition:.2s}
+.tgl input:checked + i{background:var(--emerald);color:#fff;box-shadow:0 0 0 3px rgba(46,230,168,.22)}
+.tgl svg{pointer-events:none}
+
 html[dir=ltr] .switch input:checked + span:before{transform:translateX(21px)}
 .list-item{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
 .list-item .grow{flex:1;min-width:0}
@@ -244,10 +250,10 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
     <div class="card">
       <h2 class="sec">منبه الفجر الخاص</h2>
       <div class="row"><div><div class="t1">تنبيه قبل الفجر</div><div class="t2 muted">يقظتك قبل صلاة الفجر بوقت تحدده</div></div>
-        <label class="switch"><input type="checkbox" id="fajrAlarmOn"><span></span></label></div>
+        <label class="tgl"><input type="checkbox" id="fajrAlarmOn"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.2 6.6a8 8 0 1 0 11.6 0"/></svg></i></label></div>
       <div class="field"><label>التذكير قبل الفجر (دقائق)</label><input type="number" id="fajrBeforeMin" min="0" max="120" value="20"></div>
       <div class="row"><div><div class="t1">صوت متدرّج</div><div class="t2 muted">يبدأ خفيفاً ويرتفع تدريجياً</div></div>
-        <label class="switch"><input type="checkbox" id="fajrGradual" checked><span></span></label></div>
+        <label class="tgl"><input type="checkbox" id="fajrGradual" checked><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.2 6.6a8 8 0 1 0 11.6 0"/></svg></i></label></div>
     </div>
   </section>
   <!-- PRAYER -->
@@ -275,7 +281,7 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
     </div>
     <div class="card">
       <h2 class="sec">إعدادات الأذان</h2>
-      <div class="row"><div class="t1">تشغيل الأذان عند دخول الوقت</div><label class="switch"><input type="checkbox" id="adhanOn" checked><span></span></label></div>
+      <div class="row"><div class="t1">تشغيل الأذان عند دخول الوقت</div><label class="tgl"><input type="checkbox" id="adhanOn" checked><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.2 6.6a8 8 0 1 0 11.6 0"/></svg></i></label></div>
       <div class="row"><div class="t1">الأذان كاملاً / تنبيه قصير</div>
         <select id="adhanStyle" style="width:auto"><option value="full">الأذان كاملاً</option><option value="short">تنبيه قصير</option></select></div>
       <div class="row"><div class="t1">صوت الأذان</div>
@@ -653,7 +659,7 @@ function renderAlarms(){
   if(a.tone&&a.tone.type==="file")toneName=(a.tone.name||"ملف");
   if(a.tone&&a.tone.type==="nasheed")toneName="نشيد: "+(a.tone.name||"");
   if(a.tone&&a.tone.type==="adhan")toneName="الأذان";
-  return '<div class="list-item"><label class="switch"><input type="checkbox" data-alarm-toggle="'+a.id+'" '+(a.enabled?"checked":"")+'><span></span></label>'+
+  return '<div class="list-item"><label class="tgl"><input type="checkbox" data-alarm-toggle="'+a.id+'" '+(a.enabled?"checked":"")+'><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.2 6.6a8 8 0 1 0 11.6 0"/></svg></i></label>'+
    '<div class="grow"><div class="t1" style="direction:ltr;text-align:right">'+pad2(a.h)+":"+pad2(a.m)+'</div><div class="t2">'+(a.label||"منبه")+" · "+days+" · "+toneName+(a.gradual?" · متدرّج":"")+(a.vibrate?" · اهتزاز":"")+'</div></div>'+
    '<button class="del" data-alarm-del="'+a.id+'">حذف</button></div>';}).join("");
  el.querySelectorAll("[data-alarm-toggle]").forEach(i=>i.addEventListener("change",e=>{const a=ALARMS.find(x=>x.id===e.target.dataset.alarmToggle);a.enabled=e.target.checked;a.lastFired=null;saveAlarms();}));
