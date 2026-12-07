@@ -184,6 +184,8 @@ html[data-theme="dark"] table.tbl th{color:var(--gold2)}
 .lrow{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;background:rgba(0,0,0,.06);margin-bottom:6px}
 .lrow .t1{flex:1;font-weight:700;font-size:1rem}
 .lrow .bopen{background:var(--gd);color:#111;border-radius:10px;padding:8px 14px;font-weight:900;font-size:.95rem;white-space:nowrap}
+.lrow .bread{background:var(--gd);color:#111;border:0;border-radius:10px;padding:8px 12px;font-weight:900;font-size:.95rem;min-height:40px;cursor:pointer}
+.lrow .bdl{background:transparent;border:1.5px solid var(--gd);color:var(--emerald);border-radius:10px;padding:8px 12px;font-weight:900;font-size:.95rem;min-height:40px;cursor:pointer}
 a.lrow{text-decoration:none;color:inherit}
 .lrow button{background:var(--gd);color:#111;border:0;border-radius:10px;padding:10px 16px;font-weight:900;font-size:.95rem;min-height:42px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .lrow button[data-libdl]{background:transparent;border:1.5px solid var(--gd);color:var(--emerald);font-size:1.05rem;padding:8px 14px}
@@ -1050,9 +1052,13 @@ const BOOKS=[
 ];
 function booksSheet(){
  let html=libBack()+'<div class="lhead">كتب إسلامية مجانية</div>';
- BOOKS.forEach(g=>{html+=libHead(g.c)+g.items.map(x=>'<a class="lrow" href="'+x[1]+'" target="_blank" rel="noopener"><div class="t1">'+x[0]+'<span class="t2 muted" style="display:block;margin-top:2px">PDF · مجاني</span></div><span class="bopen">فتح</span></a>').join('');});
- html+='<p class="muted" style="font-size:.85rem;margin-top:8px">كتب مجانية من مصادر موثوقة (إسلام هاوس، أرشيف الإنترنت، وزارة الأوقاف القطرية) — تفتح في المتصفح ويمكن تحميلها.</p>';
+ let bi=0;
+ BOOKS.forEach(g=>{html+=libHead(g.c)+g.items.map(x=>{const id=bi++;return '<div class="lrow"><div class="t1">'+x[0]+'<span class="t2 muted" style="display:block;margin-top:2px">PDF · مجاني</span></div><button class="bread" data-bread="'+id+'">قراءة</button><button class="bdl" data-bdl="'+id+'">تحميل</button></div>';}).join('');});
+ html+='<p class="muted" style="font-size:.85rem;margin-top:8px">كتب مجانية من مصادر موثوقة (إسلام هاوس، أرشيف الإنترنت، وزارة الأوقاف القطرية).</p>';
  $("libBody").innerHTML=html;
+ const flat=[];BOOKS.forEach(g=>g.items.forEach(x=>flat.push(x)));
+ document.querySelectorAll("[data-bread]").forEach(b=>b.addEventListener("click",()=>{const u=flat[+b.dataset.bread][1];window.open(u,"_blank","noopener");}));
+ document.querySelectorAll("[data-bdl]").forEach(b=>b.addEventListener("click",()=>{const it=flat[+b.dataset.bdl];fetch(it[1]).then(r=>r.blob()).then(bl=>{const nm=(it[0].split("—")[0]||"kitab").trim().replace(/\s+/g,"_")+".pdf";const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=nm;document.body.appendChild(a);a.click();a.remove();}).catch(()=>window.open(it[1],"_blank","noopener"));}));
 }
 function libNash(){
  let html=libBack()+'<div class="lhead">أناشيد مختارة</div>'+NASHEED_BUILTIN.map((x,i)=>libRow(x[0],i)).join("");
