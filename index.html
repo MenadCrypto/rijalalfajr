@@ -183,6 +183,8 @@ html[data-theme="dark"] table.tbl th{color:var(--gold2)}
 .lhead{font-weight:900;color:var(--gd);margin:12px 0 6px;font-size:1.05rem}
 .lrow{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;background:rgba(0,0,0,.06);margin-bottom:6px}
 .lrow .t1{flex:1;font-weight:700;font-size:1rem}
+.lrow .bopen{background:var(--gd);color:#111;border-radius:10px;padding:8px 14px;font-weight:900;font-size:.95rem;white-space:nowrap}
+a.lrow{text-decoration:none;color:inherit}
 .lrow button{background:var(--gd);color:#111;border:0;border-radius:10px;padding:10px 16px;font-weight:900;font-size:.95rem;min-height:42px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .lrow button[data-libdl]{background:transparent;border:1.5px solid var(--gd);color:var(--emerald);font-size:1.05rem;padding:8px 14px}
 .del{color:#b3402e;font-weight:900;font-size:1.05rem;padding:8px 10px;min-width:38px;min-height:38px;border-radius:10px;background:rgba(0,0,0,.06)}
@@ -345,7 +347,7 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
         <button data-tool="tasbih"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="4" r="1.5"/><circle cx="12" cy="20" r="1.5"/><circle cx="4" cy="12" r="1.5"/><circle cx="20" cy="12" r="1.5"/></svg>السبحة</button>
         <button data-tool="athkar"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3l2.2 4.8L19 9l-4 3 .9 5.2L12 14.6 8.1 17.2 9 12 5 9l4.8-1.2z"/></svg>الأذكار</button>
         <button data-tool="hifz"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2a3 3 0 00-3 3v6a3 3 0 006 0V5a3 3 0 00-3-3z"/><path d="M19 10v1a7 7 0 01-14 0v-1M12 18v4"/></svg>حفظ القرآن</button><button data-tool="quran"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg>القرآن</button>
-        <button data-tool="library"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 4h6v16H4zM14 4h6v16h-6z"/><path d="M7 8h.01M17 8h.01"/></svg>المكتبة</button>
+        <button data-tool="library"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 4h6v16H4zM14 4h6v16h-6z"/><path d="M7 8h.01M17 8h.01"/></svg>المكتبة</button><button data-tool="books"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V2H6.5A2.5 2.5 0 004 4.5v15z"/><path d="M20 17v5H6.5a2.5 2.5 0 01-2.5-2.5"/></svg>الكتب</button>
         <button data-tool="salatTrack"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>متتبع الصلوات</button>
         <button data-tool="tilawa"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg>تعلم الترتيل</button><button data-tool="mushaf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 6.5C10.5 5 8 4.5 5 4.5v13c3 0 5.5.5 7 2 1.5-1.5 4-2 7-2v-13c-3 0-5.5.5-7 2z"/><path d="M12 6.5v13"/></svg>المصحف بتقليب الصفحات</button><button data-tool="mushaf_tr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>المصحف المترجم</button><button data-tool="settings"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 00-2-1.2L14.2 3h-4L10 5.7a7 7 0 00-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 005.5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 002 1.2l.2 2.7h4l.2-2.7a7 7 0 002-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg>الإعدادات</button>
       </div>
@@ -961,6 +963,7 @@ function toolsSheet(kind){
  if(kind==="salatTrack"){salatSheet();return;}
  if(kind==="tilawa"){tilawaSheet();return;}
  if(kind==="library"){librarySheet();return;}
+ if(kind==="books"){booksSheet();return;}
  if(kind==="world"){
   openSheet('<h3>الساعة العالمية</h3><div id="worldList"></div><div class="field"><label>أضف مدينة</label><select id="wcAdd"><option value="">اختر مدينة…</option>'+CITIES.map((c,i)=>'<option value="'+i+'">'+c.name+"</option>").join("")+'</select></div>');
   const render=()=>{$("worldList").innerHTML=S.worldCities.length?S.worldCities.map((wi,j)=>{const c=CITIES[wi];const t=new Date(Date.now()+(c.tz*60+new Date().getTimezoneOffset())*60000);
@@ -1017,13 +1020,33 @@ function bindLibPlay(){document.querySelectorAll("[data-libp]").forEach(b=>b.add
 function libBack(){return '<button class="btn ghost" data-libback style="margin-bottom:8px">رجوع</button>';}
 function libHead(t){return '<div class="lhead">'+t+'</div>';}
 function librarySheet(){
- openSheet('<h3>المكتبة</h3><div class="libgrid"><button class="libbtn" data-lb="nasheed"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>أناشيد</button><button class="libbtn" data-lb="dua"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21s-7-4.5-9-9a5 5 0 019-3 5 5 0 019 3c-2 4.5-9 9-9 9z"/></svg>أدعية بالصوت</button><button class="libbtn" data-lb="adhan"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2v20M8 6v12M16 6v12M4 10v4M20 10v4"/></svg>الأذان</button><button class="libbtn" data-lb="kids"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>ركن الأطفال</button></div><div id="libBody"><p class="muted">اختر من المكتبة…</p></div>');
+ openSheet('<h3>المكتبة</h3><div class="libgrid"><button class="libbtn" data-lb="nasheed"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>أناشيد</button><button class="libbtn" data-lb="dua"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21s-7-4.5-9-9a5 5 0 019-3 5 5 0 019 3c-2 4.5-9 9-9 9z"/></svg>أدعية بالصوت</button><button class="libbtn" data-lb="adhan"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2v20M8 6v12M16 6v12M4 10v4M20 10v4"/></svg>الأذان</button><button class="libbtn" data-lb="kids"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>ركن الأطفال</button><button class="libbtn" data-lb="books"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V2H6.5A2.5 2.5 0 004 4.5v15z"/><path d="M20 17v5H6.5a2.5 2.5 0 01-2.5-2.5"/></svg>الكتب</button></div><div id="libBody"><p class="muted">اختر من المكتبة…</p></div>');
  document.querySelectorAll("[data-lb]").forEach(b=>b.addEventListener("click",()=>{libStop();const k=b.dataset.lb;
   if(k==="nasheed")return libNash();
   if(k==="dua")return libDua();
   if(k==="adhan")return libAdhan();
   if(k==="kids")return libKids();
+  if(k==="books")return booksSheet();
  }));
+}
+const BOOKS=[
+ {c:"العقيدة",items:[
+  ["شرح الثلاثة الأصول — ابن باز","https://d1.islamhouse.com/data/ar/ih_books/single_01/ar_Shr7_thlatht_alasul_ibnbaz.pdf"],
+  ["شرح القواعد الأربع والأصول الثلاثة ونواقض الإسلام — البراك","https://d1.islamhouse.com/data/ar/ih_books/single9/ar-the-three-princible.pdf"]]},
+ {c:"الحديث",items:[
+  ["الأربعون النووية","https://d1.islamhouse.com/data/ar/ih_books/parts/Forty_Nawawi_Hadith/ar_Forty_Nawawi_Hadith_Dar_Alsalam.pdf"],
+  ["متن الأربعين مع زيادات ابن رجب","https://islam.gov.qa/cdn/projects/muhadeth/material/nawawi40.pdf"],
+  ["رياض الصالحين — النووي","https://archive.org/download/rsnawwy/rs.pdf"]]},
+ {c:"الأذكار",items:[
+  ["حصن المسلم","https://d1.islamhouse.com/data/ar/ih_books/single_01/ar_Hisn_Almuslim1436.pdf"]]},
+ {c:"السيرة النبوية",items:[
+  ["الرحيق المختوم — المباركفوري","https://archive.org/download/sealed_nectar/sealed_nectar.pdf"]]}
+];
+function booksSheet(){
+ let html=libBack()+'<div class="lhead">كتب إسلامية مجانية</div>';
+ BOOKS.forEach(g=>{html+=libHead(g.c)+g.items.map(x=>'<a class="lrow" href="'+x[1]+'" target="_blank" rel="noopener"><div class="t1">'+x[0]+'<span class="t2 muted" style="display:block;margin-top:2px">PDF · مجاني</span></div><span class="bopen">فتح</span></a>').join('');});
+ html+='<p class="muted" style="font-size:.85rem;margin-top:8px">كتب مجانية من مصادر موثوقة (إسلام هاوس، أرشيف الإنترنت، وزارة الأوقاف القطرية) — تفتح في المتصفح ويمكن تحميلها.</p>';
+ $("libBody").innerHTML=html;
 }
 function libNash(){
  let html=libBack()+'<div class="lhead">أناشيد مختارة</div>'+NASHEED_BUILTIN.map((x,i)=>libRow(x[0],i)).join("");
