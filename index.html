@@ -1159,6 +1159,7 @@ const KAABA={lat:21.4224779,lng:39.8261839};
 let qbQA=0,qbDist=0,qbHead=null,qbMan=0,qbLive=false,qbPrev=null,qbLast=0,qbTimer=null,qbBound=false,qbAbsData=false;
 function qiblaAngle(lat,lng){const D=Math.PI/180,p1=lat*D,p2=KAABA.lat*D,dl=(KAABA.lng-lng)*D;return (Math.atan2(Math.sin(dl)*Math.cos(p2),Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl))/D+360)%360;}
 function haversine(lat,lng){const R=6371,D=Math.PI/180,a=Math.pow(Math.sin((KAABA.lat-lat)*D/2),2)+Math.cos(lat*D)*Math.cos(KAABA.lat*D)*Math.pow(Math.sin((KAABA.lng-lng)*D/2),2);return Math.round(2*R*Math.asin(Math.sqrt(a)));}
+function qbFetch(lat,lng){try{fetch("https://api.aladhan.com/v1/qibla/"+lat+"/"+lng).then(r=>r.json()).then(j=>{if(j&&j.data&&typeof j.data.direction==="number"){qbQA=j.data.direction;qbApply();}}).catch(()=>{});}catch(err){}}
 function qbStop(){window.removeEventListener("deviceorientation",qbOrient);window.removeEventListener("deviceorientationabsolute",qbOrient);qbLive=false;qbHead=null;$("qbStart").textContent=tr("تفعيل البوصلة");qbApply();}
 function qbOrient(e){
  let hd=null;
@@ -1189,7 +1190,7 @@ function qiblaSheet(){
  let ticks="";for(let i=0;i<72;i++){const a=i*5,main=i%3===0;ticks+='<line x1="130" y1="'+(main?12:16)+'" x2="130" y2="'+(main?24:20)+'" stroke="'+(main?'#d4af37':'rgba(212,175,55,.4)')+'" stroke-width="'+(main?2:1)+'" transform="rotate('+a+' 130 130)"/>';}
  let degs="";for(let d=0;d<360;d+=30){const a=(d-90)*Math.PI/180,x=130+95*Math.cos(a),y=130+95*Math.sin(a);degs+='<text x="'+x.toFixed(1)+'" y="'+(y+3).toFixed(1)+'" text-anchor="middle" fill="rgba(212,175,55,.8)" font-size="9">'+d+'</text>';}
  let cards="";for(const c of [["شمال","130","40"],["شرق","232","134"],["جنوب","130","244"],["غرب","28","134"]])cards+='<text x="'+c[1]+'" y="'+c[2]+'" text-anchor="middle" fill="#d4af37" font-size="12" font-weight="700">'+c[0]+'</text>';
- $("qbDial").innerHTML='<svg width="260" height="260" viewBox="0 0 260 260"><circle cx="130" cy="130" r="126" fill="#0b241c" stroke="#d4af37" stroke-width="2"/><circle cx="130" cy="130" r="118" fill="none" stroke="rgba(212,175,55,.5)"/><circle cx="130" cy="130" r="78" fill="none" stroke="rgba(212,175,55,.18)"/><g id="qbRose"><g>'+ticks+'</g>'+degs+cards+'<g transform="rotate('+qbQA+' 130 130)"><line x1="130" y1="116" x2="130" y2="54" stroke="rgba(212,175,55,.55)" stroke-width="2" stroke-dasharray="4 4"/><g transform="translate(130,40)"><rect x="-14" y="-16" width="28" height="30" rx="3" fill="#0a0805" stroke="#d4af37" stroke-width="2"/><rect x="-14" y="-5" width="28" height="5" fill="#d4af37"/><text x="0" y="29" text-anchor="middle" fill="#d4af37" font-size="10" font-weight="700">مكة</text></g></g></g><polygon points="130,6 123,19 137,19" fill="#e0473d"/><polygon points="130,8 124.5,18 135.5,18" fill="#d4af37"/><circle cx="130" cy="130" r="6" fill="#d4af37"/></svg>';
+ $("qbDial").innerHTML='<svg width="260" height="260" viewBox="0 0 260 260"><circle cx="130" cy="130" r="126" fill="#0b241c" stroke="#d4af37" stroke-width="2"/><circle cx="130" cy="130" r="118" fill="none" stroke="rgba(212,175,55,.5)"/><circle cx="130" cy="130" r="78" fill="none" stroke="rgba(212,175,55,.18)"/><g id="qbRose"><g>'+ticks+'</g>'+degs+cards+'<g id="qbKaaba" transform="rotate('+qbQA+' 130 130)"><line x1="130" y1="116" x2="130" y2="54" stroke="rgba(212,175,55,.55)" stroke-width="2" stroke-dasharray="4 4"/><g transform="translate(130,40)"><rect x="-14" y="-16" width="28" height="30" rx="3" fill="#0a0805" stroke="#d4af37" stroke-width="2"/><rect x="-14" y="-5" width="28" height="5" fill="#d4af37"/><text x="0" y="29" text-anchor="middle" fill="#d4af37" font-size="10" font-weight="700">مكة</text></g></g></g><polygon points="130,6 123,19 137,19" fill="#e0473d"/><polygon points="130,8 124.5,18 135.5,18" fill="#d4af37"/><circle cx="130" cy="130" r="6" fill="#d4af37"/></svg>';
  const D=$("qbDial");
  D.addEventListener("pointerdown",e=>{qbPrev=null;try{D.setPointerCapture(e.pointerId);}catch(_){}});
  D.addEventListener("pointermove",e=>{if(qbLive||!D.hasPointerCapture(e.pointerId))return;const r=D.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;const a=Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI;if(qbPrev!==null){qbMan=((qbMan-(a-qbPrev))%360+360)%360;qbApply();}qbPrev=a;});
@@ -1201,6 +1202,7 @@ function qiblaSheet(){
    if(qbLive)qbStop();else{qbStartSensors();$("qbHint").textContent=tr("البوصلة نشطة — دوّر حتى تصل الكعبة إلى السهم الأحمر");}
   }catch(err){toast(tr("البوصلة غير متوفرة — استعمل الدوران اليدوي"));}
  });
+ qbFetch(l.lat,l.lng);
  qbApply();
  (async()=>{
   try{
@@ -1212,7 +1214,7 @@ function qiblaSheet(){
 function qbApply(){
  const D=$("qbDial");if(!D)return;
  const h=(qbLive&&qbHead!=null)?qbHead:qbMan;
- const rose=$("qbRose");if(rose)rose.setAttribute("transform","rotate("+(-h)+" 130 130)");
+ const rose=$("qbRose");if(rose)rose.setAttribute("transform","rotate("+(-h)+" 130 130)");const kk=$("qbKaaba");if(kk)kk.setAttribute("transform","rotate("+qbQA+" 130 130)");
  const diff=((qbQA-h)%360+540)%360-180;const ok=Math.abs(diff)<=4&&qbLive&&qbLast>0;
  $("qbRead").innerHTML='<b style="font-size:1.05rem;color:'+(ok?'#2ee6a8':'#d4af37')+'">'+(ok?'\u2713 '+tr("أنت في اتجاه القبلة"):tr("سمت القبلة")+': '+Math.round(qbQA)+'\u00b0 '+tr("من الشمال"))+'</b><div class="t2" style="margin-top:4px">'+tr("المسافة إلى مكة المكرمة")+': '+qbDist+' كم'+(qbLive&&qbLast>0?' — '+tr("اتجاهك")+': '+Math.round(h)+'\u00b0':'')+'</div>';
 }
