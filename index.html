@@ -187,6 +187,11 @@ html[data-theme="dark"] table.tbl th{color:var(--gold2)}
 .lrow .bread{background:var(--gd);color:#111;border:0;border-radius:10px;padding:8px 12px;font-weight:900;font-size:.95rem;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
 .lrow .bdl{background:transparent;border:1.5px solid var(--gd);color:var(--emerald);border-radius:10px;padding:8px 12px;font-weight:900;font-size:.95rem;min-height:40px;cursor:pointer}
 a.lrow{text-decoration:none;color:inherit}
+#pdfRdr{display:none;position:fixed;inset:0;z-index:400;background:#0b1512;flex-direction:column}
+#pdfRdr .pdfhdr{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--gd);color:#111}
+#pdfRdr .pdfhdr button,#pdfRdr .pdfhdr a{background:#111;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:900;font-size:.95rem;text-decoration:none;cursor:pointer;white-space:nowrap}
+#pdfTitle{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:900}
+#pdfRdr iframe{flex:1;width:100%;border:0;background:#fff}
 .lrow button{background:var(--gd);color:#111;border:0;border-radius:10px;padding:10px 16px;font-weight:900;font-size:.95rem;min-height:42px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .lrow button[data-libdl]{background:transparent;border:1.5px solid var(--gd);color:var(--emerald);font-size:1.05rem;padding:8px 14px}
 .del{color:#b3402e;font-weight:900;font-size:1.05rem;padding:8px 10px;min-width:38px;min-height:38px;border-radius:10px;background:rgba(0,0,0,.06)}
@@ -375,6 +380,7 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
 <button id="tlMini" style="display:none;position:fixed;bottom:78px;left:50%;transform:translateX(-50%);z-index:60;border-radius:999px;padding:9px 18px;background:#0d3324;color:#ffd700;border:1px solid #ffd700;font-weight:800;font-family:inherit">⏸ الترتيل</button>
 <div class="toast" id="toast"></div>
 <audio id="playerAudio"></audio>
+<div id="pdfRdr"><div class="pdfhdr"><button id="pdfBack">رجوع</button><div id="pdfTitle"></div><a id="pdfExt" href="#" target="_blank" rel="noopener">فتح خارجياً</a></div><iframe id="pdfFrame"></iframe></div>
 <script>
 "use strict";
 /* ---------- STATE ---------- */
@@ -1053,12 +1059,16 @@ const BOOKS=[
 function booksSheet(){
  let html=libBack()+'<div class="lhead">كتب إسلامية مجانية</div>';
  let bi=0;
- BOOKS.forEach(g=>{html+=libHead(g.c)+g.items.map(x=>{const id=bi++;return '<div class="lrow"><div class="t1">'+x[0]+'<span class="t2 muted" style="display:block;margin-top:2px">PDF · مجاني</span></div><a class="bread" href="'+x[1]+'" target="_blank" rel="noopener">قراءة</a><button class="bdl" data-bdl="'+id+'">تحميل</button></div>';}).join('');});
+ BOOKS.forEach(g=>{html+=libHead(g.c)+g.items.map(x=>{const id=bi++;return '<div class="lrow"><div class="t1">'+x[0]+'<span class="t2 muted" style="display:block;margin-top:2px">PDF · مجاني</span></div><button class="bread" data-bread="'+id+'">قراءة</button><button class="bdl" data-bdl="'+id+'">تحميل</button></div>';}).join('');});
  html+='<p class="muted" style="font-size:.85rem;margin-top:8px">كتب مجانية من مصادر موثوقة (إسلام هاوس، أرشيف الإنترنت، وزارة الأوقاف القطرية).</p>';
  $("libBody").innerHTML=html;
  const flat=[];BOOKS.forEach(g=>g.items.forEach(x=>flat.push(x)));
  document.querySelectorAll("[data-bdl]").forEach(b=>b.addEventListener("click",()=>{const it=flat[+b.dataset.bdl];fetch(it[1]).then(r=>r.blob()).then(bl=>{const nm=(it[0].split("—")[0]||"kitab").trim().replace(/\s+/g,"_")+".pdf";const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=nm;document.body.appendChild(a);a.click();a.remove();}).catch(()=>window.open(it[1],"_blank","noopener"));}));
+ document.querySelectorAll("[data-bread]").forEach(b=>b.addEventListener("click",()=>{const it=flat[+b.dataset.bread];pdfOpen(it[0],it[1]);}));
 }
+function pdfOpen(t,u){$("pdfTitle").textContent=t;$("pdfExt").href=u;$("pdfFrame").src="https://docs.google.com/viewer?url="+encodeURIComponent(u)+"&embedded=true";$("pdfRdr").style.display="flex";}
+function pdfClose(){$("pdfRdr").style.display="none";$("pdfFrame").src="";}
+$("pdfBack").addEventListener("click",pdfClose);
 function libNash(){
  let html=libBack()+'<div class="lhead">أناشيد مختارة</div>'+NASHEED_BUILTIN.map((x,i)=>libRow(x[0],i)).join("");
  html+='<div class="lhead">أناشيدك</div><button class="btn ghost" data-libup="nash" style="width:100%">＋ رفع نشيد من جهازك (يذهب لقسم الأناشيد ويمكن جعله نغمة للمنبه)</button>';
