@@ -544,6 +544,9 @@ function calcZakat(){
 /* Zakat currencies: DZD + Arab & Islamic countries */
 const ZCUR=[
 ["DZD","دج","الدينار الجزائري","Algerian dinar"],
+["USD","$","الدولار الأمريكي","US dollar"],
+["EUR","€","الأورو","Euro"],
+["GBP","£","الجنيه الإسترليني","British pound"],
 ["SAR","ر.س","الريال السعودي","Saudi riyal"],
 ["AED","د.إ","الدرهم الإماراتي","UAE dirham"],
 ["QAR","ر.ق","الريال القطري","Qatari riyal"],
@@ -1647,7 +1650,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v80";
+ window.RAF_CACHE="raf-v81";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
