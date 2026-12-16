@@ -548,7 +548,7 @@ function zCur(){for(const k of ZCUR)if(k[0]===(S.zcur||"DZD"))return k;return ZC
 function zSym(){const k=zCur();return S.lang==="ar"?k[1]:k[0];}
 function zCurName(k){return S.lang==="ar"?k[2]+" ("+k[1]+")":k[3]+" ("+k[0]+")";}
 function buildZCur(){const e=$("zCur");if(!e)return;e.innerHTML=ZCUR.map(k=>'<option value="'+k[0]+'">'+zCurName(k)+"</option>").join("");e.value=S.zcur||"DZD";}
-(function(){const e=$("zCur");if(e){buildZCur();e.addEventListener("change",function(){S.zcur=e.target.value;saveS();calcZakat();});}})();
+(function(){const e=$("zCur");if(e){buildZCur();e.addEventListener("change",function(){S.zcur=e.value;saveS();calcZakat();});}})();
 function tr(s){const L=I18N[S.lang];return(L&&L[s])||s;}
 function prName(k){return tr(PR_NAMES[k]);}
 function moName(m){return S.lang==="ar"?AR_MONTHS[m]:((I18N_MON[S.lang]||[])[m]||AR_MONTHS[m]);}
