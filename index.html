@@ -352,15 +352,16 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
     <div class="card">
       <h2 class="sec">حاسبة الزكاة</h2>
       <p class="muted" style="font-size:.85rem;margin:2px 0 10px">زكاة المال: ربع العشر (2.5%) تجب إذا بلغ مالك النصاب وحال عليه الحول الهجري.</p>
+      <div class="field" style="margin-bottom:6px"><label>العملة</label><select id="zCur"></select></div>
       <div class="t1" style="margin-bottom:6px">الذهب</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
         <div class="field"><label>وزن الذهب (غرام)</label><input type="number" id="zGold" min="0" inputmode="decimal"></div>
-        <div class="field"><label>سعر غرام الذهب (دج)</label><input type="number" id="zGoldP" min="0" inputmode="decimal"></div>
+        <div class="field"><label>سعر غرام الذهب</label><input type="number" id="zGoldP" min="0" inputmode="decimal"></div>
       </div>
       <div class="t1" style="margin:10px 0 6px">الفضة</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
         <div class="field"><label>وزن الفضة (غرام)</label><input type="number" id="zSilver" min="0" inputmode="decimal"></div>
-        <div class="field"><label>سعر غرام الفضة (دج)</label><input type="number" id="zSilverP" min="0" inputmode="decimal"></div>
+        <div class="field"><label>سعر غرام الفضة</label><input type="number" id="zSilverP" min="0" inputmode="decimal"></div>
       </div>
       <div class="field"><label>النقود المتوفرة (نقد، حساب بنكي، محفظة)</label><input type="number" id="zCash" min="0" inputmode="decimal"></div>
       <div class="field"><label>بضاعة العروض (قيمتها السوقية)</label><input type="number" id="zTrade" min="0" inputmode="decimal"></div>
@@ -448,7 +449,7 @@ const METHODS={
  MAKKAH:{fajr:18.5,ishaMin:90,label:"أم القرى"}
 };
 const PR_NAMES={fajr:"الفجر",sunrise:"الشروق",dhuhr:"الظهر",asr:"العصر",maghrib:"المغرب",isha:"العشاء"};
-const DEF={wilaya:ALG,commune:0,cty:"DZ",wr:0,wc:0,method:"MWL",manual:null,theme:"light",color:"gold",font:"cairo",h12:false,clockStyle:"analog",vol:0.9,vibrate:true,adhanOn:true,adhanStyle:"full",adhanVoice:"built",notifyBefore:15,fajrAlarm:false,fajrTone:"adhan",fajrBeforeMin:20,fajrGradual:true,lang:"ar",worldCities:[],eventAdjust:{},khatma:{},tasbihTotal:0,tasbihCount:0,tasbihDhikr:0,notify:false};
+const DEF={wilaya:ALG,commune:0,cty:"DZ",wr:0,wc:0,method:"MWL",manual:null,theme:"light",color:"gold",font:"cairo",h12:false,clockStyle:"analog",vol:0.9,vibrate:true,adhanOn:true,adhanStyle:"full",adhanVoice:"built",notifyBefore:15,fajrAlarm:false,fajrTone:"adhan",fajrBeforeMin:20,fajrGradual:true,lang:"ar",zcur:"DZD",worldCities:[],eventAdjust:{},khatma:{},tasbihTotal:0,tasbihCount:0,tasbihDhikr:0,notify:false};
 let S=Object.assign({},DEF,JSON.parse(localStorage.getItem("raf_settings")||"{}"));
 if(typeof S.wilaya!=="number"){S.wilaya=ALG;S.commune=0;delete S.city;}
 if(!S.cty||(S.cty!=="DZ"&&!CTYS[S.cty]))S.cty="DZ";
@@ -467,36 +468,87 @@ const I18N={fr:{"أدر هاتفك حتى يستقيم السهم نحو الك�
 const I18N_MON={"fr": ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"], "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], "es": ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"], "tr": ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"], "ur": ["جنوری", "فروری", "مارچ", "اپریل", "مئی", "جون", "جولائی", "اگست", "ستمبر", "اکتوبر", "نومبر", "دسمبر"]};
 const I18N_DAY={"fr": ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"], "en": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "es": ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"], "tr": ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"], "ur": ["اتوار", "پیر", "منگل", "بدھ", "جمعرات", "جمعہ", "ہفتہ"]};
 /* ---------- ZAKAT I18N ---------- */
-Object.assign(I18N.fr,{"حاسبة الزكاة":"Calculateur de Zakat","الزكاة":"Zakat","زكاة المال: ربع العشر (2.5%) تجب إذا بلغ مالك النصاب وحال عليه الحول الهجري.":"Zakat sur les biens : 2,5 % dus si la fortune atteint le nisab et qu'une année lunaire s'est écoulée.","الذهب":"Or","وزن الذهب (غرام)":"Poids de l'or (g)","سعر غرام الذهب (دج)":"Prix du gramme d'or (DA)","الفضة":"Argent","وزن الفضة (غرام)":"Poids de l'argent (g)","سعر غرام الفضة (دج)":"Prix du gramme d'argent (DA)","النقود المتوفرة (نقد، حساب بنكي، محفظة)":"Argent liquide et comptes","بضاعة العروض (قيمتها السوقية)":"Marchandises (valeur du marché)","الديون الواجبة عليك (تُخصم)":"Dettes à payer (déduites)","النصاب محسوب بـ":"Nisab calculé avec","الفضة (الأحوط للمستحقين)":"L'argent (plus prudent pour les bénéficiaires)","قيمة الذهب":"Valeur de l'or","قيمة الفضة":"Valeur de l'argent","مجموع المال الخاضع للزكاة":"Total soumis à la Zakat","النصاب":"Le nisab","بلغت النصاب — الزكاة تجب":"Nisab atteint — la Zakat est due","لم تبلغ النصاب بعد":"Nisab pas encore atteint","الزكاة الواجبة":"Zakat due","دج":"DA","غرام من الفضة":"g d'argent","غرام من الذهب":"g d'or","أدخل سعر الذهب أو الفضة لحساب النصاب":"Entrez le prix de l'or ou de l'argent pour calculer le nisab","النتيجة":"Résultat","النصاب: 85 غرام ذهب أو 595 غرام فضة. لا تشمل هذه الحاسبة زكاة الفطر ولا المعادن المستخرجة؛ لغير ذلك من الأحوال اسأل أهل العلم.":"Nisab : 85 g d'or ou 595 g d'argent. Ce calculateur ne couvre ni la zakat al-fitr ni les métaux extraits ; pour les autres cas, consultez les savants."});
-Object.assign(I18N.en,{"حاسبة الزكاة":"Zakat Calculator","الزكاة":"Zakat","زكاة المال: ربع العشر (2.5%) تجب إذا بلغ مالك النصاب وحال عليه الحول الهجري.":"Zakat on wealth: 2.5% is due if your wealth reaches the nisab and a lunar year has passed.","الذهب":"Gold","وزن الذهب (غرام)":"Gold weight (g)","سعر غرام الذهب (دج)":"Gold price per gram (DZD)","الفضة":"Silver","وزن الفضة (غرام)":"Silver weight (g)","سعر غرام الفضة (دج)":"Silver price per gram (DZD)","النقود المتوفرة (نقد، حساب بنكي، محفظة)":"Cash and bank accounts","بضاعة العروض (قيمتها السوقية)":"Trade goods (market value)","الديون الواجبة عليك (تُخصم)":"Debts you owe (deducted)","النصاب محسوب بـ":"Nisab based on","الفضة (الأحوط للمستحقين)":"Silver (more cautious for recipients)","قيمة الذهب":"Gold value","قيمة الفضة":"Silver value","مجموع المال الخاضع للزكاة":"Zakatable total","النصاب":"Nisab","بلغت النصاب — الزكاة تجب":"Nisab reached — Zakat is due","لم تبلغ النصاب بعد":"Nisab not yet reached","الزكاة الواجبة":"Zakat due","دج":"DZD","غرام من الفضة":"g of silver","غرام من الذهب":"g of gold","أدخل سعر الذهب أو الفضة لحساب النصاب":"Enter the gold or silver price to compute the nisab","النتيجة":"Result","النصاب: 85 غرام ذهب أو 595 غرام فضة. لا تشمل هذه الحاسبة زكاة الفطر ولا المعادن المستخرجة؛ لغير ذلك من الأحوال اسأل أهل العلم.":"Nisab: 85 g of gold or 595 g of silver. This calculator does not cover zakat al-fitr or extracted minerals; for other cases ask a scholar."});
-Object.assign(I18N.es,{"حاسبة الزكاة":"Calculadora del Zakat","الزكاة":"Zakat","زكاة المال: ربع العشر (2.5%) تجب إذا بلغ مالك النصاب وحال عليه الحول الهجري.":"Zakat de los bienes: 2,5 % si tu riqueza alcanza el nisab y ha pasado un año lunar.","الذهب":"Oro","وزن الذهب (غرام)":"Peso del oro (g)","سعر غرام الذهب (دج)":"Precio del gramo de oro (DZD)","الفضة":"Plata","وزن الفضة (غرام)":"Peso de la plata (g)","سعر غرام الفضة (دج)":"Precio del gramo de plata (DZD)","النقود المتوفرة (نقد، حساب بنكي، محفظة)":"Efectivo y cuentas bancarias","بضاعة العروض (قيمتها السوقية)":"Mercancías (valor de mercado)","الديون الواجبة عليك (تُخصم)":"Deudas que debes (se deducen)","النصاب محسوب بـ":"Nisab basado en","الفضة (الأحوط للمستحقين)":"La plata (más prudente para los beneficiarios)","قيمة الذهب":"Valor del oro","قيمة الفضة":"Valor de la plata","مجموع المال الخاضع للزكاة":"Total sujeto al Zakat","النصاب":"Nisab","بلغت النصاب — الزكاة تجب":"Nisab alcanzado — el Zakat es debido","لم تبلغ النصاب بعد":"Aún no has alcanzado el nisab","الزكاة الواجبة":"Zakat debida","دج":"DZD","غرام من الفضة":"g de plata","غرام من الذهب":"g de oro","أدخل سعر الذهب أو الفضة لحساب النصاب":"Introduce el precio del oro o la plata para calcular el nisab","النتيجة":"Resultado","النصاب: 85 غرام ذهب أو 595 غرام فضة. لا تشمل هذه الحاسبة زكاة الفطر ولا المعادن المستخرجة؛ لغير ذلك من الأحوال اسأل أهل العلم.":"Nisab: 85 g de oro o 595 g de plata. Esta calculadora no cubre el zakat al-fitr ni los minerales extraídos; para otros casos consulta a un erudito."});
-Object.assign(I18N.ur,{"حاسبة الزكاة":"زکات کیلکولیٹر","الزكاة":"زکات","زكاة المال: ربع العشر (2.5%) تجب إذا بلغ مالك النصاب وحال عليه الحول الهجري.":"مال کی زکات: 2.5% ادا ہوتی ہے اگر مال نصاب تک پہنچ جائے اور اس پر ایک قمری سال گزر جائے۔","الذهب":"سونا","وزن الذهب (غرام)":"سونے کا وزن (گرام)","سعر غرام الذهب (دج)":"ایک گرام سونے کی قیمت (DA)","الفضة":"چاندی","وزن الفضة (غرام)":"چاندی کا وزن (گرام)","سعر غرام الفضة (دج)":"ایک گرام چاندی کی قیمت (DA)","النقود المتوفرة (نقد، حساب بنكي، محفظة)":"موجود رقم (نقد، بینک اکاؤنٹ، والٹ)","بضاعة العروض (قيمتها السوقية)":"تجارتی مال (مارکیٹ ویلیو)","الديون الواجبة عليك (تُخصم)":"آپ کے ذمے قرض (کاٹا جائے گا)","النصاب محسوب بـ":"نصاب کس پر مبنی","الفضة (الأحوط للمستحقين)":"چاندی (مستحقین کے لیے زیادہ محتاط)","قيمة الذهب":"سونے کی قیمت","قيمة الفضة":"چاندی کی قیمت","مجموع المال الخاضع للزكاة":"زکات کے قابل کل مال","النصاب":"نصاب","بلغت النصاب — الزكاة تجب":"نصاب پورا ہو گیا — زکات واجب ہے","لم تبلغ النصاب بعد":"ابھی نصاب پورا نہیں ہوا","الزكاة الواجبة":"واجب الزکات","دج":"DA","غرام من الفضة":"گرام چاندی","غرام من الذهب":"گرام سونے","أدخل سعر الذهب أو الفضة لحساب النصاب":"نصاب کے حساب کے لیے سونے یا چاندی کی قیمت درج کریں","النتيجة":"نتیجہ","النصاب: 85 غرام ذهب أو 595 غرام فضة. لا تشمل هذه الحاسبة زكاة الفطر ولا المعادن المستخرجة؛ لغير ذلك من الأحوال اسأل أهل العلم.":"نصاب: 85 گرام سونا یا 595 گرام چاندی۔ یہ کیلکولیٹر زکات الفطر اور نکالے گئے معدنیات کو شامل نہیں کرتا؛ دوسری صورتوں میں علماء سے پوچھیں۔"});
-Object.assign(I18N.tr,{"حاسبة الزكاة":"Zekât Hesaplayıcı","الزكاة":"Zekât","زكاة المال: ربع العشر (2.5%) تجب إذا بلغ مالك النصاب وحال عليه الحول الهجري.":"Mal zekâtı: servet nisaba ulaştığında ve bir kamer yılı geçtiğinde %2,5 ödenir.","الذهب":"Altın","وزن الذهب (غرام)":"Altın ağırlığı (g)","سعر غرام الذهب (دج)":"Gram altın fiyatı (DA)","الفضة":"Gümüş","وزن الفضة (غرام)":"Gümüş ağırlığı (g)","سعر غرام الفضة (دج)":"Gram gümüş fiyatı (DA)","النقود المتوفرة (نقد، حساب بنكي، محفظة)":"Nakit ve banka hesapları","بضاعة العروض (قيمتها السوقية)":"Ticari mallar (piyasa değeri)","الديون الواجبة عليك (تُخصم)":"Borçlarınız (düşülür)","النصاب محسوب بـ":"Nisab hesaplanan","الفضة (الأحوط للمستحقين)":"Gümüş (hak sahipleri için daha ihtiyatlı)","قيمة الذهب":"Altın değeri","قيمة الفضة":"Gümüş değeri","مجموع المال الخاضع للزكاة":"Zekâta tabi toplam","النصاب":"Nisab","بلغت النصاب — الزكاة تجب":"Nisaba ulaşıldı — zekât gerekli","لم تبلغ النصاب بعد":"Nisaba henüz ulaşılmadı","الزكاة الواجبة":"Gereken zekât","دج":"DA","غرام من الفضة":"g gümüş","غرام من الذهب":"g altın","أدخل سعر الذهب أو الفضة لحساب النصاب":"Nisabı hesaplamak için altın veya gümüş fiyatını girin","النتيجة":"Sonuç","النصاب: 85 غرام ذهب أو 595 غرام فضة. لا تشمل هذه الحاسبة زكاة الفطر ولا المعادن المستخرجة؛ لغير ذلك من الأحوال اسأل أهل العلم.":"Nisab: 85 g altın veya 595 g gümüş. Bu hesaplayıcı fitre zekâtını ve çıkarılan madenleri kapsamaz; diğer durumlar için âlimlere sorun."});
+Object.assign(I18N.fr,{"حاسبة الزكاة":"Calculateur de Zakat","الزكاة":"Zakat","زكاة المال: ربع العشر (2.5%) تجب إذا بلغ مالك النصاب وحال عليه الحول الهجري.":"Zakat sur les biens : 2,5 % dus si la fortune atteint le nisab et qu'une année lunaire s'est écoulée.","الذهب":"Or","وزن الذهب (غرام)":"Poids de l'or (g)","سعر غرام الذهب":"Prix du gramme d'or","الفضة":"Argent","وزن الفضة (غرام)":"Poids de l'argent (g)","سعر غرام الفضة":"Prix du gramme d'argent","النقود المتوفرة (نقد، حساب بنكي، محفظة)":"Argent liquide et comptes","بضاعة العروض (قيمتها السوقية)":"Marchandises (valeur du marché)","الديون الواجبة عليك (تُخصم)":"Dettes à payer (déduites)","النصاب محسوب بـ":"Nisab calculé avec","الفضة (الأحوط للمستحقين)":"L'argent (plus prudent pour les bénéficiaires)","قيمة الذهب":"Valeur de l'or","قيمة الفضة":"Valeur de l'argent","مجموع المال الخاضع للزكاة":"Total soumis à la Zakat","النصاب":"Le nisab","بلغت النصاب — الزكاة تجب":"Nisab atteint — la Zakat est due","لم تبلغ النصاب بعد":"Nisab pas encore atteint","الزكاة الواجبة":"Zakat due","دج":"DA","غرام من الفضة":"g d'argent","غرام من الذهب":"g d'or","أدخل سعر الذهب أو الفضة لحساب النصاب":"Entrez le prix de l'or ou de l'argent pour calculer le nisab","النتيجة":"Résultat","النصاب: 85 غرام ذهب أو 595 غرام فضة. لا تشمل هذه الحاسبة زكاة الفطر ولا المعادن المستخرجة؛ لغير ذلك من الأحوال اسأل أهل العلم.":"Nisab : 85 g d'or ou 595 g d'argent. Ce calculateur ne couvre ni la zakat al-fitr ni les métaux extraits ; pour les autres cas, consultez les savants.","العملة":"Devise"});
+Object.assign(I18N.en,{"حاسبة الزكاة":"Zakat Calculator","الزكاة":"Zakat","زكاة المال: ربع العشر (2.5%) تجب إذا بلغ مالك النصاب وحال عليه الحول الهجري.":"Zakat on wealth: 2.5% is due if your wealth reaches the nisab and a lunar year has passed.","الذهب":"Gold","وزن الذهب (غرام)":"Gold weight (g)","سعر غرام الذهب":"Gold price per gram","الفضة":"Silver","وزن الفضة (غرام)":"Silver weight (g)","سعر غرام الفضة":"Silver price per gram","النقود المتوفرة (نقد، حساب بنكي، محفظة)":"Cash and bank accounts","بضاعة العروض (قيمتها السوقية)":"Trade goods (market value)","الديون الواجبة عليك (تُخصم)":"Debts you owe (deducted)","النصاب محسوب بـ":"Nisab based on","الفضة (الأحوط للمستحقين)":"Silver (more cautious for recipients)","قيمة الذهب":"Gold value","قيمة الفضة":"Silver value","مجموع المال الخاضع للزكاة":"Zakatable total","النصاب":"Nisab","بلغت النصاب — الزكاة تجب":"Nisab reached — Zakat is due","لم تبلغ النصاب بعد":"Nisab not yet reached","الزكاة الواجبة":"Zakat due","دج":"DZD","غرام من الفضة":"g of silver","غرام من الذهب":"g of gold","أدخل سعر الذهب أو الفضة لحساب النصاب":"Enter the gold or silver price to compute the nisab","النتيجة":"Result","النصاب: 85 غرام ذهب أو 595 غرام فضة. لا تشمل هذه الحاسبة زكاة الفطر ولا المعادن المستخرجة؛ لغير ذلك من الأحوال اسأل أهل العلم.":"Nisab: 85 g of gold or 595 g of silver. This calculator does not cover zakat al-fitr or extracted minerals; for other cases ask a scholar.","العملة":"Currency"});
+Object.assign(I18N.es,{"حاسبة الزكاة":"Calculadora del Zakat","الزكاة":"Zakat","زكاة المال: ربع العشر (2.5%) تجب إذا بلغ مالك النصاب وحال عليه الحول الهجري.":"Zakat de los bienes: 2,5 % si tu riqueza alcanza el nisab y ha pasado un año lunar.","الذهب":"Oro","وزن الذهب (غرام)":"Peso del oro (g)","سعر غرام الذهب":"Precio del gramo de oro","الفضة":"Plata","وزن الفضة (غرام)":"Peso de la plata (g)","سعر غرام الفضة":"Precio del gramo de plata","النقود المتوفرة (نقد، حساب بنكي، محفظة)":"Efectivo y cuentas bancarias","بضاعة العروض (قيمتها السوقية)":"Mercancías (valor de mercado)","الديون الواجبة عليك (تُخصم)":"Deudas que debes (se deducen)","النصاب محسوب بـ":"Nisab basado en","الفضة (الأحوط للمستحقين)":"La plata (más prudente para los beneficiarios)","قيمة الذهب":"Valor del oro","قيمة الفضة":"Valor de la plata","مجموع المال الخاضع للزكاة":"Total sujeto al Zakat","النصاب":"Nisab","بلغت النصاب — الزكاة تجب":"Nisab alcanzado — el Zakat es debido","لم تبلغ النصاب بعد":"Aún no has alcanzado el nisab","الزكاة الواجبة":"Zakat debida","دج":"DZD","غرام من الفضة":"g de plata","غرام من الذهب":"g de oro","أدخل سعر الذهب أو الفضة لحساب النصاب":"Introduce el precio del oro o la plata para calcular el nisab","النتيجة":"Resultado","النصاب: 85 غرام ذهب أو 595 غرام فضة. لا تشمل هذه الحاسبة زكاة الفطر ولا المعادن المستخرجة؛ لغير ذلك من الأحوال اسأل أهل العلم.":"Nisab: 85 g de oro o 595 g de plata. Esta calculadora no cubre el zakat al-fitr ni los minerales extraídos; para otros casos consulta a un erudito.","العملة":"Moneda"});
+Object.assign(I18N.ur,{"حاسبة الزكاة":"زکات کیلکولیٹر","الزكاة":"زکات","زكاة المال: ربع العشر (2.5%) تجب إذا بلغ مالك النصاب وحال عليه الحول الهجري.":"مال کی زکات: 2.5% ادا ہوتی ہے اگر مال نصاب تک پہنچ جائے اور اس پر ایک قمری سال گزر جائے۔","الذهب":"سونا","وزن الذهب (غرام)":"سونے کا وزن (گرام)","سعر غرام الذهب":"ایک گرام سونے کی قیمت","الفضة":"چاندی","وزن الفضة (غرام)":"چاندی کا وزن (گرام)","سعر غرام الفضة":"ایک گرام چاندی کی قیمت","النقود المتوفرة (نقد، حساب بنكي، محفظة)":"موجود رقم (نقد، بینک اکاؤنٹ، والٹ)","بضاعة العروض (قيمتها السوقية)":"تجارتی مال (مارکیٹ ویلیو)","الديون الواجبة عليك (تُخصم)":"آپ کے ذمے قرض (کاٹا جائے گا)","النصاب محسوب بـ":"نصاب کس پر مبنی","الفضة (الأحوط للمستحقين)":"چاندی (مستحقین کے لیے زیادہ محتاط)","قيمة الذهب":"سونے کی قیمت","قيمة الفضة":"چاندی کی قیمت","مجموع المال الخاضع للزكاة":"زکات کے قابل کل مال","النصاب":"نصاب","بلغت النصاب — الزكاة تجب":"نصاب پورا ہو گیا — زکات واجب ہے","لم تبلغ النصاب بعد":"ابھی نصاب پورا نہیں ہوا","الزكاة الواجبة":"واجب الزکات","دج":"DA","غرام من الفضة":"گرام چاندی","غرام من الذهب":"گرام سونے","أدخل سعر الذهب أو الفضة لحساب النصاب":"نصاب کے حساب کے لیے سونے یا چاندی کی قیمت درج کریں","النتيجة":"نتیجہ","النصاب: 85 غرام ذهب أو 595 غرام فضة. لا تشمل هذه الحاسبة زكاة الفطر ولا المعادن المستخرجة؛ لغير ذلك من الأحوال اسأل أهل العلم.":"نصاب: 85 گرام سونا یا 595 گرام چاندی۔ یہ کیلکولیٹر زکات الفطر اور نکالے گئے معدنیات کو شامل نہیں کرتا؛ دوسری صورتوں میں علماء سے پوچھیں۔","العملة":"کرنسی"});
+Object.assign(I18N.tr,{"حاسبة الزكاة":"Zekât Hesaplayıcı","الزكاة":"Zekât","زكاة المال: ربع العشر (2.5%) تجب إذا بلغ مالك النصاب وحال عليه الحول الهجري.":"Mal zekâtı: servet nisaba ulaştığında ve bir kamer yılı geçtiğinde %2,5 ödenir.","الذهب":"Altın","وزن الذهب (غرام)":"Altın ağırlığı (g)","سعر غرام الذهب":"Gram altın fiyatı","الفضة":"Gümüş","وزن الفضة (غرام)":"Gümüş ağırlığı (g)","سعر غرام الفضة":"Gram gümüş fiyatı","النقود المتوفرة (نقد، حساب بنكي، محفظة)":"Nakit ve banka hesapları","بضاعة العروض (قيمتها السوقية)":"Ticari mallar (piyasa değeri)","الديون الواجبة عليك (تُخصم)":"Borçlarınız (düşülür)","النصاب محسوب بـ":"Nisab hesaplanan","الفضة (الأحوط للمستحقين)":"Gümüş (hak sahipleri için daha ihtiyatlı)","قيمة الذهب":"Altın değeri","قيمة الفضة":"Gümüş değeri","مجموع المال الخاضع للزكاة":"Zekâta tabi toplam","النصاب":"Nisab","بلغت النصاب — الزكاة تجب":"Nisaba ulaşıldı — zekât gerekli","لم تبلغ النصاب بعد":"Nisaba henüz ulaşılmadı","الزكاة الواجبة":"Gereken zekât","دج":"DA","غرام من الفضة":"g gümüş","غرام من الذهب":"g altın","أدخل سعر الذهب أو الفضة لحساب النصاب":"Nisabı hesaplamak için altın veya gümüş fiyatını girin","النتيجة":"Sonuç","النصاب: 85 غرام ذهب أو 595 غرام فضة. لا تشمل هذه الحاسبة زكاة الفطر ولا المعادن المستخرجة؛ لغير ذلك من الأحوال اسأل أهل العلم.":"Nisab: 85 g altın veya 595 g gümüş. Bu hesaplayıcı fitre zekâtını ve çıkarılan madenleri kapsamaz; diğer durumlar için âlimlere sorun.","العملة":"Para birimi"});
 /* ---------- ZAKAT ---------- */
 function zV(id){const v=$("z"+id).value;const n=parseFloat(String(v).replace(",","."));return isFinite(n)&&n>0?n:0;}
 function zF(n){return n.toLocaleString("en-US",{maximumFractionDigits:2});}
 function calcZakat(){
  const gg=zV("Gold"),gp=zV("GoldP"),sg=zV("Silver"),sp=zV("SilverP"),cash=zV("Cash"),trade=zV("Trade"),debt=zV("Debt");
  const gv=gg*gp,sv=sg*sp;
- $("zGoldV").textContent=zF(gv)+" "+tr("دج");
- $("zSilverV").textContent=zF(sv)+" "+tr("دج");
+ $("zGoldV").textContent=zF(gv)+" "+zSym();
+ $("zSilverV").textContent=zF(sv)+" "+zSym();
  const base=Math.max(0,gv+sv+cash+trade-debt);
  let metal=($("zNisab").value==="gold")?"gold":"silver";
  let pr=metal==="silver"?sp:gp;
  if(!pr){metal=metal==="silver"?"gold":"silver";pr=metal==="silver"?sp:gp;}
  const g=metal==="silver"?595:85;
  const nisab=g*pr;
- $("zBaseV").textContent=zF(base)+" "+tr("دج");
+ $("zBaseV").textContent=zF(base)+" "+zSym();
  const hint=tr("أدخل سعر الذهب أو الفضة لحساب النصاب");
- $("zNisabV").textContent=pr?g+" "+tr(metal==="silver"?"غرام من الفضة":"غرام من الذهب")+" = "+zF(nisab)+" "+tr("دج"):hint;
+ $("zNisabV").textContent=pr?g+" "+tr(metal==="silver"?"غرام من الفضة":"غرام من الذهب")+" = "+zF(nisab)+" "+zSym():hint;
  const ok=!!pr&&base>=nisab;
  const st=$("zStatus");
  st.textContent=pr?(ok?tr("بلغت النصاب — الزكاة تجب"):tr("لم تبلغ النصاب بعد")):hint;
  st.style.color=ok?"var(--emerald)":"";
- $("zDueV").textContent=ok?zF(base*0.025)+" "+tr("دج"):"—";
+ $("zDueV").textContent=ok?zF(base*0.025)+" "+zSym():"—";
 }
 ["Gold","GoldP","Silver","SilverP","Cash","Trade","Debt"].forEach(function(k){const e=$("z"+k);if(e)e.addEventListener("input",calcZakat);});
 (function(){const e=$("zNisab");if(e)e.addEventListener("change",calcZakat);})();
+/* Zakat currencies: DZD + Arab & Islamic countries */
+const ZCUR=[
+["DZD","دج","الدينار الجزائري","Algerian dinar"],
+["SAR","ر.س","الريال السعودي","Saudi riyal"],
+["AED","د.إ","الدرهم الإماراتي","UAE dirham"],
+["QAR","ر.ق","الريال القطري","Qatari riyal"],
+["KWD","د.ك","الدينار الكويتي","Kuwaiti dinar"],
+["BHD","د.ب","الدينار البحريني","Bahraini dinar"],
+["OMR","ر.ع","الريال العماني","Omani rial"],
+["EGP","ج.م","الجنيه المصري","Egyptian pound"],
+["MAD","د.م","الدرهم المغربي","Moroccan dirham"],
+["TND","د.ت","الدينار التونسي","Tunisian dinar"],
+["LYD","د.ل","الدينار الليبي","Libyan dinar"],
+["SDG","ج.س","الجنيه السوداني","Sudanese pound"],
+["JOD","د.أ","الدينار الأردني","Jordanian dinar"],
+["LBP","ل.ل","الليرة اللبنانية","Lebanese pound"],
+["SYP","ل.س","الليرة السورية","Syrian pound"],
+["IQD","د.ع","الدينار العراقي","Iraqi dinar"],
+["YER","ر.ي","الريال اليمني","Yemeni rial"],
+["MRU","أ.م","الأوقية الموريتانية","Mauritanian ouguiya"],
+["SOS","ش.ص","الشلن الصومالي","Somali shilling"],
+["DJF","ف.ج","الفرنك الجيبوتي","Djiboutian franc"],
+["KMF","ف.ق","الفرنك القمري","Comorian franc"],
+["TRY","ل.ت","الليرة التركية","Turkish lira"],
+["IRR","ر.إ","الريال الإيراني","Iranian rial"],
+["PKR","ر.ب","الروبية الباكستانية","Pakistani rupee"],
+["BDT","ت.ب","التاكا البنغلاديشية","Bangladeshi taka"],
+["IDR","Rp","الروبية الإندونيسية","Indonesian rupiah"],
+["MYR","RM","الرينغيت الماليزي","Malaysian ringgit"],
+["KZT","₸","التنغه الكازاخستاني","Kazakhstani tenge"],
+["UZS","سوم","السوم الأوزبكي","Uzbekistani sum"],
+["KGS","سوم","السوم القيرغيزي","Kyrgyzstani som"],
+["TJS","سوموني","السوموني الطاجيكي","Tajikistani somoni"],
+["TMT","مانات","المانات التركماني","Turkmenistani manat"],
+["AZN","₼","المانات الأذربيجاني","Azerbaijani manat"],
+["AFN","أ.ف","الأفغاني","Afghan afghani"],
+["MVR","ر.م","الروبية المالديفية","Maldivian rufiyaa"],
+["BND","B$","دولار بروناي","Brunei dollar"],
+["NGN","₦","النيرة النيجيرية","Nigerian naira"],
+["XOF","CFA","الفرنك CFA الغربي","West African CFA franc"],
+["GMD","دلاسي","الدلاسي الغامبي","Gambian dalasi"],
+["GNF","ف.غ","الفرنك الغيني","Guinean franc"],
+["ALL","ل.أ","الليك الألباني","Albanian lek"],
+["GYD","G$","الدولار الغياني","Guyanese dollar"],
+["SRD","S$","الدولار السورينامي","Surinamese dollar"]
+];
+function zCur(){for(const k of ZCUR)if(k[0]===(S.zcur||"DZD"))return k;return ZCUR[0];}
+function zSym(){const k=zCur();return S.lang==="ar"?k[1]:k[0];}
+function zCurName(k){return S.lang==="ar"?k[2]+" ("+k[1]+")":k[3]+" ("+k[0]+")";}
+function buildZCur(){const e=$("zCur");if(!e)return;e.innerHTML=ZCUR.map(k=>'<option value="'+k[0]+'">'+zCurName(k)+"</option>").join("");e.value=S.zcur||"DZD";}
+(function(){const e=$("zCur");if(e){buildZCur();e.addEventListener("change",function(){S.zcur=e.target.value;saveS();calcZakat();});}})();
 function tr(s){const L=I18N[S.lang];return(L&&L[s])||s;}
 function prName(k){return tr(PR_NAMES[k]);}
 function moName(m){return S.lang==="ar"?AR_MONTHS[m]:((I18N_MON[S.lang]||[])[m]||AR_MONTHS[m]);}
@@ -1362,7 +1414,7 @@ function settingsSheet(){
  $("stH12").addEventListener("change",e=>{S.h12=e.target.checked;saveS();});
  $("stClock").addEventListener("change",e=>{S.clockStyle=e.target.checked?"digital":"analog";saveS();applyClockStyle();});
  $("stFont").addEventListener("change",e=>{S.font=e.target.value;saveS();applyFont();});
- document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{S.lang=b.dataset.lang;saveS();applyLang();closeSheet();settingsSheet();toast(tr("تم تغيير اللغة"));}));
+ document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{S.lang=b.dataset.lang;saveS();applyLang();buildZCur();calcZakat();closeSheet();settingsSheet();toast(tr("تم تغيير اللغة"));}));
  document.querySelectorAll("[data-col]").forEach(b=>b.addEventListener("click",()=>{S.color=b.dataset.col;saveS();applyColors();document.querySelectorAll("[data-col]").forEach(x=>x.classList.toggle("on",x.dataset.col===S.color));toast("تم تغيير لون التطبيق");}));
  $("stVol").addEventListener("input",e=>{S.vol=+e.target.value;saveS();});
  $("stVib").addEventListener("change",e=>{S.vibrate=e.target.checked;saveS();});
