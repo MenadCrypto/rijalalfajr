@@ -1661,7 +1661,17 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{});}
+ window.RAF_CACHE="raf-v76";
+if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
+(function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
+fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
+ var m=(t.match(/const CACHE="([a-z0-9-]+)"/)||[])[1];
+ if(m&&window.RAF_CACHE&&m!==window.RAF_CACHE){sessionStorage.setItem("rafUpd","1");
+  var p=navigator.serviceWorker.getRegistrations?navigator.serviceWorker.getRegistrations():Promise.resolve([]);
+  p.then(function(rs){rs.forEach(function(r){r.unregister();});});
+  if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});
+  setTimeout(function(){location.reload();},400);}
+}).catch(function(){});})();
  loadFileUrls().then(()=>{renderAlarms();renderNasheeds();});
  renderCalendar();
  loadWeather();
