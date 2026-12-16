@@ -824,12 +824,12 @@ function renderQibla(){const l=loc();const nm=qblLocName();
 function qblStatusSet(t){const e=$("qblStatus");if(e)e.textContent=t;}
 function qblNoCompass(){qblStatusSet(tr("لم يستقبل الجهاز بيانات البوصلة — أدر القرص بإصبعك"));$("qblSliderWrap").style.display="";}
 function qblListen(){qblGot=false;
- if(!qblBound){window.addEventListener("deviceorientation",qblOnOrient,true);qblBound=true;}
+ if(!qblBound){window.addEventListener("deviceorientationabsolute",qblOnOrient,true);window.addEventListener("deviceorientation",qblOnOrient,true);qblBound=true;}
  qblStatusSet(tr("اجعل الهاتف مستوياً، وحرّكه على شكل ٨ لمعايرة البوصلة"));
  clearTimeout(qblTimer);qblTimer=setTimeout(()=>{if(!qblGot)qblNoCompass();},3500);}
 function qblOnOrient(e){let hd=null;
  if(typeof e.webkitCompassHeading==="number"&&!isNaN(e.webkitCompassHeading))hd=e.webkitCompassHeading;
- else if(e.absolute&&typeof e.alpha==="number"&&e.alpha!=null)hd=(360-e.alpha)%360;
+ else if(typeof e.alpha==="number"&&e.alpha!=null)hd=(360-e.alpha)%360;
  if(hd==null)return;qblGot=true;qblLive=true;
  qblHead=((hd%360)+360)%360;qblApply();
  const st=$("qblStatus");
