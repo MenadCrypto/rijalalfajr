@@ -415,9 +415,10 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
         <button id="lvTabMk" class="lvTab lvOn">مكة المكرمة</button>
         <button id="lvTabMd" class="lvTab">المدينة المنورة</button>
         <button id="lvTabNs" class="lvTab">إنشاد</button>
+        <button id="lvTabAm" class="lvTab">أمجاد</button>
       </div>
       <div class="lvFrame" id="lvIfrWrap"><iframe id="lvIfr" title="Haramain live" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="origin"></iframe></div>
-      <div class="lvFrame" id="lvAudWrap" style="display:none;padding:26px 16px;background:var(--panel2)"><audio id="lvAudio" controls preload="none" style="width:100%"></audio><p class="muted" style="font-size:.72rem;text-align:center;margin-top:8px">راديو إنشاد — بث مباشر لأناشيد 24 ساعة</p></div>
+      <div class="lvFrame" id="lvAudWrap" style="display:none;padding:26px 16px;background:var(--panel2)"><audio id="lvAudio" controls preload="none" style="width:100%"></audio><p class="muted" id="lvAudLbl" style="font-size:.72rem;text-align:center;margin-top:8px">راديو إنشاد — بث مباشر لأناشيد 24 ساعة</p></div>
       <p class="muted" id="lvOpenP" style="font-size:.72rem;text-align:center;margin-top:6px">البث يحتاج اتصالًا بالإنترنت</p>
       <p class="muted" id="lvOpenP2" style="font-size:.72rem;text-align:center;margin-top:2px"><a id="lvOpen" href="#" target="_blank" rel="noopener">فتح البث في يوتيوب</a></p>
     </div>
@@ -874,18 +875,29 @@ function qbStartCompass(){
 /* ---------- HARAMAIN LIVE ---------- */
 const LIVE_CH={mk:"UCos52azQNBgW63_9uDJoPDA",md:"UCROKYPep-UuODNwyipe6JMw"};
 const LIVE_VID={mk:"IsJTAdC3-Jw",md:"N49rpEA5DiQ"};
-function renderLive(){const t=S.lvTab==="md"?"md":S.lvTab==="ns"?"ns":"mk";
- const mk=$("lvTabMk"),md=$("lvTabMd"),ns=$("lvTabNs");if(!mk||!md||!ns)return;
- mk.classList.toggle("lvOn",t==="mk");md.classList.toggle("lvOn",t==="md");ns.classList.toggle("lvOn",t==="ns");
- const fw=$("lvIfrWrap"),aw=$("lvAudWrap"),f=$("lvIfr"),au=$("lvAudio"),op=$("lvOpenP2");
- if(fw)fw.style.display=t==="ns"?"none":"";if(aw)aw.style.display=t==="ns"?"":"none";if(op)op.style.display=t==="ns"?"none":"";
- if(t==="ns"){if(au&&!au.getAttribute("src"))au.src="https://stream.zeno.fm/r7b3nzkzng8uv";if(f&&f.getAttribute("src"))f.removeAttribute("src");}
- else{if(au&&au.getAttribute("src")&&!au.paused)au.pause();if(f)f.src="https://www.youtube.com/embed/"+LIVE_VID[t]+"?autoplay=0&playsinline=1";}
- const o=$("lvOpen");if(o)o.href=t==="ns"?"https://zeno.fm/radio/Enshaad/":"https://www.youtube.com/channel/"+LIVE_CH[t]+"/live";}
-(function(){const mk=$("lvTabMk"),md=$("lvTabMd"),ns=$("lvTabNs");if(!mk||!md||!ns)return;
+function renderLive(){const t=S.lvTab==="md"?"md":S.lvTab==="ns"?"ns":S.lvTab==="am"?"am":"mk";
+ const RAD={ns:{src:"https://stream.zeno.fm/r7b3nzkzng8uv",lbl:"راديو إنشاد — بث مباشر لأناشيد 24 ساعة",page:"https://zeno.fm/radio/Enshaad/"},
+            am:{src:"https://stream.zeno.fm/1wdw5mwf0rhvv",lbl:"راديو أمجاد — بث مباشر لأناشيد 24 ساعة",page:"https://zeno.fm/radio/amjaad-radio/"}};
+ const mk=$("lvTabMk"),md=$("lvTabMd"),ns=$("lvTabNs"),am=$("lvTabAm");if(!mk||!md||!ns||!am)return;
+ mk.classList.toggle("lvOn",t==="mk");md.classList.toggle("lvOn",t==="md");ns.classList.toggle("lvOn",t==="ns");am.classList.toggle("lvOn",t==="am");
+ const fw=$("lvIfrWrap"),aw=$("lvAudWrap"),f=$("lvIfr"),au=$("lvAudio"),op=$("lvOpenP2"),lb=$("lvAudLbl");
+ const isRadio=(t==="ns"||t==="am");
+ if(fw)fw.style.display=isRadio?"none":"";if(aw)aw.style.display=isRadio?"":"none";if(op)op.style.display=isRadio?"none":"";
+ if(isRadio){if(lb)lb.textContent=RAD[t].lbl;
+  if(au){const cur=au.getAttribute("src")||"";
+   if(!au.paused&&cur&&cur!==RAD[t].src)au.pause();
+   if(cur!==RAD[t].src){au.removeAttribute("src");au.src=RAD[t].src;}}
+  if(f&&f.getAttribute("src"))f.removeAttribute("src");
+  const o=$("lvOpen");if(o){o.href=RAD[t].page;o.textContent="فتح الراديو في Zeno FM";}}
+ else{if(au){if(!au.paused)au.pause();if(au.getAttribute("src"))au.removeAttribute("src");}
+  if(f)f.src="https://www.youtube.com/embed/"+LIVE_VID[t]+"?autoplay=0&playsinline=1";
+  const o=$("lvOpen");if(o){o.href="https://www.youtube.com/channel/"+LIVE_CH[t]+"/live";o.textContent="فتح البث في يوتيوب";}}
+}
+(function(){const mk=$("lvTabMk"),md=$("lvTabMd"),ns=$("lvTabNs"),am=$("lvTabAm");if(!mk||!md||!ns||!am)return;
  mk.addEventListener("click",function(){S.lvTab="mk";saveS();renderLive();});
  md.addEventListener("click",function(){S.lvTab="md";saveS();renderLive();});
- ns.addEventListener("click",function(){S.lvTab="ns";saveS();renderLive();});})();
+ ns.addEventListener("click",function(){S.lvTab="ns";saveS();renderLive();});
+ am.addEventListener("click",function(){S.lvTab="am";saveS();renderLive();});})();
 /* ---------- END HARAMAIN LIVE ---------- */
 /* ---------- AUDIO ENGINE ---------- */
 let AC=null;
@@ -1699,7 +1711,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v93";
+ window.RAF_CACHE="raf-v94";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
