@@ -220,6 +220,13 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
 .qbRead{text-align:center;font-size:1.4rem;font-weight:800;color:var(--gold2);margin-top:10px;letter-spacing:.5px}
 .qbStatus{min-height:1.25em;font-size:.82rem;font-weight:700;text-align:center;margin:4px 0 0;color:var(--gold2)}
 .qbStatus.ok{color:#22c55e}
+/* LIVE HARAMAIN */
+.lvScr{background:radial-gradient(130% 110% at 50% 0%,rgba(212,175,55,.08),rgba(0,0,0,0) 55%),var(--panel2)}
+.lvTabs{display:flex;gap:8px;justify-content:center;margin-bottom:10px}
+.lvTab{padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel2);color:var(--text);font-weight:700;font-size:.85rem}
+.lvTab.lvOn{background:var(--gold2);color:#111;border-color:var(--gold2)}
+.lvFrame{position:relative;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.lvFrame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
 </head>
 <body>
@@ -257,7 +264,7 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
       <button data-tool="mushaf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 6.5C10.5 5 8 4.5 5 4.5v13c3 0 5.5.5 7 2 1.5-1.5 4-2 7-2v-13c-3 0-5.5.5-7 2z"/><path d="M12 6.5v13"/></svg><span>المصحف</span></button>
       <button data-tool="mushaf_tr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>المصحف المترجم</span></button>
       <button data-go="zakat"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3v18M5 21h14"/><path d="M6 7l-3 6a3 3 0 006 0zM18 7l-3 6a3 3 0 006 0z"/><path d="M6 7h12"/></svg><span>الزكاة</span></button><button data-go="qibla"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l2.4 6.6L12 12.4 9.6 13.6z" fill="currentColor" stroke="none"/></svg><span>القبلة</span></button>
-    </div>
+    <button data-go="live"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M22 8l-4 3 4 3"/><circle cx="12" cy="11" r="2.5"/></svg><span>البث المباشر</span></button></div>
     <div class="card">
       <h2 class="sec">مواقيت الصلاة اليوم</h2>    <div class="card" id="ramCard" style="cursor:pointer">
       <div id="ramInner"></div>
@@ -399,7 +406,19 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
       <p class="muted" style="font-size:.8rem;margin-top:10px">النصاب: 85 غرام ذهب أو 595 غرام فضة. لا تشمل هذه الحاسبة زكاة الفطر ولا المعادن المستخرجة؛ لغير ذلك من الأحوال اسأل أهل العلم.</p>
     </div>
   </section>
-    <section class="screen" id="screen-qibla">
+    <section class="screen" id="screen-live">
+    <div class="card lvScr">
+      <h2 class="sec">البث المباشر</h2>
+      <div class="lvTabs">
+        <button id="lvTabMk" class="lvTab lvOn">مكة المكرمة</button>
+        <button id="lvTabMd" class="lvTab">المدينة المنورة</button>
+      </div>
+      <div class="lvFrame"><iframe id="lvIfr" title="Haramain live" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="origin"></iframe></div>
+      <p class="muted" style="font-size:.72rem;text-align:center;margin-top:6px">البث يحتاج اتصالًا بالإنترنت</p>
+      <p class="muted" style="font-size:.72rem;text-align:center;margin-top:2px"><a id="lvOpen" href="#" target="_blank" rel="noopener">فتح البث في يوتيوب</a></p>
+    </div>
+  </section>
+  <section class="screen" id="screen-qibla">
     <div class="card qbScr">
       <h2 class="sec">اتجاه القبلة</h2>
       <p class="muted" id="qbLoc" style="font-size:.8rem;margin:2px 0 10px;text-align:center"></p>
@@ -787,7 +806,7 @@ function go(name,fromBack){const cur=document.querySelector(".screen.active");co
  if(!fromBack&&curName&&curName!==name)goStack.push(curName);
  const bb=$("btnBack");if(bb)bb.style.display=(name==="home")?"none":"flex";
  if(!fromBack&&curName&&curName!==name)try{history.pushState({s:name},"")}catch(_){}
- window.scrollTo(0,0);if(name==="qibla")renderQibla();}
+ window.scrollTo(0,0);const _li=$("lvIfr");if(_li&&name!=="live"&&_li.getAttribute("src")){_li.removeAttribute("src");}if(name==="qibla")renderQibla();if(name==="live")renderLive();}
 function goBack(){const p=goStack.pop();go(p||"home",true);}
 $("btnBack").addEventListener("click",goBack);
 window.addEventListener("popstate",()=>{const so=$("sheetOverlay");if(so&&so.classList.contains("show")){closeSheet();return;}goBack();});
@@ -848,6 +867,17 @@ function qbStartCompass(){
  else wire();}
 (function(){const sl=$("qbSlider");if(sl)sl.addEventListener("input",function(){qbHead=+sl.value;qbUpdate();});})();
 /* ---------- END QIBLA ---------- */
+/* ---------- HARAMAIN LIVE ---------- */
+const LIVE_CH={mk:"UCos52azQNBgW63_9uDJoPDA",md:"UCROKYPep-UuODNwyipe6JMw"};
+function renderLive(){const t=S.lvTab==="md"?"md":"mk";
+ const mk=$("lvTabMk"),md=$("lvTabMd");if(!mk||!md)return;
+ mk.classList.toggle("lvOn",t==="mk");md.classList.toggle("lvOn",t==="md");
+ const f=$("lvIfr");if(f)f.src="https://www.youtube.com/embed/live_stream?channel="+LIVE_CH[t]+"&autoplay=0&playsinline=1";
+ const o=$("lvOpen");if(o)o.href="https://www.youtube.com/channel/"+LIVE_CH[t]+"/live";}
+(function(){const mk=$("lvTabMk"),md=$("lvTabMd");if(!mk||!md)return;
+ mk.addEventListener("click",function(){S.lvTab="mk";saveS();renderLive();});
+ md.addEventListener("click",function(){S.lvTab="md";saveS();renderLive();});})();
+/* ---------- END HARAMAIN LIVE ---------- */
 /* ---------- AUDIO ENGINE ---------- */
 let AC=null;
 function ac(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC;}
@@ -1207,6 +1237,11 @@ Object.assign(I18N.en,{"تحميل التطبيق":"Download the app","تثبي�
 Object.assign(I18N.es,{"تحميل التطبيق":"Descargar la aplicación","تثبيت الآن":"Instalar ahora","التطبيق مثبت بالفعل على جهازك.":"La aplicación ya está instalada en tu dispositivo.","ثبّت التطبيق على هاتفك ليعمل بسرعة وبدون إنترنت، ويظهر أيقونة في الشاشة الرئيسية.":"Instala la aplicación en tu teléfono: rápida, sin conexión, con icono en la pantalla de inicio.","على الآيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».":"En iPhone: toca Compartir y luego «Añadir a la pantalla de inicio».","من قائمة المتصفح اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».":"En el menú del navegador elija «Instalar aplicación» o «Añadir a la pantalla de inicio»."});
 Object.assign(I18N.tr,{"تحميل التطبيق":"Uygulamayı indir","تثبيت الآن":"Şimdi yükle","التطبيق مثبت بالفعل على جهازك.":"Uygulama cihazınıza zaten yüklü.","ثبّت التطبيق على هاتفك ليعمل بسرعة وبدون إنترنت، ويظهر أيقونة في الشاشة الرئيسية.":"Uygulamayı telefonunuza yükleyin: hızlı, çevrimdışı çalışır, ana ekranda simge.","على الآيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».":"iPhone'da: Paylaş'a dokunun, sonra \"Ana Ekrana Ekle\".","من قائمة المتصفح اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».":"Tarayıcı menüsünden \"Uygulamayı yükle\" veya \"Ana ekrana ekle\" seçin."});
 Object.assign(I18N.ur,{"تحميل التطبيق":"ایپ ڈاؤن لوڈ کریں","تثبيت الآن":"ابھی انسٹال کریں","التطبيق مثبت بالفعل على جهازك.":"ایپ پہلے ہی آپ کے ڈیوائس پر انسٹال ہے۔","ثبّت التطبيق على هاتفك ليعمل بسرعة وبدون إنترنت، ويظهر أيقونة في الشاشة الرئيسية.":"ایپ اپنے فون پر انسٹال کریں: تیز، آف لائن، ہوم اسکرین پر آئیکن۔","على الآيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».":"آئی فون پر: شیئر دبائیں پھر «ہوم اسکرین پر شامل کریں»۔","من قائمة المتصفح اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».":"براؤزر مینیو سے «ایپ انسٹال کریں» یا «ہوم اسکرین پر شامل کریں» منتخب کریں۔"});
+Object.assign(I18N.fr,{"البث المباشر":"Diffusion en direct","مكة المكرمة":"La Mecque","المدينة المنورة":"Médine","البث يحتاج اتصالًا بالإنترنت":"La diffusion nécessite une connexion Internet","فتح البث في يوتيوب":"Ouvrir sur YouTube"});
+Object.assign(I18N.en,{"البث المباشر":"Live broadcast","مكة المكرمة":"Makkah","المدينة المنورة":"Madinah","البث يحتاج اتصالًا بالإنترنت":"The stream needs an internet connection","فتح البث في يوتيوب":"Open on YouTube"});
+Object.assign(I18N.es,{"البث المباشر":"Transmisión en vivo","مكة المكرمة":"La Meca","المدينة المنورة":"Medina","البث يحتاج اتصالًا بالإنترنت":"La transmisión necesita conexión a Internet","فتح البث في يوتيوب":"Abrir en YouTube"});
+Object.assign(I18N.tr,{"البث المباشر":"Canlı yayın","مكة المكرمة":"Mekke","المدينة المنورة":"Medine","البث يحتاج اتصالًا بالإنترنت":"Yayın internet bağlantısı gerektirir","فتح البث في يوتيوب":"YouTube'da aç"});
+Object.assign(I18N.ur,{"البث المباشر":"لائی نشریہ","مكة المكرمة":"مکہ مکرمہ","المدينة المنورة":"مدینہ منورہ","البث يحتاج اتصالًا بالإنترنت":"نشریہ کو انٹرنیٹ کی ضرورت ہے","فتح البث في يوتيوب":"یوٹیوب پر کھولیں"});
 Object.assign(I18N.fr,{"موقع يدوي":"Position manuelle","اتجاه القبلة":"Direction de la Qibla","المسافة إلى الكعبة":"Distance vers la Kaaba","كم":"km","القبلة أمامك مباشرة":"La Qibla est droit devant vous","استدر":"Tournez","يمينًا":"à droite","يسارًا":"à gauche","جارٍ البحث عن البوصلة…":"Recherche de la boussole…","لا توجد بوصلة في هذا الجهاز، استعمل الضبط اليدوي":"Pas de boussole sur cet appareil, utilisez le réglage manuel","اضبط الاتجاه يدويًا":"Réglez la direction manuellement"});
 Object.assign(I18N.en,{"موقع يدوي":"Manual location","اتجاه القبلة":"Qibla direction","المسافة إلى الكعبة":"Distance to the Kaaba","كم":"km","القبلة أمامك مباشرة":"The Qibla is straight ahead","استدر":"Turn","يمينًا":"right","يسارًا":"left","جارٍ البحث عن البوصلة…":"Looking for the compass…","لا توجد بوصلة في هذا الجهاز، استعمل الضبط اليدوي":"No compass on this device, use manual adjustment","اضبط الاتجاه يدويًا":"Set the direction manually"});
 Object.assign(I18N.es,{"موقع يدوي":"Ubicación manual","اتجاه القبلة":"Dirección de la Qibla","المسافة إلى الكعبة":"Distancia a la Kaaba","كم":"km","القبلة أمامك مباشرة":"La Qibla está justo delante","استدر":"Gira","يمينًا":"a la derecha","يسارًا":"a la izquierda","جارٍ البحث عن البوصلة…":"Buscando la brújula…","لا توجد بوصلة في هذا الجهاز، استعمل الضبط اليدوي":"Sin brújula en este dispositivo, usa el ajuste manual","اضبط الاتجاه يدويًا":"Ajusta la dirección manualmente"});
@@ -1650,7 +1685,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v81";
+ window.RAF_CACHE="raf-v82";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
