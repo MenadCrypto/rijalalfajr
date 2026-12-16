@@ -239,7 +239,7 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
       <button data-tool="quran"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg><span>القرآن</span></button>
       <button data-tool="mushaf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 6.5C10.5 5 8 4.5 5 4.5v13c3 0 5.5.5 7 2 1.5-1.5 4-2 7-2v-13c-3 0-5.5.5-7 2z"/><path d="M12 6.5v13"/></svg><span>المصحف</span></button>
       <button data-tool="mushaf_tr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>المصحف المترجم</span></button>
-      <button data-go="zakat"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3v18M5 21h14"/><path d="M6 7l-3 6a3 3 0 006 0zM18 7l-3 6a3 3 0 006 0z"/><path d="M6 7h12"/></svg><span>الزكاة</span></button>
+      <button data-go="zakat"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3v18M5 21h14"/><path d="M6 7l-3 6a3 3 0 006 0zM18 7l-3 6a3 3 0 006 0z"/><path d="M6 7h12"/></svg><span>الزكاة</span></button><button data-go="qibla"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l2.4 6.6L12 12.4 9.6 13.6z" fill="currentColor" stroke="none"/></svg><span>القبلة</span></button>
     </div>
     <div class="card">
       <h2 class="sec">مواقيت الصلاة اليوم</h2>    <div class="card" id="ramCard" style="cursor:pointer">
@@ -382,7 +382,36 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
       <p class="muted" style="font-size:.8rem;margin-top:10px">النصاب: 85 غرام ذهب أو 595 غرام فضة. لا تشمل هذه الحاسبة زكاة الفطر ولا المعادن المستخرجة؛ لغير ذلك من الأحوال اسأل أهل العلم.</p>
     </div>
   </section>
-  <section class="screen" id="screen-more">
+    <section class="screen" id="screen-qibla">
+    <div class="card">
+      <h2 class="sec">اتجاه القبلة</h2>
+      <p class="muted" id="qblLoc" style="font-size:.85rem;margin:2px 0 8px"></p>
+      <div style="display:flex;justify-content:center;padding:4px 0 2px">
+        <svg id="qblSvg" viewBox="0 0 300 300" style="width:min(76vw,290px);height:auto;touch-action:none;display:block">
+          <circle cx="150" cy="150" r="141" fill="var(--panel2)" stroke="var(--line)" stroke-width="1.5"/>
+          <g id="qblDial"></g>
+          <g id="qblArrow">
+            <line x1="150" y1="150" x2="150" y2="62" stroke="var(--gold2)" stroke-width="5" stroke-linecap="round" opacity=".95"/>
+            <polygon points="150,44 140,64 160,64" fill="var(--gold2)"/>
+            <text x="150" y="94" text-anchor="middle" font-size="15">🕋</text>
+          </g>
+          <circle cx="150" cy="150" r="6" fill="var(--emerald)"/>
+          <circle cx="150" cy="150" r="2.5" fill="#fff"/>
+        </svg>
+      </div>
+      <div style="text-align:center;margin-top:6px">
+        <div><span id="qblAngle" style="font-size:1.3rem;font-weight:800;color:var(--gold2)">—</span> <span class="muted" style="font-size:.85rem">من الشمال</span></div>
+        <div class="muted" id="qblDist" style="font-size:.82rem;margin-top:2px"></div>
+      </div>
+      <button class="btn gold" id="btnQblCompass" style="width:100%;margin-top:12px">تفعيل البوصلة</button>
+      <p class="muted" id="qblStatus" style="font-size:.8rem;margin-top:8px;text-align:center"></p>
+      <div class="field" id="qblSliderWrap" style="margin-top:2px">
+        <label>اتجاهك</label>
+        <input type="range" id="qblSlider" min="0" max="359" value="0" style="width:100%">
+      </div>
+    </div>
+  </section>
+<section class="screen" id="screen-more">
     <div class="card">
       <h2 class="sec">المزيد</h2>
       <div class="moregrid">
@@ -394,7 +423,7 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
         <button data-tool="hifz"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2a3 3 0 00-3 3v6a3 3 0 006 0V5a3 3 0 00-3-3z"/><path d="M19 10v1a7 7 0 01-14 0v-1M12 18v4"/></svg>حفظ القرآن</button><button data-tool="quran"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg>القرآن</button>
         <button data-tool="library"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 4h6v16H4zM14 4h6v16h-6z"/><path d="M7 8h.01M17 8h.01"/></svg>المكتبة</button><button data-tool="books"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V2H6.5A2.5 2.5 0 004 4.5v15z"/><path d="M20 17v5H6.5a2.5 2.5 0 01-2.5-2.5"/></svg>كتبي</button>
         <button data-go="zakat"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3v18M5 21h14"/><path d="M6 7l-3 6a3 3 0 006 0zM18 7l-3 6a3 3 0 006 0z"/><path d="M6 7h12"/></svg>حاسبة الزكاة</button><button data-tool="salatTrack"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>متتبع الصلوات</button>
-        <button data-tool="tilawa"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg>تعلم الترتيل</button><button data-tool="mushaf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 6.5C10.5 5 8 4.5 5 4.5v13c3 0 5.5.5 7 2 1.5-1.5 4-2 7-2v-13c-3 0-5.5.5-7 2z"/><path d="M12 6.5v13"/></svg>المصحف بتقليب الصفحات</button><button data-tool="mushaf_tr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>المصحف المترجم</button><button data-tool="settings"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 00-2-1.2L14.2 3h-4L10 5.7a7 7 0 00-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 005.5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 002 1.2l.2 2.7h4l.2-2.7a7 7 0 002-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg>الإعدادات</button>
+        <button data-tool="tilawa"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg>تعلم الترتيل</button><button data-tool="mushaf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 6.5C10.5 5 8 4.5 5 4.5v13c3 0 5.5.5 7 2 1.5-1.5 4-2 7-2v-13c-3 0-5.5.5-7 2z"/><path d="M12 6.5v13"/></svg>المصحف بتقليب الصفحات</button><button data-tool="mushaf_tr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>المصحف المترجم</button><button data-go="qibla"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l2.4 6.6L12 12.4 9.6 13.6z" fill="currentColor" stroke="none"/></svg>القبلة</button><button data-tool="settings"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 00-2-1.2L14.2 3h-4L10 5.7a7 7 0 00-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 005.5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 002 1.2l.2 2.7h4l.2-2.7a7 7 0 002-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg>الإعدادات</button>
       </div>
     </div>
   </section>
@@ -744,7 +773,7 @@ function go(name,fromBack){const cur=document.querySelector(".screen.active");co
  if(!fromBack&&curName&&curName!==name)goStack.push(curName);
  const bb=$("btnBack");if(bb)bb.style.display=(name==="home")?"none":"flex";
  if(!fromBack&&curName&&curName!==name)try{history.pushState({s:name},"")}catch(_){}
- window.scrollTo(0,0);}
+ window.scrollTo(0,0);if(name==="qibla")renderQibla();}
 function goBack(){const p=goStack.pop();go(p||"home",true);}
 $("btnBack").addEventListener("click",goBack);
 window.addEventListener("popstate",()=>{const so=$("sheetOverlay");if(so&&so.classList.contains("show")){closeSheet();return;}goBack();});
@@ -753,6 +782,70 @@ $("btnMore").addEventListener("click",()=>go("more"));
 function openSheet(html){$("sheetContent").innerHTML=html;$("sheetOverlay").classList.add("show");}
 $("sheetOverlay").addEventListener("click",e=>{if(e.target===$("sheetOverlay"))$("sheetOverlay").classList.remove("show");});
 function closeSheet(){$("sheetOverlay").classList.remove("show");}
+/* ---------- QIBLA ---------- */
+const KAABA={lat:21.4225,lng:39.8262};
+let qblAng=null,qblSrc="",qblHead=0,qblLive=false,qblGot=false,qblTimer=null,qblBound=false;
+function qblCalc(lat,lng){const f1=lat*Math.PI/180,f2=KAABA.lat*Math.PI/180,dl=(KAABA.lng-lng)*Math.PI/180;
+ const y=Math.sin(dl)*Math.cos(f2),x=Math.cos(f1)*Math.sin(f2)-Math.sin(f1)*Math.cos(f2)*Math.cos(dl);
+ return (Math.atan2(y,x)*180/Math.PI+360)%360;}
+function qblDistance(lat,lng){const R=6371,p=Math.PI/180;
+ const a=Math.sin((KAABA.lat-lat)*p/2)**2+Math.cos(lat*p)*Math.cos(KAABA.lat*p)*Math.sin((KAABA.lng-lng)*p/2)**2;
+ return Math.round(2*R*Math.asin(Math.sqrt(a)));}
+function qblLocName(){if(S.manual)return tr("موقع يدوي");
+ if(S.cty&&S.cty!=="DZ"){const C=CTYS[S.cty];if(C){const r=C.r[S.wr]||C.r[0];const c=r[1][S.wc]||r[1][0];return c[0]+"، "+r[0]+"، "+C.n;}}
+ const w=DZ[S.wilaya]||DZ[ALG];const c=w[2][S.commune]||w[2][0];return c[0]+"، "+w[1];}
+function drawQblDial(){const g=$("qblDial");if(!g)return;let h="";
+ for(let a=0;a<360;a+=15){const big=a%45===0,r1=big?123:131,ra=(a-90)*Math.PI/180;
+  const x1=(150+r1*Math.cos(ra)).toFixed(1),y1=(150+r1*Math.sin(ra)).toFixed(1),x2=(150+141*Math.cos(ra)).toFixed(1),y2=(150+141*Math.sin(ra)).toFixed(1);
+  h+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="var(--line)" stroke-width="'+(big?2:1)+'"/>';}
+ h+='<text x="150" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="var(--emerald)">شمال</text>';
+ g.innerHTML=h;}
+function qblApply(){const d=$("qblDial"),ar=$("qblArrow");if(!d||!ar)return;
+ d.setAttribute("transform","rotate("+(-qblHead)+" 150 150)");
+ ar.setAttribute("transform","rotate("+(qblAng==null?0:qblAng-qblHead)+" 150 150)");
+ if(qblAng!=null)$("qblAngle").textContent=qblAng.toFixed(1)+"°";
+ const sl=$("qblSlider");if(sl&&document.activeElement!==sl)sl.value=Math.round(qblHead);}
+function renderQibla(){const l=loc();const nm=qblLocName();
+ const el=$("qblLoc");if(el)el.textContent=nm;
+ $("qblAngle").textContent="—";$("qblDist").textContent="";
+ $("qblStatus").textContent="";$("qblStatus").dataset.live="";
+ $("btnQblCompass").style.display="";$("qblSliderWrap").style.display="";
+ qblLive=false;qblHead=0;
+ $("qblStatus").textContent=tr("بدون بوصلة: ثبّت أعلى الهاتف نحو الشمال أو استخدم المنزلق");
+ drawQblDial();qblApply();
+ const ctl=("AbortController"in window)?new AbortController():null;
+ const to=ctl?setTimeout(()=>ctl.abort(),8000):null;
+ fetch("https://api.aladhan.com/v1/qibla/"+l.lat+"/"+l.lng,ctl?{signal:ctl.signal}:undefined).then(r=>r.json()).then(j=>{
+  if(to)clearTimeout(to);
+  if(j&&j.data&&typeof j.data.direction==="number"){qblAng=j.data.direction;qblSrc=tr("الحساب عبر Aladhan");qblFinish(l);}
+  else qblLocal(l);}).catch(()=>{if(to)clearTimeout(to);qblLocal(l);});
+ function qblLocal(l){qblAng=qblCalc(l.lat,l.lng);qblSrc=tr("حساب محلي (بدون إنترنت)");qblFinish(l);}
+ function qblFinish(l){$("qblDist").textContent=tr("المسافة إلى الكعبة")+" ≈ "+qblDistance(l.lat,l.lng).toLocaleString("en-US")+" "+tr("كم")+" — "+qblSrc;qblApply();}}
+function qblStatusSet(t){const e=$("qblStatus");if(e)e.textContent=t;}
+function qblNoCompass(){qblStatusSet(tr("لم يستقبل الجهاز بيانات البوصلة — أدر القرص بإصبعك"));$("qblSliderWrap").style.display="";}
+function qblListen(){qblGot=false;
+ if(!qblBound){window.addEventListener("deviceorientation",qblOnOrient,true);qblBound=true;}
+ qblStatusSet(tr("اجعل الهاتف مستوياً، وحرّكه على شكل ٨ لمعايرة البوصلة"));
+ clearTimeout(qblTimer);qblTimer=setTimeout(()=>{if(!qblGot)qblNoCompass();},3500);}
+function qblOnOrient(e){let hd=null;
+ if(typeof e.webkitCompassHeading==="number"&&!isNaN(e.webkitCompassHeading))hd=e.webkitCompassHeading;
+ else if(e.absolute&&typeof e.alpha==="number"&&e.alpha!=null)hd=(360-e.alpha)%360;
+ if(hd==null)return;qblGot=true;qblLive=true;
+ qblHead=((hd%360)+360)%360;qblApply();
+ const st=$("qblStatus");
+ if(st&&!st.dataset.live){st.dataset.live="1";qblStatusSet(tr("البوصلة نشطة — دوّر حتى يصبح الكعبة عند السهم الذهبي"));$("btnQblCompass").style.display="none";$("qblSliderWrap").style.display="none";}}
+function qblEnableCompass(){const D=window.DeviceOrientationEvent;
+ if(!D){qblNoCompass();return;}
+ if(typeof D.requestPermission==="function"){D.requestPermission().then(s=>{if(s==="granted")qblListen();else qblNoCompass();}).catch(()=>qblNoCompass());}
+ else qblListen();}
+(function(){const svg=$("qblSvg");if(!svg)return;let dragging=false,last=0;
+ function angOf(ev){const r=svg.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;return Math.atan2(ev.clientY-cy,ev.clientX-cx)*180/Math.PI;}
+ svg.addEventListener("pointerdown",e=>{if(qblLive)return;dragging=true;last=angOf(e);try{svg.setPointerCapture(e.pointerId);}catch(_){}});
+ svg.addEventListener("pointermove",e=>{if(!dragging||qblLive)return;const a=angOf(e);let dd=a-last;last=a;qblHead=((qblHead+dd)%360+360)%360;qblApply();});
+ ["pointerup","pointercancel"].forEach(t=>svg.addEventListener(t,()=>dragging=false));
+ $("btnQblCompass").addEventListener("click",qblEnableCompass);
+ $("qblSlider").addEventListener("input",e=>{if(qblLive)return;qblHead=+e.target.value;qblApply();});})();
+/* ---------- END QIBLA ---------- */
 /* ---------- AUDIO ENGINE ---------- */
 let AC=null;
 function ac(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC;}
@@ -1112,6 +1205,11 @@ Object.assign(I18N.en,{"البوصلة نشطة — دوّر حتى يصبح ا�
 Object.assign(I18N.es,{"البوصلة نشطة — دوّر حتى يصبح الكعبة عند السهم الذهبي": "Brújula activa — gira hasta que la Kaaba llegue a la flecha dorada", "لم يستقبل الجهاز بيانات البوصلة — أدر القرص بإصبعك": "Sin datos de brújula — gira el dial con el dedo", "اتجاهك": "Tu dirección", "اجعل الهاتف مستوياً، وحرّكه على شكل ٨ لمعايرة البوصلة": "Sostén el teléfono plano y muévelo en un 8 para calibrar la brújula"});
 Object.assign(I18N.tr,{"البوصلة نشطة — دوّر حتى يصبح الكعبة عند السهم الذهبي": "Pusula aktif — Kabe altın oka gelene kadar dön", "لم يستقبل الجهاز بيانات البوصلة — أدر القرص بإصبعك": "Pusula verisi yok — kadranı parmağınla döndür", "اتجاهك": "Yönün", "اجعل الهاتف مستوياً، وحرّكه على شكل ٨ لمعايرة البوصلة": "Telefonu düz tut ve pusulayı kalibre etmek için 8 çiz"});
 Object.assign(I18N.ur,{"البوصلة نشطة — دوّر حتى يصبح الكعبة عند السهم الذهبي": "قطب نما فعال — گھومیں یہاں تک کہ کعبہ سنہری تیر پر آ جائے", "لم يستقبل الجهاز بيانات البوصلة — أدر القرص بإصبعك": "قطب نمے کا ڈیٹا نہیں ملا — انگلی سے گھمائیں", "اتجاهك": "آپ کی سمت", "اجعل الهاتف مستوياً، وحرّكه على شكل ٨ لمعايرة البوصلة": "فون کو ہموار رکھیں اور 8 کی شکل میں ہلائیں"});
+Object.assign(I18N.fr,{"القبلة":"Qibla","اتجاه القبلة":"Direction de la Qibla","المسافة إلى الكعبة":"Distance vers la Kaaba","كم":"km","تفعيل البوصلة":"Activer la boussole","الحساب عبر Aladhan":"Calcul via Aladhan","حساب محلي (بدون إنترنت)":"Calcul local (hors ligne)","موقع يدوي":"Position manuelle"});
+Object.assign(I18N.en,{"القبلة":"Qibla","اتجاه القبلة":"Qibla direction","المسافة إلى الكعبة":"Distance to the Kaaba","كم":"km","تفعيل البوصلة":"Enable compass","الحساب عبر Aladhan":"Calculated via Aladhan","حساب محلي (بدون إنترنت)":"Local calculation (offline)","موقع يدوي":"Manual location"});
+Object.assign(I18N.es,{"القبلة":"Qibla","اتجاه القبلة":"Dirección de la Qibla","المسافة إلى الكعبة":"Distancia a la Kaaba","كم":"km","تفعيل البوصلة":"Activar brújula","الحساب عبر Aladhan":"Cálculo vía Aladhan","حساب محلي (بدون إنترنت)":"Cálculo local (sin internet)","موقع يدوي":"Ubicación manual"});
+Object.assign(I18N.tr,{"القبلة":"Kıble","اتجاه القبلة":"Kıble yönü","المسافة إلى الكعبة":"Kâbe'ye uzaklık","كم":"km","تفعيل البوصلة":"Pusulayı aç","الحساب عبر Aladhan":"Aladhan ile hesaplandı","حساب محلي (بدون إنترنت)":"Yerel hesap (çevrimdışı)","موقع يدوي":"Manuel konum"});
+Object.assign(I18N.ur,{"القبلة":"قبلہ","اتجاه القبلة":"قبلے کی سمت","المسافة إلى الكعبة":"کعبے کا فاصلہ","كم":"کلومیٹر","تفعيل البوصلة":"قطب نما فعال کریں","الحساب عبر Aladhan":"العدادان API سے حساب","حساب محلي (بدون إنترنت)":"مقامی حساب (آف لائن)","موقع يدوي":"دستی مقام"});
 
 let athkarFav=JSON.parse(localStorage.getItem("raf_athkar_fav")||"[]");
 function athkarSheet(){
