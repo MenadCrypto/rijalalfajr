@@ -869,10 +869,11 @@ function qbStartCompass(){
 /* ---------- END QIBLA ---------- */
 /* ---------- HARAMAIN LIVE ---------- */
 const LIVE_CH={mk:"UCos52azQNBgW63_9uDJoPDA",md:"UCROKYPep-UuODNwyipe6JMw"};
+const LIVE_VID={mk:"IsJTAdC3-Jw",md:"N49rpEA5DiQ"};
 function renderLive(){const t=S.lvTab==="md"?"md":"mk";
  const mk=$("lvTabMk"),md=$("lvTabMd");if(!mk||!md)return;
  mk.classList.toggle("lvOn",t==="mk");md.classList.toggle("lvOn",t==="md");
- const f=$("lvIfr");if(f)f.src="https://www.youtube.com/embed/live_stream?channel="+LIVE_CH[t]+"&autoplay=0&playsinline=1";
+ const f=$("lvIfr");if(f)f.src="https://www.youtube.com/embed/"+LIVE_VID[t]+"?autoplay=0&playsinline=1";
  const o=$("lvOpen");if(o)o.href="https://www.youtube.com/channel/"+LIVE_CH[t]+"/live";}
 (function(){const mk=$("lvTabMk"),md=$("lvTabMd");if(!mk||!md)return;
  mk.addEventListener("click",function(){S.lvTab="mk";saveS();renderLive();});
@@ -1685,7 +1686,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v82";
+ window.RAF_CACHE="raf-v83";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
