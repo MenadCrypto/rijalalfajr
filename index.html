@@ -1330,7 +1330,17 @@ function drawWeather(w){
 /* ---------- SETTINGS APPLY / INIT ---------- */
 function applySettings(){
  document.documentElement.dataset.theme=S.theme;applyColors();applyFont();applyLang();
-
+ const csel=$("countrySelect"),wsel=$("wilayaSelect"),cs2=$("communeSelect");
+ function fillCty(){const GI=[0,1,2],GL=["الدول العربية","الدول الإسلامية","باقي دول العالم"];
+  csel.innerHTML='<option value="DZ">الجزائر</option>'+GI.map((gi,ix)=>{const ks=Object.keys(CTYS).filter(k=>CTYS[k].g===gi).sort((a,b)=>CTYS[a].n.localeCompare(CTYS[b].n,"ar"));return ks.length?'<optgroup label="'+GL[ix]+'">'+ks.map(k=>'<option value="'+k+'">'+CTYS[k].n+'</option>').join("")+'</optgroup>':"";}).join("");
+  csel.value=(S.cty&&S.cty!=="DZ"&&CTYS[S.cty])?S.cty:"DZ";}
+ function fillLoc(){
+  if(csel.value==="DZ"){wsel.innerHTML=DZ.map((w,i)=>'<option value="'+i+'">'+w[0]+" - "+w[1]+'</option>').join("");wsel.value=Math.min(S.wilaya,DZ.length-1);const w=DZ[+wsel.value];cs2.innerHTML=w[2].map((c,i)=>'<option value="'+i+'">'+c[0]+'</option>').join("");cs2.value=Math.min(S.commune,w[2].length-1);}
+  else{const C=CTYS[csel.value];wsel.innerHTML=C.r.map((r,i)=>'<option value="'+i+'">'+r[0]+'</option>').join("");wsel.value=Math.min(S.wr||0,C.r.length-1);const r=C.r[+wsel.value];cs2.innerHTML=r[1].map((c,i)=>'<option value="'+i+'">'+c[0]+'</option>').join("");cs2.value=Math.min(S.wc||0,r[1].length-1);}}
+ fillCty();fillLoc();
+ csel.addEventListener("change",e=>{S.manual=null;const v=e.target.value;if(v==="DZ"){S.cty="DZ";if(typeof S.wilaya!=="number"){S.wilaya=ALG;S.commune=0;}}else{S.cty=v;S.wr=0;S.wc=0;}saveS();fillLoc();updateNextPrayer(new Date());renderMonthTable();loadWeather();toast("تم تغيير الدولة");});
+ wsel.addEventListener("change",e=>{S.manual=null;if(csel.value==="DZ"){S.wilaya=+e.target.value;S.commune=0;}else{S.wr=+e.target.value;S.wc=0;}saveS();fillLoc();updateNextPrayer(new Date());renderMonthTable();loadWeather();toast("تم تغيير الولاية");});
+ cs2.addEventListener("change",e=>{S.manual=null;if(csel.value==="DZ")S.commune=+e.target.value;else S.wc=+e.target.value;saveS();updateNextPrayer(new Date());renderMonthTable();loadWeather();toast("تم تغيير البلدية");});
  $("capBtn").addEventListener("click",()=>{const b=$("capBtn"),x=$("capBox");if(x.style.display==="none"){if(!x.innerHTML){x.innerHTML=WORLD.map(g=>'<button class="wcapH" data-cont>'+g[0]+' ('+g[1].length+' دولة)<span>▾</span></button><div class="wcapB" style="display:none">'+g[1].map(c=>'<div class="wcapR" data-cc="'+c[0]+'"><span>'+c[0]+'</span><span>'+c[1]+'</span></div>').join("")+'</div>').join("");x.querySelectorAll("[data-cont]").forEach(hh=>hh.addEventListener("click",()=>{const n=hh.nextElementSibling;n.style.display=n.style.display==="none"?"":"none";}));
  x.querySelectorAll("[data-cc]").forEach(r=>r.addEventListener("click",()=>{const oldD=x.querySelector(".wcapD");if(oldD){oldD.previousElementSibling.classList.remove("open");oldD.remove();}
   const cc=r.dataset.cc,cap=r.children[1].textContent,d=CAPS[cc];
@@ -1339,7 +1349,6 @@ function applySettings(){
   const t=prayerTimes(new Date(),d[0],d[1],tz,S.method);
   const dv=document.createElement("div");dv.className="wcapD";dv.innerHTML='<b>'+tr("مواقيت ")+cap+tr(" (توقيت العاصمة)")+'</b><div class="wcG"><span>'+tr("الفجر")+'</span><b>'+fmtT(t.fajr)+'</b>'+tr("الشروق")+'</span><b>'+fmtT(t.sunrise)+'</b>'+tr("الظهر")+'</span><b>'+fmtT(t.dhuhr)+'</b>'+tr("العصر")+'</span><b>'+fmtT(t.asr)+'</b>'+tr("المغرب")+'</span><b>'+fmtT(t.maghrib)+'</b>'+tr("العشاء")+'</span><b>'+fmtT(t.isha)+'</b></div>';
   r.classList.add("open");r.after(dv);}));}x.style.display="";b.textContent="🌍 إخفاء عواصم دول العالم";}else{x.style.display="none";b.textContent="🌍 عرض عواصم دول العالم حسب القارات";}});
- $("communeSelect").addEventListener("change",e=>{S.commune=+e.target.value;S.manual=null;saveS();updateNextPrayer(new Date());renderMonthTable();loadWeather();toast("تم تغيير البلدية");});
  const ms=$("methodSelect");ms.value=S.method;
  ms.addEventListener("change",e=>{S.method=e.target.value;saveS();updateNextPrayer(new Date());renderMonthTable();});
  if(S.manual){$("latManual").value=S.manual.lat;$("lngManual").value=S.manual.lng;$("tzManual").value=S.manual.tz;}
