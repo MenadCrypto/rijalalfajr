@@ -882,7 +882,7 @@ function renderLive(){const t=S.lvTab==="md"?"md":S.lvTab==="ns"?"ns":"mk";
  if(t==="ns"){if(au&&!au.getAttribute("src"))au.src="https://stream.zeno.fm/r7b3nzkzng8uv";if(f&&f.getAttribute("src"))f.removeAttribute("src");}
  else{if(au&&au.getAttribute("src")&&!au.paused)au.pause();if(f)f.src="https://www.youtube.com/embed/"+LIVE_VID[t]+"?autoplay=0&playsinline=1";}
  const o=$("lvOpen");if(o)o.href=t==="ns"?"https://zeno.fm/radio/Enshaad/":"https://www.youtube.com/channel/"+LIVE_CH[t]+"/live";}
-(function(){const mk=$("lvTabMk"),md=$("lvTabMd");if(!mk||!md)return;
+(function(){const mk=$("lvTabMk"),md=$("lvTabMd"),ns=$("lvTabNs");if(!mk||!md||!ns)return;
  mk.addEventListener("click",function(){S.lvTab="mk";saveS();renderLive();});
  md.addEventListener("click",function(){S.lvTab="md";saveS();renderLive();});
  ns.addEventListener("click",function(){S.lvTab="ns";saveS();renderLive();});})();
@@ -1699,7 +1699,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v92";
+ window.RAF_CACHE="raf-v93";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
