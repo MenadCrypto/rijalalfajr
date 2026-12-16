@@ -226,7 +226,8 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
 .lvTab.lvOn{background:var(--gold2);color:#111;border-color:var(--gold2)}
 .lvFrame{position:relative;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .lvFrame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-</style>
+
+.card.locked input,.card.locked select,.card.locked .tgl{opacity:.55;pointer-events:none}</style>
 </head>
 <body>
 <div class="splash" id="splash">
@@ -283,7 +284,7 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
       <div id="alarmList"></div>
       <button class="btn" id="btnAddAlarm">＋ إضافة منبه</button>
     </div>
-    <div class="card">
+    <div class="card" id="cardFajrSet">
       <h2 class="sec">منبه الفجر الخاص</h2>
       <div class="row"><div><div class="t1">تنبيه قبل الفجر</div><div class="t2 muted">يقظتك قبل صلاة الفجر بوقت تحدده</div></div>
         <label class="tgl"><input type="checkbox" id="fajrAlarmOn"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.2 6.6a8 8 0 1 0 11.6 0"/></svg></i></label></div>
@@ -291,6 +292,7 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
       <div class="row"><div><div class="t1">صوت متدرّج</div><div class="t2 muted">يبدأ خفيفاً ويرتفع تدريجياً</div></div>
         <label class="tgl"><input type="checkbox" id="fajrGradual" checked><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.2 6.6a8 8 0 1 0 11.6 0"/></svg></i></label></div>
       <div class="field"><label>صوت المنبه</label><select id="fajrTone" style="width:100%"></select></div>
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn ghost" data-setedit style="flex:1">✏ تعديل</button><button class="btn" data-setok style="flex:1;display:none">✔ تأكيد</button></div>
     </div>
   </section>
   <!-- PRAYER -->
@@ -317,7 +319,7 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
       <h2 class="sec">مواقيت اليوم</h2>
       <div class="prayers" id="prayerTimesList"></div>
     </div>
-    <div class="card">
+    <div class="card" id="cardAdhanSet">
       <h2 class="sec">إعدادات الأذان</h2>
       <div class="row"><div class="t1">تشغيل الأذان عند دخول الوقت</div><label class="tgl"><input type="checkbox" id="adhanOn" checked><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.2 6.6a8 8 0 1 0 11.6 0"/></svg></i></label></div>
       <div class="row"><div class="t1">الأذان كاملاً / تنبيه قصير</div>
@@ -326,6 +328,7 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
         <select id="adhanVoice" style="width:auto"><option value="built">نغمة مدمجة</option><option value="file">ملف مرفوع</option><optgroup label="أصوات الأذان"><option value="adv:adhan1">أذان ١</option><option value="adv:adhan2">أذان ٢</option><option value="adv:adhan3">أذان ٣</option></optgroup></select> <button class="btn small ghost" id="btnAdhanFile">رفع ملف الأذان</button><input type="file" id="adhanFileInput" accept="audio/*" style="display:none"></div>
       <div class="row"><div class="t1">إشعار قبل الصلاة</div>
         <select id="notifyBefore" style="width:auto"><option value="0">بلا</option><option value="10">10 دقائق</option><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option></select></div>
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn ghost" data-setedit style="flex:1">✏ تعديل</button><button class="btn" data-setok style="flex:1;display:none">✔ تأكيد</button></div>
     </div>
     <div class="card">
       <h2 class="sec">مواقيت هذا الشهر</h2>
@@ -1656,6 +1659,8 @@ $("fajrAlarmOn").addEventListener("change",e=>{S.fajrAlarm=e.target.checked;save
 $("fajrBeforeMin").addEventListener("change",e=>{S.fajrBeforeMin=+e.target.value||20;saveS();});
 $("fajrTone").addEventListener("change",e=>{S.fajrTone=e.target.value;saveS();});
 $("fajrGradual").addEventListener("change",e=>{S.fajrGradual=e.target.checked;saveS();});
+function setupSetCard(id){const c=$(id);if(!c)return;const eb=c.querySelector("[data-setedit]"),ob=c.querySelector("[data-setok]");if(!eb||!ob)return;c.classList.add("locked");eb.addEventListener("click",()=>{c.classList.remove("locked");eb.style.display="none";ob.style.display="";});ob.addEventListener("click",()=>{c.querySelectorAll("input,select").forEach(el=>{if(!el.id)return;if(el.type==="checkbox")S[el.id]=el.checked;else if(el.id==="fajrBeforeMin")S.fajrBeforeMin=+el.value||20;else if(el.id==="notifyBefore")S.notifyBefore=+el.value;else S[el.id]=el.value;});saveS();c.classList.add("locked");ob.style.display="none";eb.style.display="";toast(tr("تم حفظ الإعدادات"));});}
+setupSetCard("cardFajrSet");setupSetCard("cardAdhanSet");
 $("btnUseLocation").addEventListener("click",()=>{
  if(!navigator.geolocation){toast("جهازك لا يدعم تحديد الموقع");return;}
  navigator.geolocation.getCurrentPosition(p=>{
@@ -1684,7 +1689,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v87";
+ window.RAF_CACHE="raf-v88";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
