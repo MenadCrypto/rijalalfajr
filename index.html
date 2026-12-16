@@ -931,9 +931,10 @@ function renderAlarms(){
   if(a.tone&&a.tone.type==="adhan")toneName="الأذان";if(a.tone&&a.tone.type==="adv"){const ss=soundById("adv",a.tone.id);toneName=ss?ss.name:"أذان";}if(a.tone&&a.tone.type==="vrs"){const ss=soundById("vrs",a.tone.id);toneName=ss?ss.name:"آيات";}
   return '<div class="list-item"><label class="tgl"><input type="checkbox" data-alarm-toggle="'+a.id+'" '+(a.enabled?"checked":"")+'><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.2 6.6a8 8 0 1 0 11.6 0"/></svg></i></label>'+
    '<div class="grow"><div class="t1" style="direction:ltr;text-align:right">'+pad2(a.h)+":"+pad2(a.m)+'</div><div class="t2">'+(a.label||"منبه")+" · "+days+" · "+toneName+(a.gradual?" · متدرّج":"")+(a.vibrate?" · اهتزاز":"")+'</div></div>'+
-   '<button class="del" data-alarm-del="'+a.id+'">حذف</button></div>';}).join("");
+   '<div style="display:flex;gap:6px;align-items:center"><button class="btn small ghost" data-alarm-edit="'+a.id+'">✏ تعديل</button><button class="del" data-alarm-del="'+a.id+'">حذف</button></div></div>';}).join("");
  el.querySelectorAll("[data-alarm-toggle]").forEach(i=>i.addEventListener("change",e=>{const a=ALARMS.find(x=>x.id===e.target.dataset.alarmToggle);a.enabled=e.target.checked;a.lastFired=null;saveAlarms();}));
  el.querySelectorAll("[data-alarm-del]").forEach(i=>i.addEventListener("click",e=>{ALARMS=ALARMS.filter(x=>x.id!==e.target.dataset.alarmDel);saveAlarms();renderAlarms();}));
+ el.querySelectorAll("[data-alarm-edit]").forEach(i=>i.addEventListener("click",e=>{const b=e.target.closest("[data-alarm-edit]");const a=ALARMS.find(x=>x.id===b.dataset.alarmEdit);if(a)openAlarmSheet(a);}));
 }
 function nasheedOptions(){const opts=['<option value="built">نغمة مدمجة لطيفة</option>','<option value="adhan">الأذان</option>'];opts.push(extraSoundOptions());
  if(FILE_URLS["__adhan"])opts.push('<option value="__adhan">أذان مرفوع من جهازك</option>');
@@ -941,24 +942,28 @@ function nasheedOptions(){const opts=['<option value="built">نغمة مدمجة
  return opts.join("");}
 let NASHEEDS=JSON.parse(localStorage.getItem("raf_nasheeds")||"[]");
 function saveNasheeds(){localStorage.setItem("raf_nasheeds",JSON.stringify(NASHEEDS));}
-$("btnAddAlarm").addEventListener("click",()=>{
- openSheet('<h3>منبه جديد</h3>'+
- '<div class="field"><label>الوقت</label><input type="time" id="alTime" value="05:30"></div>'+
- '<div class="field"><label>التسمية</label><input type="text" id="alLabel" placeholder="مثال: الاستيقاظ لصلاة الفجر"></div>'+
+function openAlarmSheet(ex){
+ openSheet('<h3>'+(ex?"تعديل المنبه":"منبه جديد")+'</h3>'+
+ '<div class="field"><label>الوقت</label><input type="time" id="alTime" value="'+(ex?pad2(ex.h)+":"+pad2(ex.m):"05:30")+'"></div>'+
+ '<div class="field"><label>التسمية</label><input type="text" id="alLabel" placeholder="مثال: الاستيقاظ لصلاة الفجر" value="'+(ex?(ex.label||"").replace(/"/g,"&quot;"):"")+'"></div>'+
  '<div class="field"><label>'+tr("أيام التكرار")+'</label><div class="chips" id="alDays">'+["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"].map((d,i)=>'<button class="chip" data-d="'+i+'">'+dayName(i)+"</button>").join("")+'</div><p class="muted">'+tr("بدون اختيار: يكرر يومياً")+'</p></div>'+
  '<div class="field"><label>الصوت</label><select id="alTone">'+nasheedOptions()+'</select></div>'+
- '<div class="row"><div class="t1">صوت متدرّج</div><label class="switch"><input type="checkbox" id="alGradual" checked><span></span></label></div>'+
- '<div class="row"><div class="t1">اهتزاز</div><label class="switch"><input type="checkbox" id="alVib" checked><span></span></label></div>'+
- '<div class="row"><div class="t1">غفوة (دقائق)</div><input type="number" id="alSnooze" value="5" min="1" max="30" style="width:80px"></div>'+
- '<button class="btn" id="alSave" style="width:100%;margin-top:10px">حفظ المنبه</button>');
- let days=new Set();
- document.querySelectorAll("#alDays .chip").forEach(c=>c.addEventListener("click",()=>{const d=+c.dataset.d;if(days.has(d)){days.delete(d);c.classList.remove("on");}else{days.add(d);c.classList.add("on");}}));
+ '<div class="row"><div class="t1">صوت متدرّج</div><label class="switch"><input type="checkbox" id="alGradual" '+(ex?(ex.gradual?"checked":""):"checked")+'><span></span></label></div>'+
+ '<div class="row"><div class="t1">اهتزاز</div><label class="switch"><input type="checkbox" id="alVib" '+(ex?(ex.vibrate?"checked":""):"checked")+'><span></span></label></div>'+
+ '<div class="row"><div class="t1">غفوة (دقائق)</div><input type="number" id="alSnooze" value="'+(ex?(ex.snooze||5):5)+'" min="1" max="30" style="width:80px"></div>'+
+ '<button class="btn" id="alSave" style="width:100%;margin-top:10px">'+(ex?"✔ تأكيد":"حفظ المنبه")+'</button>');
+ const tv=(ex&&ex.tone)?(ex.tone.type==="adv"?"adv:"+ex.tone.id:ex.tone.type==="vrs"?"vrs:"+ex.tone.id:(ex.tone.type==="nasheed"||ex.tone.type==="file")?ex.tone.id:ex.tone.type):"built";
+ const tEl=$("alTone");tEl.value=tv;if(tEl.selectedIndex<0)tEl.value="built";
+ let days=new Set(ex&&ex.days?ex.days:[]);
+ document.querySelectorAll("#alDays .chip").forEach(c=>{const d=+c.dataset.d;if(days.has(d))c.classList.add("on");c.addEventListener("click",()=>{const d=+c.dataset.d;if(days.has(d)){days.delete(d);c.classList.remove("on");}else{days.add(d);c.classList.add("on");}});});
  $("alSave").addEventListener("click",()=>{
   const v=$("alTime").value.split(":");const tid=$("alTone").value;
   let tone={type:"built"};if(tid==="adhan")tone={type:"adhan"};else if(tid.startsWith("adv:"))tone={type:"adv",id:tid.slice(4)};else if(tid.startsWith("vrs:"))tone={type:"vrs",id:tid.slice(4)};else if(tid!=="built"){const n=NASHEEDS.find(x=>x.id===tid)||Object.keys(FILE_URLS).includes(tid);tone=n?{type:"nasheed",id:tid,name:tid==="__adhan"?"أذان مرفوع من جهازك":(NASHEEDS.find(x=>x.id===tid)||{name:"ملف"}).name}:{type:"file",id:tid,name:"ملف"};}
-  ALARMS.push({id:Date.now()+"",h:+v[0],m:+v[1],label:$("alLabel").value,days:[...days],enabled:true,tone,gradual:$("alGradual").checked,vibrate:$("alVib").checked,snooze:+$("alSnooze").value||5,lastFired:null});
+  if(ex){Object.assign(ex,{h:+v[0],m:+v[1],label:$("alLabel").value,days:[...days],tone,gradual:$("alGradual").checked,vibrate:$("alVib").checked,snooze:+$("alSnooze").value||5,lastFired:null});}
+  else{ALARMS.push({id:Date.now()+"",h:+v[0],m:+v[1],label:$("alLabel").value,days:[...days],enabled:true,tone,gradual:$("alGradual").checked,vibrate:$("alVib").checked,snooze:+$("alSnooze").value||5,lastFired:null});}
   saveAlarms();renderAlarms();closeSheet();toast("تم حفظ المنبه");});
-});
+}
+$("btnAddAlarm").addEventListener("click",()=>openAlarmSheet(null));
 /* alarm engine */
 let ringing=null;
 function checkAlarms(now){
@@ -1689,7 +1694,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v88";
+ window.RAF_CACHE="raf-v89";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
