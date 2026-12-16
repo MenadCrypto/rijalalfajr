@@ -620,10 +620,12 @@ function go(name,fromBack){const cur=document.querySelector(".screen.active");co
  $("screen-"+name).classList.add("active");
  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.go===name));
  if(!fromBack&&curName&&curName!==name)goStack.push(curName);
- const bb=$("btnBack");if(bb)bb.style.display=goStack.length?"flex":"none";
+ const bb=$("btnBack");if(bb)bb.style.display=(name==="home")?"none":"flex";
+ if(!fromBack&&curName&&curName!==name)try{history.pushState({s:name},"")}catch(_){}
  window.scrollTo(0,0);}
 function goBack(){const p=goStack.pop();go(p||"home",true);}
 $("btnBack").addEventListener("click",goBack);
+window.addEventListener("popstate",()=>{const so=$("sheetOverlay");if(so&&so.classList.contains("show")){closeSheet();return;}goBack();});
 document.querySelectorAll("#nav button,[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
 $("btnMore").addEventListener("click",()=>go("more"));
 function openSheet(html){$("sheetContent").innerHTML=html;$("sheetOverlay").classList.add("show");}
