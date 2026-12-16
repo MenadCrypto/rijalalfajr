@@ -1332,7 +1332,7 @@ function applySettings(){
  document.documentElement.dataset.theme=S.theme;applyColors();applyFont();applyLang();
  const csel=$("countrySelect"),wsel=$("wilayaSelect"),cs2=$("communeSelect");
  function fillCty(){const GI=[0,1,2],GL=["الدول العربية","الدول الإسلامية","باقي دول العالم"];
-  csel.innerHTML='<option value="DZ">الجزائر</option>'+GI.map((gi,ix)=>{const ks=Object.keys(CTYS).filter(k=>CTYS[k].g===gi).sort((a,b)=>CTYS[a].n.localeCompare(CTYS[b].n,"ar"));return ks.length?'<optgroup label="'+GL[ix]+'">'+ks.map(k=>'<option value="'+k+'">'+CTYS[k].n+'</option>').join("")+'</optgroup>':"";}).join("");
+  csel.innerHTML='<option value="DZ">الجزائر</option><option value="TN">تونس</option>'+GI.map((gi,ix)=>{const ks=Object.keys(CTYS).filter(k=>CTYS[k].g===gi&&k!=="TN").sort((a,b)=>CTYS[a].n.localeCompare(CTYS[b].n,"ar"));return ks.length?'<optgroup label="'+GL[ix]+'">'+ks.map(k=>'<option value="'+k+'">'+CTYS[k].n+'</option>').join("")+'</optgroup>':"";}).join("");
   csel.value=(S.cty&&S.cty!=="DZ"&&CTYS[S.cty])?S.cty:"DZ";}
  function fillLoc(){
   if(csel.value==="DZ"){wsel.innerHTML=DZ.map((w,i)=>'<option value="'+i+'">'+w[0]+" - "+w[1]+'</option>').join("");wsel.value=Math.min(S.wilaya,DZ.length-1);const w=DZ[+wsel.value];cs2.innerHTML=w[2].map((c,i)=>'<option value="'+i+'">'+c[0]+'</option>').join("");cs2.value=Math.min(S.commune,w[2].length-1);}
