@@ -436,8 +436,11 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
       <div class="row" style="border-top:1px solid var(--line);padding-top:10px;margin-top:6px"><div class="t1" style="font-weight:800">السعر</div><div class="t1" style="font-weight:800;color:var(--emerald)">5 $ في السنة</div></div>
       <p class="muted" style="font-size:.75rem;margin-top:6px">أو ما يعادلها بالدينار الجزائري — مبلغ رمزي يدعم استمرار التطبيق.</p>
       <div class="field" style="margin-top:10px"><label>الدفع اليدوي</label>
-      <p style="font-size:.85rem;line-height:1.9">CCP: 0012916526 clé 91<br>BaridiMob: 00799999001291652691<br>اسم الحساب: Menad Larbi</p></div>
-      <p class="muted" style="font-size:.75rem">بعد الدفع أرسل صورة الوصل إلى <a href="mailto:menadlarbi10@gmail.com" style="color:var(--emerald)">menadlarbi10@gmail.com</a> وستصلك رسالة بكود التفعيل.</p>
+      <p style="font-size:.85rem;line-height:1.9;margin:0 0 4px">CCP: 0012916526 clé 91</p>
+      <p style="font-size:.85rem;line-height:1.9;margin:0 0 4px">BaridiMob: 00799999001291652691</p>
+      <p style="font-size:.85rem;line-height:1.9;margin:0">اسم الحساب: Menad Larbi</p></div>
+      <p class="muted" style="font-size:.75rem;margin:0">بعد الدفع أرسل صورة الوصل إلى <a href="mailto:menadlarbi10@gmail.com" style="color:var(--emerald)">menadlarbi10@gmail.com</a></p>
+      <p class="muted" style="font-size:.75rem;margin:2px 0 0">وستصلك رسالة بكود التفعيل.</p>
       <p class="muted" style="font-size:.72rem;margin-top:4px">الدفع الإلكتروني بالبطاقات (Edahabia وCIB) والبوابات الخارجية قريبا.</p>
       <div class="field" style="margin-top:10px"><label>كود التفعيل</label><input id="subCode" autocomplete="off" placeholder="RAF-XXXXXXX" style="width:100%;direction:ltr;text-align:center;letter-spacing:2px;text-transform:uppercase"></div>
       <button class="btn" id="subBtn" style="width:100%">تفعيل</button>
@@ -1758,7 +1761,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v95";
+ window.RAF_CACHE="raf-v96";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
