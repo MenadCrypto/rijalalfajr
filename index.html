@@ -463,8 +463,8 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
       <div class="field" style="margin-top:10px"><label>كود التفعيل</label><input id="subCode" autocomplete="off" placeholder="RAF-XXXXXXX" style="width:100%;direction:ltr;text-align:center;letter-spacing:2px;text-transform:uppercase"></div>
       <button class="btn" id="subBtn" style="width:100%">تفعيل</button>
     </div>
-    <p class="muted" style="font-size:.72rem;margin-top:10px">عرض الإطلاق: أول 300 مشترك لهم سنة مجانا قبل 5 فيفير 2027 (الموافق 28 شعبان 1448هـ).</p>
-      <button class="btn" id="subFree" style="width:100%;margin-top:8px">طلب السنة المجانية (أول 300)</button>
+    <p class="muted" style="font-size:.72rem;margin-top:10px">عرض الإطلاق: أول 200 مشترك لهم سنة مجانا قبل 5 فيفير 2027 (الموافق 28 شعبان 1448هـ).</p>
+      <button class="btn" id="subFree" style="width:100%;margin-top:8px">طلب السنة المجانية (أول 200)</button>
   </div>
 </section>
   <section class="screen" id="screen-qibla">
@@ -614,7 +614,7 @@ const DEF={wilaya:ALG,commune:0,cty:"DZ",wr:0,wc:0,method:"MWL",manual:null,them
 let S=Object.assign({},DEF,JSON.parse(localStorage.getItem("raf_settings")||"{}"));
 /* ---------- SUBSCRIPTION (freemium) ---------- */
 const PREM_NOPREM=/[?&]noprem=1/.test(location.search);
-(function(){var f=$("subFree");if(!f)return;f.addEventListener("click",function(){window.open("https://wa.me/213673859426?text="+encodeURIComponent("السلام عليكم، أني من مستخدمي تطبيق رجال الفجر وأريد الاستفادة من عرض أول 300 مشترك: سنة مجانية."),"_blank");});})();
+(function(){var f=$("subFree");if(!f)return;f.addEventListener("click",function(){window.open("https://wa.me/213673859426?text="+encodeURIComponent("السلام عليكم، أني من مستخدمي تطبيق رجال الفجر وأريد الاستفادة من عرض أول 200 مشترك: سنة مجانية."),"_blank");});})();
 function isPrem(){if(PREM_NOPREM)return false;return localStorage.getItem("raf_grand")==="1"||Date.now()<+(localStorage.getItem("raf_premU")||0);}
 const PREM_A="23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 function rafHash(x){let h=5381;for(let i=0;i<x.length;i++){h=((h*33)^PREM_A.indexOf(x[i]))>>>0;}return h>>>0;}
@@ -1829,7 +1829,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v107";
+ window.RAF_CACHE="raf-v108";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
