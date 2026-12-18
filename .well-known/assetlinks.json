@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "dz.menadcrypto.rijalalfajr",
+    "sha256_cert_fingerprints": ["F3:76:27:E9:1E:44:CB:CB:8E:7B:56:9C:5B:E2:E6:6E:28:93:94:C1:EE:39:5A:44:63:E3:E4:EF:FA:C0:0E:05"]
+  }
+}]
