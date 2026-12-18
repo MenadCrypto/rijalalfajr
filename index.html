@@ -938,14 +938,22 @@ function closeSheet(){$("sheetOverlay").classList.remove("show");}
 /* ---------- INSTALL APP ---------- */
 let installEvt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;});
-window.addEventListener("appinstalled",()=>{installEvt=null;});
+window.addEventListener("appinstalled",()=>{installEvt=null;toast("تم تثبيت التطبيق");});
 function installAppSheet(){
  const st=window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches;
  if(st||(navigator.standalone===true)){openSheet('<div class="card"><h2 class="sec">'+tr("تحميل التطبيق")+'</h2><p class="muted">'+tr("التطبيق مثبت بالفعل على جهازك.")+'</p></div>');return;}
  if(installEvt){openSheet('<div class="card"><h2 class="sec">'+tr("تحميل التطبيق")+'</h2><p class="muted">'+tr("ثبّت التطبيق على هاتفك ليعمل بسرعة وبدون إنترنت، ويظهر أيقونة في الشاشة الرئيسية.")+'</p><button class="btn gold" id="btnDoInstall" style="width:100%;margin-top:10px">'+tr("تثبيت الآن")+'</button></div>');
-  const b=$("btnDoInstall");if(b)b.addEventListener("click",()=>{try{installEvt.prompt();}catch(_){}installEvt.userChoice&&installEvt.userChoice.then(()=>{installEvt=null;});});return;}
+  const b=$("btnDoInstall");if(b)b.addEventListener("click",()=>{try{installEvt.prompt();}catch(_){}if(installEvt.userChoice)installEvt.userChoice.then(function(ch){installEvt=null;if(ch&&ch.outcome==="accepted")installProgress();});});return;}
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
  openSheet('<div class="card"><h2 class="sec">'+tr("تحميل التطبيق")+'</h2><p class="muted">'+(ios?tr("على الآيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».",{}):tr("من قائمة المتصفح اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».",{}))+'</p></div>');}
+function installProgress(){
+ const AS=["./","./index.html","./manifest.json","./icon-192.png","./icon-192.png?v=7","./icon-512.png","./mosque.png","./quran-hafs.js","./quran-warsh.js","./raf-ai-config.js","./founder.jpg"];
+ let done=0,fail=0;
+ openSheet('<div class="card"><h2 class="sec">'+tr("تحميل التطبيق")+'</h2><div style="height:10px;border-radius:6px;background:rgba(128,128,128,.25);overflow:hidden;margin:14px 0"><div id="insBar" style="height:100%;width:0;background:var(--gold,#c9a227);transition:width .25s"></div></div><p class="muted" id="insTxt" style="text-align:center;font-size:.85rem">'+tr("جارٍ تحميل ملفات التطبيق…")+'</p></div>');
+ function step(){done++;var p=Math.round(done*100/AS.length);var bar=$("insBar"),t=$("insTxt");if(bar)bar.style.width=p+"%";if(t)t.textContent=p+"%";if(done>=AS.length){if(t)t.textContent=fail?tr("اكتمل مع نقص بعض الملفات، جرب لاحقا"):("✓ "+tr("تم! التطبيق جاهز على جهازك"));toast("تم تثبيت التطبيق");}}
+ AS.forEach(function(u){fetch(u,{cache:"reload"}).then(step).catch(function(){fail++;step();});});
+}
+if(/[?&]insttest=1/.test(location.search))setTimeout(installProgress,1200);
 /* ---------- END INSTALL APP ---------- */
 /* ---------- QIBLA ---------- */
 const KAABA={lat:21.4224779,lng:39.8261975};
@@ -1829,7 +1837,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v110";
+ window.RAF_CACHE="raf-v111";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
