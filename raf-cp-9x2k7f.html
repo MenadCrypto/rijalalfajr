@@ -65,6 +65,17 @@ button:active{opacity:.8}
   <button id="imp">استيراد ملف</button>
   <input type="file" id="impf" accept=".json,application/json" style="display:none">
 </div>
+<div class="panel">
+  <h2>مفتاح الذكاء الاصطناعي (Gemini)</h2>
+  <input id="aiKey" type="password" placeholder="الصق المفتاح هنا (AIza…)" style="width:100%;direction:ltr;text-align:left">
+  <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+    <button id="aiSave">حفظ</button>
+    <button id="aiTest">اختبار</button>
+    <button id="aiClear">مسح</button>
+  </div>
+  <p class="hint" id="aiStat">—</p>
+  <p class="hint">المفتاح المحفوظ هنا يخدم التطبيق مباشرة على جهازك للتجربة، وهو الأسبق على ملف الإعداد. لي يوصل لكل المستخدمين، مرني في المحادثة وأنا أضعه في ملف الإعداد مع التحديث القادم.</p>
+</div>
 </div>
 <script>
 const PWHASH="14059b50c51bbf27c54c4a1d13ca7b05bc7724c2028472297581b039106696c4";
@@ -145,6 +156,24 @@ document.getElementById("impf").addEventListener("change",async e=>{
   e.target.value="";
 });
 renderSubs();
+
+const AK="raf_ai_key";
+function aiStat(){const v=localStorage.getItem(AK)||"";document.getElementById("aiStat").textContent=v?("مفتاح محفوظ: ••••"+v.slice(-4)):"لا يوجد مفتاح محفوظ";}
+document.getElementById("aiSave").addEventListener("click",()=>{const v=document.getElementById("aiKey").value.trim();if(!v){alert("الصق المفتاح أولا");return;}localStorage.setItem(AK,v);document.getElementById("aiKey").value="";aiStat();alert("تم الحفظ — التطبيق على هذا الجهاز يخدم به مباشرة");});
+document.getElementById("aiClear").addEventListener("click",()=>{localStorage.removeItem(AK);aiStat();});
+document.getElementById("aiTest").addEventListener("click",async()=>{
+  const v=(localStorage.getItem(AK)||"").trim();
+  if(!v){document.getElementById("aiStat").textContent="لا يوجد مفتاح محفوظ للاختبار";return;}
+  document.getElementById("aiStat").textContent="يجري الاختبار…";
+  try{
+    const m=(window.RAF_AI_MODEL||"gemini-2.5-flash");
+    const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent?key="+encodeURIComponent(v),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{role:"user",parts:[{text:"قل: تم"}]}],generationConfig:{maxOutputTokens:10}})});
+    const j=await r.json();
+    if(j&&j.candidates&&j.candidates.length){document.getElementById("aiStat").textContent="المفتاح يعمل ✔ — الرد: "+((j.candidates[0].content.parts.map(x=>x.text||"").join("")||"").slice(0,40));}
+    else{document.getElementById("aiStat").textContent="المفتاح لا يعمل ✘ — "+(((j.error&&j.error.message)||"خطأ غير معروف")+"").slice(0,140);}
+  }catch(e){document.getElementById("aiStat").textContent="تعذر الاتصال: "+(e.message||e);}
+});
+aiStat();
 </script>
 </body>
 </html>

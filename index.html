@@ -227,6 +227,15 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
 .lvFrame{position:relative;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .lvFrame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
+
+#aiMsgs{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto;padding:4px 0 2px}
+.aiM{max-width:88%;padding:9px 12px;border-radius:14px;font-size:.9rem;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+.aiM.u{align-self:flex-start;background:#1d5a45;border-bottom-right-radius:4px}
+.aiM.a{align-self:flex-end;background:#083023;border:1px solid #1d5a45;border-bottom-left-radius:4px}
+#aiBar{display:flex;gap:8px;margin-top:10px}
+#aiBar input{flex:1}
+.aiNote{background:#083023;border:1px dashed #1d5a45;border-radius:12px;padding:12px;text-align:center;font-size:.85rem;color:#9fc3b3}
+#aiChips{margin-top:10px}
 </style>
 </head>
 <body>
@@ -476,6 +485,8 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
     <div class="card">
       <h2 class="sec">المزيد</h2>
       <div class="moregrid">
+        <button data-go="ai"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 01-8.5 8.5c-1.6 0-3.1-.4-4.4-1.2L3 20l1.2-5.1A8.5 8.5 0 1121 11.5z"/></svg>المساعد الديني</button>
+
         <button data-tool="world"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>الساعة العالمية</button>
         <button data-tool="stopwatch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg>ساعة الإيقاف</button>
         <button data-tool="timer"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>المؤقت</button>
@@ -486,6 +497,26 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
         <button data-go="zakat"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3v18M5 21h14"/><path d="M6 7l-3 6a3 3 0 006 0zM18 7l-3 6a3 3 0 006 0z"/><path d="M6 7h12"/></svg>حاسبة الزكاة</button><button data-tool="salatTrack"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>متتبع الصلوات</button>
         <button data-tool="tilawa"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg>تعلم الترتيل</button><button data-tool="mushaf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 6.5C10.5 5 8 4.5 5 4.5v13c3 0 5.5.5 7 2 1.5-1.5 4-2 7-2v-13c-3 0-5.5.5-7 2z"/><path d="M12 6.5v13"/></svg>المصحف بتقليب الصفحات</button><button data-tool="mushaf_tr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>المصحف المترجم</button><button data-go="qibla"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l2.4 6.6L12 12.4 9.6 13.6z" fill="currentColor" stroke="none"/></svg><span>القبلة</span></button><button data-go="sub"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span>الاشتراك</span></button><button data-tool="installApp"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>تحميل التطبيق</button><button data-tool="settings"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 00-2-1.2L14.2 3h-4L10 5.7a7 7 0 00-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 005.5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 002 1.2l.2 2.7h4l.2-2.7a7 7 0 002-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg>الإعدادات</button>
       </div>
+    </div>
+  </section>
+  <section class="screen" id="screen-ai">
+    <div class="card">
+      <h2 class="sec">المساعد الديني</h2>
+      <p class="muted" style="font-size:.75rem;margin:2px 0 8px">أسئلتك الشرعية تجاب بتوازن بين المذاهب مع الدليل، بلا ترجيح ولا فتاوى في القضايا الشخصية.</p>
+      <div class="aiNote" id="aiNoKey" style="display:none">المساعد يجهز حاليا — تابعنا قريبا.</div>
+      <p class="muted" id="aiLimitNote" style="font-size:.72rem;display:none;margin:0 0 4px"></p>
+      <div id="aiMsgs"></div>
+      <div class="chips" id="aiChips">
+        <button class="chip">أحكام الوضوء</button>
+        <button class="chip">أحكام صلاة الجمعة</button>
+        <button class="chip">أحكام الزكاة</button>
+        <button class="chip">أحكام الصيام</button>
+      </div>
+      <div id="aiBar">
+        <input id="aiIn" placeholder="اكتب سؤالك هنا…" autocomplete="off">
+        <button class="btn" id="aiSend">إرسال</button>
+      </div>
+      <p class="muted" style="font-size:.68rem;margin:6px 0 0">المساعد لا يغني عن علماء بلدك في القضايا الشخصية.</p>
     </div>
   </section>
 </div>
@@ -1762,7 +1793,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v99";
+ window.RAF_CACHE="raf-v100";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
@@ -1780,6 +1811,61 @@ fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(funct
  setTimeout(()=>$("splash").classList.add("hide"),2400);
  if("Notification" in window&&Notification.permission==="default")setTimeout(()=>{Notification.requestPermission().then(p=>{S.notify=p==="granted";saveS();});},60000);
 });
+</script>
+<script src="raf-ai-config.js"></script>
+<script>
+(function(){
+const scr=document.getElementById("screen-ai");if(!scr)return;
+const KEYGET=()=>{const l=(localStorage.getItem("raf_ai_key")||"").trim();const c=(window.RAF_AI_KEY||"").trim();return l||c;};
+const MODEL=window.RAF_AI_MODEL||"gemini-2.5-flash";
+const TEST=/[?&]aitest=1/.test(location.search);
+const SYS=`أنت "مرشد رجال الفجر"، مساعد إسلامي داخل تطبيق رجال الفجر.
+قواعدك:
+1) أجب بلغة سؤال المستخدم، وإن كان بالعربية فبالعربية الواضحة الميسرة، بأسلوب وقور ومحترم.
+2) المذهب: محايد تماما. إذا اختلف الفقهاء في مسألة، اعرض أقوال المذاهب الأربعة (الحنفي والمالكي والشافعي والحنبلي) باختصار مع الدليل من القرآن والسنة لكل قول، من دون ترجيح مذهب على آخر ومن دون حكم نهائي.
+3) لا تصدر فتوى في القضايا الشخصية المعقدة (الطلاق، الميراث، العقوبات، الأموال المعقدة)؛ اذكر القاعدة العامة ووجه صاحب السؤال إلى عالم أو مفت في بلده.
+4) إذا لم تكن متأكدا من حديث أو آية، لا تنسبهما؛ قل إن الأمر يحتاج تحققا، ولا تخترع مصادر أبدا.
+5) اجعل الجواب مختصرا (من 3 إلى 8 أسطر) وواضحا، إلا إذا طلب السائل تفصيلا.
+6) ابق في المواضيع الدينية والعلم الشرعي والعبادات والأخلاق والسيرة؛ وإن خرج السؤال عنها فاعتذر بلطف وعد إلى تخصصك.
+7) لا تجر سياسات ولا منازعات الفرق، ولا تحقر مذهبا أو جماعة، ولا تعطي معلومات طبية أو مالية تفصيلية كأنك متخصص، بل وجه للطبيب أو المختص.`;
+const LIMIT=5;
+const msgsEl=document.getElementById("aiMsgs"),inEl=document.getElementById("aiIn"),sendEl=document.getElementById("aiSend");
+let hist=[],busy=false;
+function dayKey(){const d=new Date();return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();}
+function used(){const d=localStorage.getItem("raf_ai_d");if(d!==dayKey()){localStorage.setItem("raf_ai_d",dayKey());localStorage.setItem("raf_ai_n","0");return 0;}return +(localStorage.getItem("raf_ai_n")||0);}
+function bump(){localStorage.setItem("raf_ai_n",String(used()+1));}
+function refresh(){const ok=!!KEYGET()||TEST;document.getElementById("aiNoKey").style.display=ok?"none":"";const left=isPrem()?null:LIMIT-used();const ln=document.getElementById("aiLimitNote");ln.style.display=left===null?"none":"";if(left!==null)ln.textContent="بقيت "+left+" من "+LIMIT+" رسائل اليوم، والمشتركون بلا حدود.";}
+function addM(cls,txt){const d=document.createElement("div");d.className="aiM "+cls;d.textContent=txt;msgsEl.appendChild(d);msgsEl.scrollTop=msgsEl.scrollHeight;return d;}
+async function ask(q){
+  q=(q||"").trim();if(!q||busy)return;
+  if(!KEYGET()&&!TEST){toast("المساعد يجهز حاليا، تابعنا قريبا");return;}
+  if(!isPrem()&&used()>=LIMIT){toast("وصلت حد اليوم ("+LIMIT+" رسائل) — الاشتراك يفتح المساعد بلا حدود");go("sub");return;}
+  busy=true;sendEl.disabled=true;
+  addM("u",q);const ty=addM("a","يكتب…");inEl.value="";
+  try{
+    let t;
+    if(TEST){await new Promise(r=>setTimeout(r,900));t="(رد تجريبي) هذا اختبار للواجهة فقط، والردود الحقيقية تبدأ بعد تركيب المفتاح.";}
+    else{
+      const contents=hist.concat([{role:"user",parts:[{text:q}]}]);
+      const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+MODEL+":generateContent?key="+encodeURIComponent(KEYGET()),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({systemInstruction:{parts:[{text:SYS}]},contents:contents,generationConfig:{temperature:0.6,maxOutputTokens:900}})});
+      const j=await r.json();
+      if(j&&j.promptFeedback&&j.promptFeedback.blockReason)throw new Error("لم يقدر المساعد يجاوب على هذا السؤال");
+      t=(((j.candidates||[])[0]||{content:{parts:[]}}).content.parts||[]).map(p=>p.text||"").join("\n").trim();
+      if(!t)throw new Error((j.error&&j.error.message)||"لم يصل جواب");
+      hist=contents.concat([{role:"model",parts:[{text:t}]}]).slice(-12);
+    }
+    ty.textContent=t;
+    if(!isPrem())bump();
+  }catch(e){ty.remove();addM("a","تعذر الاتصال بالمساعد الآن، حاول من جديد."+(e&&e.message?" ("+e.message+")":""));}
+  busy=false;sendEl.disabled=false;refresh();
+}
+sendEl.addEventListener("click",()=>ask(inEl.value));
+inEl.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();ask(inEl.value);}});
+document.querySelectorAll("#aiChips .chip").forEach(c=>c.addEventListener("click",()=>{inEl.value=c.textContent;inEl.focus();}));
+new MutationObserver(refresh).observe(scr,{attributes:true,attributeFilter:["class","style"]});
+addM("a","مرحبا بك! اسألني في أي مسألة شرعية، وسأجيب بتوازن بين المذاهب الأربعة مع الدليل من القرآن والسنة.");
+refresh();
+})();
 </script>
 </body>
 </html>
