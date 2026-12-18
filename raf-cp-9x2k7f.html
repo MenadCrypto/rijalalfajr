@@ -3,21 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>رجال الفجر — لوحة التفعيل</title>
+<title>لوحة الإدارة</title>
 <style>
 body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#07251b;color:#eaf3ee;max-width:560px;margin:0 auto;padding:24px}
 h1{font-size:1.2rem;margin:0 0 16px}
 .panel{background:#0b3d2e;border:1px solid #1d5a45;border-radius:14px;padding:16px;margin-bottom:14px}
-select,button{font-size:1rem;padding:10px 14px;border-radius:10px;border:1px solid #1d5a45;background:#083023;color:#eaf3ee}
+select,button,input{font-size:1rem;padding:10px 14px;border-radius:10px;border:1px solid #1d5a45;background:#083023;color:#eaf3ee}
 button{background:#1d5a45;cursor:pointer;font-weight:700}
 button:active{opacity:.8}
 .code{font-size:1.5rem;font-weight:800;letter-spacing:3px;direction:ltr;text-align:center;margin:14px 0;color:#ffd166}
 ol{padding-inline-start:20px}
 li{margin:6px 0;direction:ltr;text-align:left;letter-spacing:1px}
 .hint{font-size:.78rem;color:#9fc3b3;margin-top:10px;line-height:1.8}
+#gate{position:fixed;inset:0;background:#07251b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:9}
+#gate h2{font-size:1.1rem;margin:0}
+#gate input{direction:ltr;text-align:center;width:240px}
+#gate .err{color:#ff9d9d;font-size:.8rem;min-height:18px}
 </style>
 </head>
 <body>
+<div id="gate">
+  <h2>🔒 لوحة الإدارة</h2>
+  <input id="pw" type="password" placeholder="كلمة السر" autocomplete="off">
+  <button id="go">دخول</button>
+  <div class="err" id="err"></div>
+</div>
+<div id="app" style="display:none">
 <h1>لوحة تفعيل رجال الفجر</h1>
 <div class="panel">
   <label>مدة الاشتراك:</label>
@@ -36,7 +47,23 @@ li{margin:6px 0;direction:ltr;text-align:left;letter-spacing:1px}
   <b>الأكواد المولدة في هذه الجلسة:</b>
   <ol id="log"></ol>
 </div>
+</div>
 <script>
+const PWHASH="14059b50c51bbf27c54c4a1d13ca7b05bc7724c2028472297581b039106696c4";
+async function sha256hex(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+async function unlock(){
+  const v=document.getElementById("pw").value;
+  const h=await sha256hex(v);
+  if(h!==PWHASH){document.getElementById("err").textContent="كلمة السر غير صحيحة";return;}
+  sessionStorage.setItem("rafcp","1");
+  document.getElementById("gate").style.display="none";
+  document.getElementById("app").style.display="";
+}
+(function(){
+  if(sessionStorage.getItem("rafcp")==="1"){document.getElementById("gate").style.display="none";document.getElementById("app").style.display="";return;}
+  document.getElementById("go").addEventListener("click",unlock);
+  document.getElementById("pw").addEventListener("keydown",e=>{if(e.key==="Enter")unlock();});
+})();
 const A="23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 function rafHash(s){let h=5381;for(let i=0;i<s.length;i++){h=((h*33)^A.indexOf(s[i]))>>>0;}return h>>>0;}
 function makeCode(y){let r="";for(let i=0;i<5;i++)r+=A[Math.floor(Math.random()*32)];const b=y+r;return "RAF-"+b+A[rafHash(b)%32];}
