@@ -1829,7 +1829,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v105";
+ window.RAF_CACHE="raf-v106";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
@@ -1929,10 +1929,10 @@ function buildSecs(){
  intro:[h("h3","sec","نبذة عن التطبيق"),
   h("p","abtP","رجال الفجر تطبيق إسلامي جزائري يجمع في مكان واحد: مواقيت الصلاة، المنبه مع الأذان، الأذكار، القرآن الكريم بالحفص والورش، الإذاعات الإسلامية، والبث المباشر من الحرمين الشريفين، إضافة إلى حاسبة الزكاة ومتتبع الصلوات والمساعد الديني."),
   h("p","abtP","هدفه تسهيل الالتزام اليومي بالصلاة والذكر على مسلم بسيط، بواجهة عربية بسيطة وخفيفة تعمل حتى بلا إنترنت في أهم مميزاته."),
-  h("p","abtP","فكرة التطبيق ومطوّرته: "+CFG.name+"، "+CFG.role+". التطبيق مجاني في أساسه، والمميزات الإضافية للاشتراك المدفوع لخدمة مصاريف التشغيل والتطوير.")],
+  h("p","abtP","فكرة التطبيق ومطوّره: "+CFG.name+"، "+CFG.role+". التطبيق مجاني في أساسه، والمميزات الإضافية للاشتراك المدفوع لخدمة مصاريف التشغيل والتطوير.")],
  founder:'<div class="aboutHero"><img class="avatar" src="founder.jpg?v=1" alt="صورة المؤسس"><div><h3 class="sec">'+esc(CFG.name)+'</h3><p class="abtP" style="margin:2px 0 0">'+esc(CFG.role)+'</p></div></div>'+
   h("p","abtP",esc(CFG.bio))+
-  h("p","abtP","التطبيق من تطوير وكالته، وتتولى فريقه الصيانة والتحديثات والدعم."),
+  h("p","abtP","التطبيق من تطوير وكالته، ويتولى فريقه الصيانة والتحديثات والدعم."),
  sources:h("h3","sec","مصادرنا العلمية")+h("ul","abtList",CFG.sources.map(function(x){return h("li","",esc(x));}).join(""))+
   h("p","abtP","نلتزم بعدم نسبة أي مصدر أو كتاب لم يُدمج فعليا في التطبيق."),
  privacy:[h("h3","sec","سياسة الخصوصية"),
@@ -1957,7 +1957,7 @@ function buildSecs(){
 function renderAbt(){var b=q("abtBody");if(!b)return;if(!SECS)buildSecs();paint("abtTabs","abt",abtMode);b.innerHTML=SECS[abtMode]||"";}
 function renderSup(){var b=q("supBody");if(!b)return;paint("supTabs","sup",supMode);var out="";
  if(supMode==="contact"){out=h("p","abtP","لأي استفسار عن التطبيق أو الاشتراك، راسلنا مباشرة وسنرد في أسرع وقت:")
-  +'<a class="btn waBtn" href="https://wa.me/'+esc(CFG.wa)+'" target="_blank" rel="noopener">واتساب: 0673 85 94 26</a>'
+  +'<a class="btn waBtn" href="https://wa.me/'+esc(CFG.wa)+'" target="_blank" rel="noopener">واتساب: +213673859426</a>'
   +'<a class="btn" style="display:flex;justify-content:center;margin-top:8px" href="mailto:'+esc(CFG.email)+'">'+esc(CFG.email)+'</a>';}
  else if(supMode==="report"){out=h("p","abtP","ساعدنا نصلح الخطأ: صف لنا وين شفتيه.")
   +'<div class="field"><label>الاسم (اختياري)</label><input id="rpName" maxlength="40" autocomplete="off"></div>'
