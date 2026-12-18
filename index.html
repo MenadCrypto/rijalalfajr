@@ -614,7 +614,7 @@ const DEF={wilaya:ALG,commune:0,cty:"DZ",wr:0,wc:0,method:"MWL",manual:null,them
 let S=Object.assign({},DEF,JSON.parse(localStorage.getItem("raf_settings")||"{}"));
 /* ---------- SUBSCRIPTION (freemium) ---------- */
 const PREM_NOPREM=/[?&]noprem=1/.test(location.search);
-(function(){var f=$("subFree");if(!f)return;f.addEventListener("click",function(){window.open("https://wa.me/213673859426?text="+encodeURIComponent("السلام عليكم، أني من مستخدمي تطبيق رجال الفجر وأريد الاستفادة من عرض أول 100 مشترك: سنة مجانية."),"_blank");});})();
+(function(){var f=document.getElementById("subFree");if(!f)return;f.addEventListener("click",function(){window.open("https://wa.me/213673859426?text="+encodeURIComponent("السلام عليكم، أني من مستخدمي تطبيق رجال الفجر وأريد الاستفادة من عرض أول 100 مشترك: سنة مجانية."),"_blank");});})();
 function isPrem(){if(PREM_NOPREM)return false;return localStorage.getItem("raf_grand")==="1"||Date.now()<+(localStorage.getItem("raf_premU")||0);}
 const PREM_A="23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 function rafHash(x){let h=5381;for(let i=0;i<x.length;i++){h=((h*33)^PREM_A.indexOf(x[i]))>>>0;}return h>>>0;}
@@ -1829,7 +1829,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v109";
+ window.RAF_CACHE="raf-v110";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
