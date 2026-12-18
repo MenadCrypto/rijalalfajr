@@ -5,16 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>لوحة الإدارة</title>
 <style>
-body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#07251b;color:#eaf3ee;max-width:560px;margin:0 auto;padding:24px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#07251b;color:#eaf3ee;max-width:640px;margin:0 auto;padding:24px}
 h1{font-size:1.2rem;margin:0 0 16px}
+h2{font-size:1rem;margin:0 0 10px}
 .panel{background:#0b3d2e;border:1px solid #1d5a45;border-radius:14px;padding:16px;margin-bottom:14px}
-select,button,input{font-size:1rem;padding:10px 14px;border-radius:10px;border:1px solid #1d5a45;background:#083023;color:#eaf3ee}
+select,button,input{font-size:.95rem;padding:8px 12px;border-radius:10px;border:1px solid #1d5a45;background:#083023;color:#eaf3ee}
 button{background:#1d5a45;cursor:pointer;font-weight:700}
 button:active{opacity:.8}
 .code{font-size:1.5rem;font-weight:800;letter-spacing:3px;direction:ltr;text-align:center;margin:14px 0;color:#ffd166}
-ol{padding-inline-start:20px}
-li{margin:6px 0;direction:ltr;text-align:left;letter-spacing:1px}
 .hint{font-size:.78rem;color:#9fc3b3;margin-top:10px;line-height:1.8}
+.sub{border:1px solid #1d5a45;border-radius:12px;padding:10px 12px;margin:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sub .cd{font-weight:800;letter-spacing:2px;direction:ltr;color:#ffd166;font-size:1rem;min-width:120px}
+.sub .meta{font-size:.75rem;color:#9fc3b3;flex-basis:100%}
+.sub input{flex:1;min-width:90px;font-size:.85rem;padding:7px 9px}
+.sub .del{background:#5a1d1d;border-color:#7a2a2a;padding:7px 10px}
+.stat{display:flex;gap:18px;font-size:.85rem;color:#9fc3b3;margin-bottom:8px}
+.stat b{color:#eaf3ee}
+.empty{font-size:.8rem;color:#9fc3b3}
 #gate{position:fixed;inset:0;background:#07251b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:9}
 #gate h2{font-size:1.1rem;margin:0}
 #gate input{direction:ltr;text-align:center;width:240px}
@@ -31,6 +38,7 @@ li{margin:6px 0;direction:ltr;text-align:left;letter-spacing:1px}
 <div id="app" style="display:none">
 <h1>لوحة تفعيل رجال الفجر</h1>
 <div class="panel">
+  <h2>توليد كود تفعيل</h2>
   <label>مدة الاشتراك:</label>
   <select id="dur">
     <option value="1">سنة واحدة</option>
@@ -41,11 +49,20 @@ li{margin:6px 0;direction:ltr;text-align:left;letter-spacing:1px}
   <button id="gen">توليد كود جديد</button>
   <div class="code" id="out">—</div>
   <button id="copy">نسخ الكود</button>
-  <p class="hint">أرسل الكود للمشترك بعد التأكد من وصل الدفع. الكود يُفعل مرة واحدة في جهاز المشترك ويفتح كل المميزات للمدة المختارة.</p>
+  <p class="hint">أرسل الكود للمشترك بعد التأكد من وصل الدفع. الكود يُفعل مرة واحدة في جهاز المشترك ويفتح كل المميزات للمدة المختارة. كل كود تولده يتسجل تلقائيا في السجل تحت.</p>
 </div>
 <div class="panel">
-  <b>الأكواد المولدة في هذه الجلسة:</b>
-  <ol id="log"></ol>
+  <h2>سجل المشتركين</h2>
+  <div class="stat"><span>عدد الأكواد: <b id="cnt">0</b></span><span>المجموع المحصل: <b id="sum">0 دج</b></span></div>
+  <div id="subs"></div>
+  <p class="empty" id="noSubs">لا يوجد أكواد بعد.</p>
+  <p class="hint">البيانات محفوظة في هذا المتصفح فقط. انسخ نسخة احتياطية كل فترة، واستوردها على أي جهاز آخر.</p>
+</div>
+<div class="panel">
+  <h2>نسخة احتياطية</h2>
+  <button id="exp">تصدير (تنزيل ملف)</button>
+  <button id="imp">استيراد ملف</button>
+  <input type="file" id="impf" accept=".json,application/json" style="display:none">
 </div>
 </div>
 <script>
@@ -68,12 +85,47 @@ const A="23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 function rafHash(s){let h=5381;for(let i=0;i<s.length;i++){h=((h*33)^A.indexOf(s[i]))>>>0;}return h>>>0;}
 function makeCode(y){let r="";for(let i=0;i<5;i++)r+=A[Math.floor(Math.random()*32)];const b=y+r;return "RAF-"+b+A[rafHash(b)%32];}
 function checkCode(c){const m=c.trim().toUpperCase().match(/^RAF-([1-9])([A-Z2-9]{6})$/);if(!m)return false;const b=m[1]+m[2];return A[rafHash(b.slice(0,6))%32]===b[6];}
-const out=document.getElementById("out"),log=document.getElementById("log"),dur=document.getElementById("dur");
+const out=document.getElementById("out"),dur=document.getElementById("dur");
+const KEY="raf_subs";
+let SUBS=[];
+try{SUBS=JSON.parse(localStorage.getItem(KEY)||"[]")||[];}catch(e){SUBS=[];}
+function saveSubs(){localStorage.setItem(KEY,JSON.stringify(SUBS));renderSubs();}
+function fmt(d){return new Date(d).toLocaleDateString("ar-DZ");}
+function durlab(y){return {1:"سنة",2:"سنتان",3:"3 سنوات",5:"5 سنوات"}[y]||y+" سنوات";}
+function renderSubs(){
+  const w=document.getElementById("subs");
+  document.getElementById("noSubs").style.display=SUBS.length?"none":"";
+  let sum=0;SUBS.forEach(s=>{const v=parseFloat(s.a);if(!isNaN(v))sum+=v;});
+  document.getElementById("cnt").textContent=SUBS.length;
+  document.getElementById("sum").textContent=sum.toLocaleString("ar-DZ")+" دج";
+  w.innerHTML=SUBS.map((s,i)=>'<div class="sub" data-i="'+i+'">'
+    +'<span class="cd">'+s.c+'</span>'
+    +'<input data-k="n" value="'+String(s.n||"").replace(/"/g,"&quot;")+'" placeholder="الاسم">'
+    +'<input data-k="p" value="'+String(s.p||"").replace(/"/g,"&quot;")+'" placeholder="الواتساب">'
+    +'<input data-k="a" value="'+String(s.a||"").replace(/"/g,"&quot;")+'" placeholder="المبلغ (دج)" inputmode="numeric">'
+    +'<button class="del" data-del="1">حذف</button>'
+    +'<span class="meta">'+durlab(s.d)+' • أضيف في '+fmt(s.dt)+' • ينتهي تقريبا في '+fmt(new Date(s.dt).getTime()+s.d*365*86400000)+'</span>'
+    +'</div>').join("");
+}
+document.getElementById("subs").addEventListener("input",e=>{
+  const row=e.target.closest(".sub");if(!row||!e.target.dataset.k)return;
+  SUBS[+row.dataset.i][e.target.dataset.k]=e.target.value;
+  const sum=SUBS.reduce((t,s)=>{const v=parseFloat(s.a);return t+(isNaN(v)?0:v);},0);
+  document.getElementById("sum").textContent=sum.toLocaleString("ar-DZ")+" دج";
+  localStorage.setItem(KEY,JSON.stringify(SUBS));
+});
+document.getElementById("subs").addEventListener("click",e=>{
+  if(!e.target.dataset.del)return;
+  const row=e.target.closest(".sub");if(!row)return;
+  if(!confirm("تحذف هذا الكود من السجل؟"))return;
+  SUBS.splice(+row.dataset.i,1);saveSubs();
+});
 document.getElementById("gen").addEventListener("click",()=>{
   const c=makeCode(dur.value);
   if(!checkCode(c)){out.textContent="خطأ — حاول مجددا";return;}
   out.textContent=c;
-  const li=document.createElement("li");li.textContent=c+" ("+dur.selectedOptions[0].text+")";log.prepend(li);
+  SUBS.unshift({c:c,d:+dur.value,dt:new Date().toISOString(),n:"",p:"",a:""});
+  saveSubs();
 });
 document.getElementById("copy").addEventListener("click",()=>{
   const t=out.textContent;if(t==="—")return;
@@ -81,6 +133,17 @@ document.getElementById("copy").addEventListener("click",()=>{
     const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();alert("تم النسخ");
   });
 });
+document.getElementById("exp").addEventListener("click",()=>{
+  const b=new Blob([JSON.stringify(SUBS,null,1)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="raf-subscribers-"+new Date().toISOString().slice(0,10)+".json";a.click();
+});
+document.getElementById("imp").addEventListener("click",()=>document.getElementById("impf").click());
+document.getElementById("impf").addEventListener("change",async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{const j=JSON.parse(await f.text());if(!Array.isArray(j))throw 0;SUBS=j;saveSubs();alert("تم الاستيراد");}catch(x){alert("ملف غير صالح");}
+  e.target.value="";
+});
+renderSubs();
 </script>
 </body>
 </html>
