@@ -434,6 +434,7 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
       <div class="row"><div class="t1">الأذان المرفوع من جهازك للمنبه والصلاة</div><div class="t1" style="color:var(--emerald)">✔</div></div>
       <div class="row"><div class="t1">كل المميزات الجديدة القادمة</div><div class="t1" style="color:var(--emerald)">✔</div></div>
       <div class="row" style="border-top:1px solid var(--line);padding-top:10px;margin-top:6px"><div class="t1" style="font-weight:800">السعر</div><div class="t1" style="font-weight:800;color:var(--emerald)">5 $ في السنة</div></div>
+      <div class="row"><div class="t1">أو 6 أشهر</div><div class="t1" style="font-weight:800;color:var(--emerald)">3 $</div></div>
       <p class="muted" style="font-size:.75rem;margin-top:6px">أو ما يعادلها بالدينار الجزائري — مبلغ رمزي يدعم استمرار التطبيق.</p>
       <div class="field" style="margin-top:10px"><label>الدفع اليدوي</label>
       <p style="font-size:.85rem;line-height:1.9;margin:0 0 4px">CCP: 0012916526 clé 91</p>
@@ -550,8 +551,8 @@ if(!PREM_NOPREM&&!localStorage.getItem("raf_grand")&&!localStorage.getItem("raf_
 function isPrem(){if(PREM_NOPREM)return false;return localStorage.getItem("raf_grand")==="1"||Date.now()<+(localStorage.getItem("raf_premU")||0);}
 const PREM_A="23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 function rafHash(x){let h=5381;for(let i=0;i<x.length;i++){h=((h*33)^PREM_A.indexOf(x[i]))>>>0;}return h>>>0;}
-function rafCodeOk(c){c=(c||"").trim().toUpperCase();const m=c.match(/^RAF-([1-9])([A-Z2-9]{6})$/);if(!m)return false;const b=m[1]+m[2];return PREM_A[rafHash(b.slice(0,6))%32]===b[6];}
-function rafCodeYears(c){const m=(c||"").trim().toUpperCase().match(/^RAF-([1-9])/);return m?+m[1]:1;}
+function rafCodeOk(c){c=(c||"").trim().toUpperCase();const m=c.match(/^RAF-([1-9H])([A-Z2-9]{6})$/);if(!m)return false;const b=m[1]+m[2];return PREM_A[rafHash(b.slice(0,6))%32]===b[6];}
+function rafCodeYears(c){const m=(c||"").trim().toUpperCase().match(/^RAF-([1-9H])/);if(!m)return 1;return m[1]==="H"?0.5:+m[1];}
 function renderSub(){const el=$("subStatus");if(!el)return;const buy=$("subBuy");
  if(isPrem()){const g=localStorage.getItem("raf_grand")==="1",u=+(localStorage.getItem("raf_premU")||0);
   el.innerHTML=g?'<div class="t1" style="color:var(--emerald);font-weight:800">النسخة الكاملة مفتوحة لديك مجانا</div><p class="muted" style="font-size:.75rem;margin-top:6px">أنت من المستخدمين الأوائل، شكرا لدعمك.</p>'
@@ -1761,7 +1762,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v96";
+ window.RAF_CACHE="raf-v97";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){

@@ -41,6 +41,7 @@ button:active{opacity:.8}
   <h2>توليد كود تفعيل</h2>
   <label>مدة الاشتراك:</label>
   <select id="dur">
+    <option value="H">6 أشهر</option>
     <option value="1">سنة واحدة</option>
     <option value="2">سنتان</option>
     <option value="3">3 سنوات</option>
@@ -91,7 +92,7 @@ let SUBS=[];
 try{SUBS=JSON.parse(localStorage.getItem(KEY)||"[]")||[];}catch(e){SUBS=[];}
 function saveSubs(){localStorage.setItem(KEY,JSON.stringify(SUBS));renderSubs();}
 function fmt(d){return new Date(d).toLocaleDateString("ar-DZ");}
-function durlab(y){return {1:"سنة",2:"سنتان",3:"3 سنوات",5:"5 سنوات"}[y]||y+" سنوات";}
+function durlab(y){return {H:"6 أشهر",1:"سنة",2:"سنتان",3:"3 سنوات",5:"5 سنوات"}[y]||y+" سنوات";}
 function renderSubs(){
   const w=document.getElementById("subs");
   document.getElementById("noSubs").style.display=SUBS.length?"none":"";
@@ -104,7 +105,7 @@ function renderSubs(){
     +'<input data-k="p" value="'+String(s.p||"").replace(/"/g,"&quot;")+'" placeholder="الواتساب">'
     +'<input data-k="a" value="'+String(s.a||"").replace(/"/g,"&quot;")+'" placeholder="المبلغ (دج)" inputmode="numeric">'
     +'<button class="del" data-del="1">حذف</button>'
-    +'<span class="meta">'+durlab(s.d)+' • أضيف في '+fmt(s.dt)+' • ينتهي تقريبا في '+fmt(new Date(s.dt).getTime()+s.d*365*86400000)+'</span>'
+    +'<span class="meta">'+durlab(s.d)+' • أضيف في '+fmt(s.dt)+' • ينتهي تقريبا في '+fmt(new Date(s.dt).getTime()+(s.d==="H"?183:s.d*365)*86400000)+'</span>'
     +'</div>').join("");
 }
 document.getElementById("subs").addEventListener("input",e=>{
