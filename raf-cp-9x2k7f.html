@@ -94,6 +94,36 @@ button:active{opacity:.8}
   <p class="hint">يظهر في صفحة الاشتراك على هذا الجهاز فورا. لي يظهر لكل المستخدمين، قل لي في المحادثة وأنا أنشره مع التحديث.</p>
 </div>
 </div>
+<section class="panel">
+  <h2>قاعدة البيانات (Firebase)</h2>
+  <input id="fbEm" placeholder="البريد الإداري (Firebase Auth)" style="width:100%;direction:ltr;text-align:left">
+  <input id="fbPw" type="password" placeholder="كلمة السر" style="width:100%;direction:ltr;text-align:left;margin-top:6px">
+  <div style="margin-top:8px;display:flex;gap:8px"><button id="fbGo">دخول</button><button id="fbOut" style="display:none">خروج</button></div>
+  <p class="hint" id="fbState">—</p>
+  <p class="hint">الباسوورد يخزن على هذا الجهاز فقط في متصفحك. إنشاء الحساب يتم في Firebase → Authentication → Email/Password.</p>
+</section>
+<section class="panel">
+  <h2>بلاغات المستخدمين</h2>
+  <button id="fbLoadRep">تحديث البلاغات</button>
+  <div id="reps" style="margin-top:10px"></div>
+</section>
+<section class="panel">
+  <h2>اقتراحات المستخدمين</h2>
+  <button id="fbLoadSug">تحديث الاقتراحات</button>
+  <div id="sugs" style="margin-top:10px"></div>
+</section>
+<section class="panel">
+  <h2>محتوى «من نحن»</h2>
+  <input id="cfName" placeholder="اسم المؤسس" style="width:100%;margin-top:6px">
+  <input id="cfRole" placeholder="الصفة" style="width:100%;margin-top:6px">
+  <textarea id="cfBio" rows="3" placeholder="نبذة قصيرة" style="width:100%;margin-top:6px"></textarea>
+  <input id="cfEmail" placeholder="البريد (تواصل معنا)" style="width:100%;direction:ltr;text-align:left;margin-top:6px">
+  <input id="cfWa" placeholder="واتساب دولي: 213673859426" style="width:100%;direction:ltr;text-align:left;margin-top:6px">
+  <textarea id="cfSrc" rows="5" placeholder="المصادر: سطر لكل مصدر" style="width:100%;margin-top:6px"></textarea>
+  <button id="cfSave" style="margin-top:8px">حفظ المحتوى</button>
+  <p class="hint" id="cfState">—</p>
+</section>
+</div>
 <script>
 const PWHASH="14059b50c51bbf27c54c4a1d13ca7b05bc7724c2028472297581b039106696c4";
 async function sha256hex(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
@@ -198,6 +228,90 @@ document.getElementById("pwSave").addEventListener("click",async()=>{const a=doc
 document.getElementById("pwCopy").addEventListener("click",()=>{const el=document.getElementById("pwHash");if(!el.value){document.getElementById("pwState").textContent="لا يوجد سطر لنسخه بعد";return;}el.select();try{document.execCommand("copy");}catch(e){}if(navigator.clipboard)navigator.clipboard.writeText(el.value).catch(()=>{});document.getElementById("pwState").textContent="تم النسخ — أرسله لي في المحادثة باش نعممه.";});
 document.getElementById("emSave").addEventListener("click",()=>{const v=document.getElementById("emIn").value.trim();if(!v||v.indexOf("@")<1||v.indexOf(".")<0){document.getElementById("emState").textContent="إيمايل غير صحيح";return;}localStorage.setItem("raf_pay_email",v);stShow();});
 stShow();
+</script><script>
+const FBK="AIzaSyAlsSMMYfm2uS3ctE5APzbrDzDuX6csNyY";
+const FBP="https://firestore.googleapis.com/v1/projects/rijalalfajr-bc225/databases/(default)/documents";
+function ls(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
+function lsS(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
+function fv(f,k){const v=f&&f[k];if(!v)return "";if(v.stringValue!==undefined)return v.stringValue;if(v.integerValue!==undefined)return v.integerValue;if(v.doubleValue!==undefined)return v.doubleValue;if(v.booleanValue!==undefined)return v.booleanValue;return "";}
+function esc(t){return String(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+async function fbAuth(){
+ let t=ls("raf_fb_tok"),x=+(ls("raf_fb_exp")||0);
+ if(t&&Date.now()<x-60000)return t;
+ if(ls("raf_fb_ref")){try{const r=await fetch("https://securetoken.googleapis.com/v1/token?key="+FBK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({grant_type:"refresh_token",refresh_token:ls("raf_fb_ref")})});if(r.ok){const j=await r.json();lsS("raf_fb_tok",j.id_token);lsS("raf_fb_ref",j.refresh_token);lsS("raf_fb_exp",String(Date.now()+(parseInt(j.expires_in)||3600)*1000));return j.id_token;}}catch(e){}}
+ const em=ls("raf_fb_em"),pw=ls("raf_fb_pw");
+ if(em&&pw){try{const r=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+FBK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,password:pw,returnSecureToken:true})});if(r.ok){const j=await r.json();lsS("raf_fb_tok",j.idToken);lsS("raf_fb_ref",j.refreshToken);lsS("raf_fb_exp",String(Date.now()+(parseInt(j.expiresIn)||3600)*1000));return j.idToken;}}catch(e){}}
+ return null;
+}
+async function fbLogin(){
+ const em=document.getElementById("fbEm").value.trim(),pw=document.getElementById("fbPw").value,st=document.getElementById("fbState");
+ if(!em||!pw){st.textContent="اكتب البريد وكلمة السر";return;}
+ const r=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+FBK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,password:pw,returnSecureToken:true})});
+ if(!r.ok){st.textContent="فشل الدخول: تأكد من الحساب في Firebase → Authentication";return;}
+ const j=await r.json();
+ lsS("raf_fb_em",em);lsS("raf_fb_pw",pw);lsS("raf_fb_tok",j.idToken);lsS("raf_fb_ref",j.refreshToken);lsS("raf_fb_exp",String(Date.now()+(parseInt(j.expiresIn)||3600)*1000));
+ st.textContent="دخلت ✔ "+em;
+ fbOutBtn();loadCol("raf_reports",document.getElementById("reps"));loadCol("raf_suggestions",document.getElementById("sugs"));cfgFill();
+}
+function fbOut(){["raf_fb_tok","raf_fb_ref","raf_fb_exp","raf_fb_em","raf_fb_pw"].forEach(k=>lsS(k,null));document.getElementById("fbState").textContent="خرجت";fbOutBtn();}
+function fbOutBtn(){document.getElementById("fbOut").style.display=ls("raf_fb_tok")?"":"none";}
+const STS=["جديد","قيد المراجعة","تم الحل"];
+async function loadCol(col,box){
+ const t=await fbAuth();
+ if(!t){box.innerHTML='<span class="empty">سجل دخول في القسم أعلاه أولا</span>';return;}
+ box.innerHTML='<span class="empty">جاري التحميل…</span>';
+ const r=await fetch(FBP+"/"+col+"?pageSize=50&orderBy=ts%20desc",{headers:{Authorization:"Bearer "+t}});
+ if(!r.ok){box.innerHTML='<span class="empty">تعذر القراءة: تحقق من قواعد Firestore</span>';return;}
+ const j=await r.json();const docs=j.documents||[];
+ if(!docs.length){box.innerHTML='<span class="empty">ما كاينش عنصر — كل شيء واضح</span>';return;}
+ box.innerHTML=docs.map(d=>{
+  const id=d.name.split("/").pop();const f=d.fields||{};
+  const ts=+(fv(f,"ts")||0);const dt=ts?new Date(ts).toLocaleString("ar-DZ"):"";
+  const cur=fv(f,"status")||"جديد";
+  return '<div class="sub" style="flex-direction:column;align-items:stretch">'
+   +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><b>'+esc(fv(f,"kind")||"اقتراح")+'</b><span class="meta" style="flex-basis:auto">'+esc(dt)+'</span><button class="del" data-rdel="'+col+'|'+id+'">حذف</button></div>'
+   +'<div style="font-size:.85rem;white-space:pre-wrap;margin:6px 0">'+esc(fv(f,"text"))+'</div>'
+   +'<div class="meta">الاسم: '+esc(fv(f,"name")||"—")+' · تواصل: '+esc(fv(f,"contact")||"—")+'</div>'
+   +'<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+STS.map(s=>'<button data-rst="'+col+'|'+id+'|'+s+'" style="'+(s===cur?"background:#ffd166;color:#1c1408":"")+'">'+s+'</button>').join("")+'</div>'
+  +'</div>';
+ }).join("");
+}
+document.addEventListener("click",async e=>{
+ const st=e.target.closest("[data-rst]");
+ if(st){const p=st.dataset.rst.split("|");const t=await fbAuth();if(!t)return;
+  const r=await fetch(FBP+"/"+p[0]+"/"+p[1]+"?key="+FBK+"&updateMask.fieldPaths=status",{method:"PATCH",headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify({fields:{status:{stringValue:p[2]}}})});
+  if(r.ok)loadCol(p[0],document.getElementById(p[0]==="raf_reports"?"reps":"sugs"));return;}
+ const dl=e.target.closest("[data-rdel]");
+ if(dl){const p=dl.dataset.rdel.split("|");const t=await fbAuth();if(!t)return;
+  await fetch(FBP+"/"+p[0]+"/"+p[1]+"?key="+FBK,{method:"DELETE",headers:{Authorization:"Bearer "+t}});
+  loadCol(p[0],document.getElementById(p[0]==="raf_reports"?"reps":"sugs"));}
+});
+async function cfgFill(){
+ const t=await fbAuth();if(!t)return;
+ const r=await fetch(FBP+"/raf_config/app?key="+FBK,{headers:{Authorization:"Bearer "+t}});
+ if(!r.ok)return;const j=await r.json();const f=j.fields||{};
+ document.getElementById("cfName").value=fv(f,"founder");
+ document.getElementById("cfRole").value=fv(f,"role");
+ document.getElementById("cfBio").value=fv(f,"bio");
+ document.getElementById("cfEmail").value=fv(f,"email");
+ document.getElementById("cfWa").value=fv(f,"wa");
+ if(f.sources&&f.sources.arrayValue){document.getElementById("cfSrc").value=(f.sources.arrayValue.values||[]).map(x=>x.stringValue||"").join("\n");}
+}
+document.getElementById("cfSave").addEventListener("click",async()=>{
+ const t=await fbAuth();
+ if(!t){document.getElementById("cfState").textContent="سجل دخول أولا";return;}
+ const src=document.getElementById("cfSrc").value.split("\n").map(x=>x.trim()).filter(Boolean);
+ const body={fields:{founder:{stringValue:document.getElementById("cfName").value.trim()},role:{stringValue:document.getElementById("cfRole").value.trim()},bio:{stringValue:document.getElementById("cfBio").value.trim()},email:{stringValue:document.getElementById("cfEmail").value.trim()},wa:{stringValue:document.getElementById("cfWa").value.trim()},sources:{arrayValue:{values:src.map(x=>({stringValue:x}))}}}};
+ const r=await fetch(FBP+"/raf_config/app?key="+FBK,{method:"PATCH",headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify(body)});
+ document.getElementById("cfState").textContent=r.ok?"حفظت ✔ يظهر في التطبيق عند إعادة فتحه":"تعذر الحفظ: تحقق من القواعد والدخول";
+ if(r.ok)cfgFill();
+});
+document.getElementById("fbGo").addEventListener("click",fbLogin);
+document.getElementById("fbOut").addEventListener("click",fbOut);
+document.getElementById("fbLoadRep").addEventListener("click",()=>loadCol("raf_reports",document.getElementById("reps")));
+document.getElementById("fbLoadSug").addEventListener("click",()=>loadCol("raf_suggestions",document.getElementById("sugs")));
+fbOutBtn();
 </script>
+
 </body>
 </html>

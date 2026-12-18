@@ -158,6 +158,14 @@ html[data-theme="dark"] .sheet h3{color:var(--gold2)}
 .moregrid button{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px 6px;font-weight:800;font-size:.82rem;display:flex;flex-direction:column;gap:8px;align-items:center}
 .moregrid svg{width:26px;height:26px;stroke:var(--emerald)}
 html[data-theme="dark"] .moregrid svg{stroke:var(--gold2)}
+.avatar{width:92px;height:92px;border-radius:50%;object-fit:cover;border:2px solid var(--gold2);background:#fff;display:block}
+.aboutHero{display:flex;gap:14px;align-items:center;margin-top:6px}
+.abtP{font-size:.82rem;line-height:1.9;margin:7px 0;color:var(--txt)}
+.abtList{font-size:.82rem;line-height:1.9;margin:7px 0;padding-inline-start:20px;color:var(--txt)}
+.waBtn{display:flex;justify-content:center;gap:8px;align-items:center;margin-top:10px;background:#128c4b;border-color:#0e6f3b;color:#fff;font-weight:800}
+html[data-theme="dark"] .waBtn{background:#128c4b;border-color:#0e6f3b;color:#fff}
+.noteOk{color:#3ddc84;font-weight:800;font-size:.78rem}
+.noteEr{color:#ff8a8a;font-weight:800;font-size:.78rem}
 /* tasbih */
 .tasbih-circle{width:170px;height:170px;border-radius:50%;margin:12px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
   background:radial-gradient(circle at 35% 30%, var(--emerald3), var(--emerald));color:#fff;font-size:1.4rem;font-weight:900;box-shadow:var(--shadow);border:3px solid var(--gold);user-select:none}
@@ -487,6 +495,9 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
       <div class="moregrid">
         <button data-go="ai"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 01-8.5 8.5c-1.6 0-3.1-.4-4.4-1.2L3 20l1.2-5.1A8.5 8.5 0 1121 11.5z"/></svg>المساعد الديني</button>
 
+        <button data-go="about"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 10h8M8 14h5"/></svg>من نحن</button>
+        <button data-go="support"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 014 2c0 1.6-1.6 2-2.6 3M12 17h.01"/></svg>الدعم</button>
+
         <button data-tool="world"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>الساعة العالمية</button>
         <button data-tool="stopwatch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg>ساعة الإيقاف</button>
         <button data-tool="timer"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>المؤقت</button>
@@ -497,6 +508,31 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
         <button data-go="zakat"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3v18M5 21h14"/><path d="M6 7l-3 6a3 3 0 006 0zM18 7l-3 6a3 3 0 006 0z"/><path d="M6 7h12"/></svg>حاسبة الزكاة</button><button data-tool="salatTrack"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>متتبع الصلوات</button>
         <button data-tool="tilawa"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg>تعلم الترتيل</button><button data-tool="mushaf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 6.5C10.5 5 8 4.5 5 4.5v13c3 0 5.5.5 7 2 1.5-1.5 4-2 7-2v-13c-3 0-5.5.5-7 2z"/><path d="M12 6.5v13"/></svg>المصحف بتقليب الصفحات</button><button data-tool="mushaf_tr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>المصحف المترجم</button><button data-go="qibla"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l2.4 6.6L12 12.4 9.6 13.6z" fill="currentColor" stroke="none"/></svg><span>القبلة</span></button><button data-go="sub"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span>الاشتراك</span></button><button data-tool="installApp"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>تحميل التطبيق</button><button data-tool="settings"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 00-2-1.2L14.2 3h-4L10 5.7a7 7 0 00-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 005.5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 002 1.2l.2 2.7h4l.2-2.7a7 7 0 002-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg>الإعدادات</button>
       </div>
+    </div>
+  </section>
+  <section class="screen" id="screen-about">
+    <div class="card">
+      <h2 class="sec">من نحن</h2>
+      <div class="chips" id="abtTabs" style="margin-top:6px">
+        <button class="chip" data-abt="intro">نبذة</button>
+        <button class="chip" data-abt="founder">المؤسس</button>
+        <button class="chip" data-abt="sources">مصادرنا</button>
+        <button class="chip" data-abt="privacy">الخصوصية</button>
+        <button class="chip" data-abt="terms">الشروط</button>
+        <button class="chip" data-abt="disclaimer">إخلاء المسؤولية</button>
+      </div>
+      <div id="abtBody" style="margin-top:10px"></div>
+    </div>
+  </section>
+  <section class="screen" id="screen-support">
+    <div class="card">
+      <h2 class="sec">الدعم والمساعدة</h2>
+      <div class="chips" id="supTabs" style="margin-top:6px">
+        <button class="chip" data-sup="contact">تواصل معنا</button>
+        <button class="chip" data-sup="report">الإبلاغ عن خطأ</button>
+        <button class="chip" data-sup="suggest">اقتراح</button>
+      </div>
+      <div id="supBody" style="margin-top:10px"></div>
     </div>
   </section>
   <section class="screen" id="screen-ai">
@@ -1793,7 +1829,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v103";
+ window.RAF_CACHE="raf-v104";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
@@ -1866,6 +1902,89 @@ document.querySelectorAll("#aiChips .chip").forEach(c=>c.addEventListener("click
 new MutationObserver(refresh).observe(scr,{attributes:true,attributeFilter:["class","style"]});
 addM("a","مرحبا بك! اسألني في أي مسألة شرعية، وسأجيب بتوازن بين المذاهب الأربعة مع الدليل من القرآن والسنة.");
 refresh();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var FBKEY="AIzaSyAlsSMMYfm2uS3ctE5APzbrDzDuX6csNyY";
+var FBP="https://firestore.googleapis.com/v1/projects/rijalalfajr-bc225/databases/(default)/documents";
+function q(id){return document.getElementById(id);}
+function esc(t){return String(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function toFs(o){var f={},k,v;for(k in o){v=o[k];if(typeof v==="number")f[k]={integerValue:String(v)};else if(typeof v==="boolean")f[k]={booleanValue:v};else f[k]={stringValue:String(v)};}return f;}
+function fbAdd(col,o){return fetch(FBP+"/"+col+"?key="+FBKEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:toFs(o)})}).then(function(r){if(!r.ok)throw new Error("fs");return r.json();});}
+var CFG={name:"مناد العربي",role:"صاحب وكالة متخصصة في الخدمات الرقمية",bio:"مطوّر تطبيقات مهتم بالتقنية في خدمة الدين والمسلم.",wa:"213673859426",email:(window.RAF_PAY_EMAIL||"menadlarbi10@gmail.com"),sources:["القرآن الكريم: تلاوات برواية ورش وحفص من مكتبات صوتية مخصصة للمصاحف","مواقيت الصلاة: حساب فلكي معتمد على إحداثيات مدينتك مع احتمال فارق دقائق","الأذكار والأدعية: نصوص مأخوذة من كتب الأذكار المأثورة","الإذاعات: إذاعة إنشاد وإذاعة أمجاد عبر منصة Zeno FM","البث المباشر من الحرمين: عبر منصة يوتيوب","المساعد الديني: نموذج ذكاء اصطناعي (Gemini) بنظام يجاوب بتوازن بين المذاهب مع الدليل"]};
+fetch(FBP+"/raf_config/app?key="+FBKEY).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+ var f=d.fields||{};function sv(k,dv){return (f[k]&&f[k].stringValue)?f[k].stringValue:dv;}
+ CFG.name=sv("founder",CFG.name);CFG.role=sv("role",CFG.role);CFG.bio=sv("bio",CFG.bio);CFG.wa=sv("wa",CFG.wa);CFG.email=sv("email",CFG.email);
+ if(f.sources&&f.sources.arrayValue&&f.sources.arrayValue.values){var a=f.sources.arrayValue.values.map(function(x){return x.stringValue||"";}).filter(Boolean);if(a.length)CFG.sources=a;}
+ if(["intro","founder","sources"].indexOf(abtMode)>=0)renderAbt();if(supMode==="contact")renderSup();
+}).catch(function(){});
+var abtMode="intro",supMode="contact";
+function h(tag,cls,txt){return "<"+tag+(cls?' class="'+cls+'"':"")+">"+txt+"</"+tag+">";}
+function paint(tabsId,attr,val){var w=q(tabsId);if(!w)return;Array.prototype.forEach.call(w.querySelectorAll(".chip"),function(c){c.classList.toggle("on",c.getAttribute("data-"+attr)===val);});}
+var SECS=null;
+function buildSecs(){
+ SECS={
+ intro:[h("h3","sec","نبذة عن التطبيق"),
+  h("p","abtP","رجال الفجر تطبيق إسلامي جزائري يجمع في مكان واحد: مواقيت الصلاة، المنبه مع الأذان، الأذكار، القرآن الكريم بالحفص والورش، الإذاعات الإسلامية، والبث المباشر من الحرمين الشريفين، إضافة إلى حاسبة الزكاة ومتتبع الصلوات والمساعد الديني."),
+  h("p","abtP","هدفه تسهيل الالتزام اليومي بالصلاة والذكر على مسلم بسيط، بواجهة عربية بسيطة وخفيفة تعمل حتى بلا إنترنت في أهم مميزاته."),
+  h("p","abtP","فكرة التطبيق ومطوّرته: "+CFG.name+"، "+CFG.role+". التطبيق مجاني في أساسه، والمميزات الإضافية للاشتراك المدفوع لخدمة مصاريف التشغيل والتطوير.")],
+ founder:'<div class="aboutHero"><img class="avatar" src="founder.jpg?v=1" alt="صورة المؤسس"><div><h3 class="sec">'+esc(CFG.name)+'</h3><p class="abtP" style="margin:2px 0 0">'+esc(CFG.role)+'</p></div></div>'+
+  h("p","abtP",esc(CFG.bio))+
+  h("p","abtP","التطبيق من تطوير وكالته، وتتولى فريقه الصيانة والتحديثات والدعم."),
+ sources:h("h3","sec","مصادرنا العلمية")+h("ul","abtList",CFG.sources.map(function(x){return h("li","",esc(x));}).join(""))+
+  h("p","abtP","نلتزم بعدم نسبة أي مصدر أو كتاب لم يُدمج فعليا في التطبيق."),
+ privacy:[h("h3","sec","سياسة الخصوصية"),
+  h("p","abtP","التطبيق لا يطلب إنشاء حساب، ولا بريدا إلكترونيا، ولا كلمة سر، ولا يجمع بيانات تعريف عنك."),
+  h("p","abtP","إعداداتك ومنبهاتك وسجل حفظك وقراءتك تُخزن على هاتفك وحده ولا تغادر جهازك."),
+  h("p","abtP","عند الإبلاغ عن خطأ أو إرسال اقتراح تُرسل لنا ما تكتبه فقط (الاسم ووسيلة التواصل اختيارية) ويُستعمل لغرض المعالجة والتحسين حصرا ولا يُشارك مع أي طرف ثالث."),
+  h("p","abtP","عند استعمال المساعد الديني يُرسل سؤالك لخدمة ذكاء اصطناعي للإجابة، دون اسمك أو أي بيانات تعرف عنك."),
+  h("p","abtP","المدفوعات يدوية عبر التحويل، وصورة الوصل تُرسل للبريد المخصص للمعالجة فقط.")],
+ terms:[h("h3","sec","شروط الاستخدام"),
+  h("p","abtP","التطبيق للاستخدام الشخصي الشرعي، ولا يجوز إعادة بيعه أو نسخ محتواه لمنتج آخر."),
+  h("p","abtP","مواقيت الصلاة والقبلة حسابات فلكية تقديرية قد تختلف دقائق عن واقع مدينتك، ويمكن تعديلها من الإعدادات."),
+  h("p","abtP","الاشتراك يدوي: تحويل ثم كود تفعيل من المطور، ولا يوجد تجديد تلقائي ولا حفظ لبيانات بطاقتك."),
+  h("p","abtP","المميزات المدفوعة تُفعّل بالكود على نفس الجهاز، والكود للاستعمال الشخصي حصرا."),
+  h("p","abtP","قد نحدّث التطبيق ونغيّر أو نضيف مميزات، ونوقف خدمة تسبب ضررا أو إساءة.")],
+ disclaimer:[h("h3","sec","إخلاء المسؤولية الشرعية"),
+  h("p","abtP","التطبيق وسيلة مساعدة وليس مرجعا شرعيا رسميا ولا بديلا عن الفتوى."),
+  h("p","abtP","في المسائل الشخصية والمهمة، ارجع لعلماء بلدك وأهل العلم المعتمدين."),
+  h("p","abtP","إجابات المساعد الديني توضيحية عامة بمنهج متوازن بين المذاهب مع الدليل، وهي لا تغني عن سؤال أهل العلم."),
+  h("p","abtP","مواقيت الصلاة والأذان حسابية؛ إذا شكيت فاعتمد على مسجد حيّك.")]
+ };
+}
+function renderAbt(){var b=q("abtBody");if(!b)return;if(!SECS)buildSecs();paint("abtTabs","abt",abtMode);b.innerHTML=SECS[abtMode]||"";}
+function renderSup(){var b=q("supBody");if(!b)return;paint("supTabs","sup",supMode);var out="";
+ if(supMode==="contact"){out=h("p","abtP","لأي استفسار عن التطبيق أو الاشتراك، راسلنا مباشرة وسنرد في أسرع وقت:")
+  +'<a class="btn waBtn" href="https://wa.me/'+esc(CFG.wa)+'" target="_blank" rel="noopener">واتساب: 0673 85 94 26</a>'
+  +'<a class="btn" style="display:flex;justify-content:center;margin-top:8px" href="mailto:'+esc(CFG.email)+'">'+esc(CFG.email)+'</a>';}
+ else if(supMode==="report"){out=h("p","abtP","ساعدنا نصلح الخطأ: صف لنا وين شفتيه.")
+  +'<div class="field"><label>الاسم (اختياري)</label><input id="rpName" maxlength="40" autocomplete="off"></div>'
+  +'<div class="field"><label>وسيلة تواصل (اختياري)</label><input id="rpContact" maxlength="60" autocomplete="off"></div>'
+  +'<div class="field"><label>أين الخطأ؟</label><select id="rpKind"><option>مواقيت الصلاة</option><option>التنبيهات والأذان</option><option>القرآن</option><option>الإذاعات والبث</option><option>أخرى</option></select></div>'
+  +'<div class="field"><label>اشرح الخطأ</label><textarea id="rpText" rows="4" maxlength="600"></textarea></div>'
+  +'<button class="btn" id="rpSend" style="width:100%;margin-top:10px">إرسال البلاغ</button><p class="muted" id="rpState" style="font-size:.72rem;margin-top:6px"></p>';}
+ else{out=h("p","abtP","اقتراحك يوصلنا مباشرة ونقرأه بعين القبول.")
+  +'<div class="field"><label>الاسم (اختياري)</label><input id="sugName" maxlength="40" autocomplete="off"></div>'
+  +'<div class="field"><label>وسيلة تواصل (اختياري)</label><input id="sugContact" maxlength="60" autocomplete="off"></div>'
+  +'<div class="field"><label>اقتراحك</label><textarea id="sugText" rows="4" maxlength="600"></textarea></div>'
+  +'<button class="btn" id="sugSend" style="width:100%;margin-top:10px">إرسال الاقتراح</button><p class="muted" id="sugState" style="font-size:.72rem;margin-top:6px"></p>';}
+ b.innerHTML=out;}
+function send(col,ids,stateId,okMsg){
+ var t=q(ids.text).value.trim();if(t.length<5){q(stateId).textContent="اكتب التفصيل أولا";q(stateId).className="muted";return;}
+ var btn=q(ids.send);btn.disabled=true;q(stateId).textContent="جاري الإرسال…";q(stateId).className="muted";
+ fbAdd(col,{name:q(ids.name).value.trim(),contact:q(ids.contact).value.trim(),text:t,status:"جديد",ts:Date.now(),app:"raf"}).then(function(){
+  q(ids.text).value="";q(stateId).textContent=okMsg;q(stateId).className="noteOk";btn.disabled=false;
+ }).catch(function(){btn.disabled=false;q(stateId).textContent="تعذر الإرسال، تأكد من الاتصال أو راسلنا عبر واتساب.";q(stateId).className="noteEr";});
+}
+document.addEventListener("click",function(e){
+ var a=e.target.closest("[data-abt]");if(a){abtMode=a.dataset.abt;renderAbt();return;}
+ var s=e.target.closest("[data-sup]");if(s){supMode=s.dataset.sup;renderSup();return;}
+ if(e.target.closest("#rpSend")){send("raf_reports",{name:"rpName",contact:"rpContact",text:"rpText",send:"rpSend"},"rpState","توصلنا بالبلاغ، شكرا جزيلا. سنصلحه بإذن الله.");return;}
+ if(e.target.closest("#sugSend")){send("raf_suggestions",{name:"sugName",contact:"sugContact",text:"sugText",send:"sugSend"},"sugState","وصل اقتراحك، شكرا على مشاركتك.");return;}
+});
+buildSecs();renderAbt();renderSup();
 })();
 </script>
 </body>
