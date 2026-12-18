@@ -411,7 +411,8 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
     <section class="screen" id="screen-live">
     <div class="card lvScr">
       <h2 class="sec">البث المباشر</h2>
-      <div class="lvTabs">
+      <div id="lvLock" style="display:none;text-align:center;padding:30px 12px"><div style="font-size:2.6rem">🔒</div><p class="t1" style="font-weight:800;margin-top:8px">البث المباشر للمشتركين</p><p class="muted" style="font-size:.78rem;margin-top:4px">بث الحرمين وراديو إنشاد وأمجاد متاحة في الاشتراك السنوي الرمزي.</p><button class="btn" data-go="sub" style="margin-top:14px">الاشتراك الآن</button></div>
+      <div class="lvTabs" id="lvTabs">
         <button id="lvTabMk" class="lvTab lvOn">مكة المكرمة</button>
         <button id="lvTabMd" class="lvTab">المدينة المنورة</button>
         <button id="lvTabNs" class="lvTab">إنشاد</button>
@@ -423,6 +424,27 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
       <p class="muted" id="lvOpenP2" style="font-size:.72rem;text-align:center;margin-top:2px"><a id="lvOpen" href="#" target="_blank" rel="noopener">فتح البث في يوتيوب</a></p>
     </div>
   </section>
+  <section class="screen" id="screen-sub">
+  <div class="card">
+    <h2 class="sec">اشتراك رجال الفجر</h2>
+    <div id="subStatus" style="padding:8px 0"></div>
+    <div id="subBuy">
+      <div class="row"><div class="t1">البث المباشر للحرمين (مكة والمدينة)</div><div class="t1" style="color:var(--emerald)">✔</div></div>
+      <div class="row"><div class="t1">راديو إنشاد وراديو أمجاد على مدار الساعة</div><div class="t1" style="color:var(--emerald)">✔</div></div>
+      <div class="row"><div class="t1">الأذان المرفوع من جهازك للمنبه والصلاة</div><div class="t1" style="color:var(--emerald)">✔</div></div>
+      <div class="row"><div class="t1">كل المميزات الجديدة القادمة</div><div class="t1" style="color:var(--emerald)">✔</div></div>
+      <div class="row" style="border-top:1px solid var(--line);padding-top:10px;margin-top:6px"><div class="t1" style="font-weight:800">السعر</div><div class="t1" style="font-weight:800;color:var(--emerald)">5 $ في السنة</div></div>
+      <p class="muted" style="font-size:.75rem;margin-top:6px">أو ما يعادلها بالدينار الجزائري — مبلغ رمزي يدعم استمرار التطبيق.</p>
+      <div class="field" style="margin-top:10px"><label>الدفع اليدوي</label>
+      <p style="font-size:.85rem;line-height:1.9">CCP: 0012916526 clé 91<br>BaridiMob: 00799999001291652691<br>اسم الحساب: Menad Larbi</p></div>
+      <p class="muted" style="font-size:.75rem">بعد الدفع أرسل صورة الوصل إلى <a href="mailto:menadlarbi10@gmail.com" style="color:var(--emerald)">menadlarbi10@gmail.com</a> وستصلك رسالة بكود التفعيل.</p>
+      <p class="muted" style="font-size:.72rem;margin-top:4px">الدفع الإلكتروني بالبطاقات (Edahabia وCIB) والبوابات الخارجية قريبا.</p>
+      <div class="field" style="margin-top:10px"><label>كود التفعيل</label><input id="subCode" autocomplete="off" placeholder="RAF-XXXXXXX" style="width:100%;direction:ltr;text-align:center;letter-spacing:2px;text-transform:uppercase"></div>
+      <button class="btn" id="subBtn" style="width:100%">تفعيل</button>
+    </div>
+    <p class="muted" style="font-size:.72rem;margin-top:10px">المستخدمون الأوائل (قبل 1 مارس 2027) فتحنا لهم كل المميزات مجانا للأبد.</p>
+  </div>
+</section>
   <section class="screen" id="screen-qibla">
     <div class="card qbScr">
       <h2 class="sec">اتجاه القبلة</h2>
@@ -458,7 +480,7 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
         <button data-tool="hifz"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2a3 3 0 00-3 3v6a3 3 0 006 0V5a3 3 0 00-3-3z"/><path d="M19 10v1a7 7 0 01-14 0v-1M12 18v4"/></svg>حفظ القرآن</button><button data-tool="quran"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg>القرآن</button>
         <button data-tool="library"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 4h6v16H4zM14 4h6v16h-6z"/><path d="M7 8h.01M17 8h.01"/></svg>المكتبة</button><button data-tool="books"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V2H6.5A2.5 2.5 0 004 4.5v15z"/><path d="M20 17v5H6.5a2.5 2.5 0 01-2.5-2.5"/></svg>كتبي</button>
         <button data-go="zakat"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3v18M5 21h14"/><path d="M6 7l-3 6a3 3 0 006 0zM18 7l-3 6a3 3 0 006 0z"/><path d="M6 7h12"/></svg>حاسبة الزكاة</button><button data-tool="salatTrack"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>متتبع الصلوات</button>
-        <button data-tool="tilawa"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg>تعلم الترتيل</button><button data-tool="mushaf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 6.5C10.5 5 8 4.5 5 4.5v13c3 0 5.5.5 7 2 1.5-1.5 4-2 7-2v-13c-3 0-5.5.5-7 2z"/><path d="M12 6.5v13"/></svg>المصحف بتقليب الصفحات</button><button data-tool="mushaf_tr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>المصحف المترجم</button><button data-go="qibla"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l2.4 6.6L12 12.4 9.6 13.6z" fill="currentColor" stroke="none"/></svg><span>القبلة</span></button><button data-tool="installApp"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>تحميل التطبيق</button><button data-tool="settings"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 00-2-1.2L14.2 3h-4L10 5.7a7 7 0 00-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 005.5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 002 1.2l.2 2.7h4l.2-2.7a7 7 0 002-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg>الإعدادات</button>
+        <button data-tool="tilawa"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg>تعلم الترتيل</button><button data-tool="mushaf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 6.5C10.5 5 8 4.5 5 4.5v13c3 0 5.5.5 7 2 1.5-1.5 4-2 7-2v-13c-3 0-5.5.5-7 2z"/><path d="M12 6.5v13"/></svg>المصحف بتقليب الصفحات</button><button data-tool="mushaf_tr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>المصحف المترجم</button><button data-go="qibla"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l2.4 6.6L12 12.4 9.6 13.6z" fill="currentColor" stroke="none"/></svg><span>القبلة</span></button><button data-go="sub"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span>الاشتراك</span></button><button data-tool="installApp"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>تحميل التطبيق</button><button data-tool="settings"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 00-2-1.2L14.2 3h-4L10 5.7a7 7 0 00-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 005.5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 002 1.2l.2 2.7h4l.2-2.7a7 7 0 002-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg>الإعدادات</button>
       </div>
     </div>
   </section>
@@ -518,6 +540,22 @@ const METHODS={
 const PR_NAMES={fajr:"الفجر",sunrise:"الشروق",dhuhr:"الظهر",asr:"العصر",maghrib:"المغرب",isha:"العشاء"};
 const DEF={wilaya:ALG,commune:0,cty:"DZ",wr:0,wc:0,method:"MWL",manual:null,theme:"light",color:"gold",font:"cairo",h12:false,clockStyle:"analog",vol:0.9,vibrate:true,adhanOn:true,adhanStyle:"full",adhanVoice:"built",notifyBefore:15,fajrAlarm:false,fajrTone:"adhan",fajrBeforeMin:20,fajrGradual:true,lang:"ar",zcur:"DZD",worldCities:[],eventAdjust:{},khatma:{},tasbihTotal:0,tasbihCount:0,tasbihDhikr:0,notify:false};
 let S=Object.assign({},DEF,JSON.parse(localStorage.getItem("raf_settings")||"{}"));
+/* ---------- SUBSCRIPTION (freemium) ---------- */
+const PREM_NOPREM=/[?&]noprem=1/.test(location.search);
+const PREM_CUTOFF=Date.UTC(2027,2,1);
+if(!PREM_NOPREM&&!localStorage.getItem("raf_grand")&&!localStorage.getItem("raf_premU")&&Date.now()<PREM_CUTOFF)localStorage.setItem("raf_grand","1");
+function isPrem(){if(PREM_NOPREM)return false;return localStorage.getItem("raf_grand")==="1"||Date.now()<+(localStorage.getItem("raf_premU")||0);}
+const PREM_A="23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+function rafHash(x){let h=5381;for(let i=0;i<x.length;i++){h=((h*33)^PREM_A.indexOf(x[i]))>>>0;}return h>>>0;}
+function rafCodeOk(c){c=(c||"").trim().toUpperCase();const m=c.match(/^RAF-([1-9])([A-Z2-9]{6})$/);if(!m)return false;const b=m[1]+m[2];return PREM_A[rafHash(b.slice(0,6))%32]===b[6];}
+function rafCodeYears(c){const m=(c||"").trim().toUpperCase().match(/^RAF-([1-9])/);return m?+m[1]:1;}
+function renderSub(){const el=$("subStatus");if(!el)return;const buy=$("subBuy");
+ if(isPrem()){const g=localStorage.getItem("raf_grand")==="1",u=+(localStorage.getItem("raf_premU")||0);
+  el.innerHTML=g?'<div class="t1" style="color:var(--emerald);font-weight:800">النسخة الكاملة مفتوحة لديك مجانا</div><p class="muted" style="font-size:.75rem;margin-top:6px">أنت من المستخدمين الأوائل، شكرا لدعمك.</p>'
+  :'<div class="t1" style="color:var(--emerald);font-weight:800">اشتراكك نشط</div><p class="muted" style="font-size:.75rem;margin-top:6px">ينتهي في '+new Date(u).toLocaleDateString("ar-DZ")+'</p>';
+  if(buy)buy.style.display="none";}
+ else{el.innerHTML='<div class="t1">أنت على النسخة المجانية</div><p class="muted" style="font-size:.75rem;margin-top:6px">البث المباشر والأذان المرفوع في الاشتراك السنوي الرمزي.</p>';if(buy)buy.style.display="";}}
+
 if(typeof S.wilaya!=="number"){S.wilaya=ALG;S.commune=0;delete S.city;}
 if(!S.cty||(S.cty!=="DZ"&&!CTYS[S.cty]))S.cty="DZ";
 function saveS(){localStorage.setItem("raf_settings",JSON.stringify(S));}
@@ -811,11 +849,17 @@ function go(name,fromBack){const cur=document.querySelector(".screen.active");co
  if(!fromBack&&curName&&curName!==name)goStack.push(curName);
  const bb=$("btnBack");if(bb)bb.style.display=(name==="home")?"none":"flex";
  if(!fromBack&&curName&&curName!==name)try{history.pushState({s:name},"")}catch(_){}
- window.scrollTo(0,0);const _li=$("lvIfr");if(_li&&name!=="live"&&_li.getAttribute("src")){_li.removeAttribute("src");}const _au=$("lvAudio");if(_au&&name!=="live"){if(!_au.paused)_au.pause();_au.removeAttribute("src");}if(name==="qibla")renderQibla();if(name==="live")renderLive();}
+ window.scrollTo(0,0);const _li=$("lvIfr");if(_li&&name!=="live"&&_li.getAttribute("src")){_li.removeAttribute("src");}const _au=$("lvAudio");if(_au&&name!=="live"){if(!_au.paused)_au.pause();_au.removeAttribute("src");}if(name==="qibla")renderQibla();if(name==="live")renderLive();if(name==="sub")renderSub();}
 function goBack(){const p=goStack.pop();go(p||"home",true);}
 $("btnBack").addEventListener("click",goBack);
 window.addEventListener("popstate",()=>{const so=$("sheetOverlay");if(so&&so.classList.contains("show")){closeSheet();return;}goBack();});
 document.querySelectorAll("#nav button,[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+(function(){const sb=$("subBtn"),sc=$("subCode");if(!sb||!sc)return;
+ const act=()=>{const v=sc.value||"";if(!rafCodeOk(v)){toast("الكود غير صحيح — تحقق منه وحاول مجددا");return;}
+  const y=rafCodeYears(v);const base=Math.max(Date.now(),+(localStorage.getItem("raf_premU")||0));
+  localStorage.setItem("raf_premU",String(base+y*365*86400000));sc.value="";toast("تم التفعيل — كل المميزات مفتوحة الآن");renderSub();};
+ sb.addEventListener("click",act);
+ sc.addEventListener("keydown",e=>{if(e.key==="Enter")act();});})();
 $("btnMore").addEventListener("click",()=>go("more"));
 function openSheet(html){$("sheetContent").innerHTML=html;$("sheetOverlay").classList.add("show");}
 $("sheetOverlay").addEventListener("click",e=>{if(e.target===$("sheetOverlay"))$("sheetOverlay").classList.remove("show");});
@@ -881,7 +925,10 @@ function renderLive(){const t=S.lvTab==="md"?"md":S.lvTab==="ns"?"ns":S.lvTab===
  const mk=$("lvTabMk"),md=$("lvTabMd"),ns=$("lvTabNs"),am=$("lvTabAm");if(!mk||!md||!ns||!am)return;
  mk.classList.toggle("lvOn",t==="mk");md.classList.toggle("lvOn",t==="md");ns.classList.toggle("lvOn",t==="ns");am.classList.toggle("lvOn",t==="am");
  const fw=$("lvIfrWrap"),aw=$("lvAudWrap"),f=$("lvIfr"),au=$("lvAudio"),op=$("lvOpenP2"),lb=$("lvAudLbl");
- const isRadio=(t==="ns"||t==="am");
+ const lk=$("lvLock"),tw=$("lvTabs"),p2=$("lvOpenP");
+ if(!isPrem()){if(lk)lk.style.display="";if(tw)tw.style.display="none";if(fw)fw.style.display="none";if(aw)aw.style.display="none";if(op)op.style.display="none";if(p2)p2.style.display="none";if(f&&f.getAttribute("src"))f.removeAttribute("src");if(au){if(!au.paused)au.pause();if(au.getAttribute("src"))au.removeAttribute("src");}return;}
+ if(lk)lk.style.display="none";if(tw)tw.style.display="";if(p2)p2.style.display="";
+const isRadio=(t==="ns"||t==="am");
  if(fw)fw.style.display=isRadio?"none":"";if(aw)aw.style.display=isRadio?"":"none";if(op)op.style.display=isRadio?"none":"";
  if(isRadio){if(lb)lb.textContent=RAD[t].lbl;
   if(au){const cur=au.getAttribute("src")||"";
@@ -933,8 +980,8 @@ const ADHAN_SOUNDS=[{id:"adhan1",name:"أذان ١",file:"audio/adhan-1.mp3"},{i
 const VERSE_SOUNDS=[{id:"kursi",name:"آية الكرسي",urls:["audio/quran-kursi.mp3"]},{id:"baqarah",name:"خواتيم سورة البقرة",urls:["audio/quran-baqarah1.mp3","audio/quran-baqarah2.mp3"]},{id:"fajr",name:"سورة الفجر (كاملة)",urls:["audio/quran-fajr.mp3"]}];
 function soundById(t,id){return t==="adv"?ADHAN_SOUNDS.find(x=>x.id===id):(t==="vrs"?VERSE_SOUNDS.find(x=>x.id===id):null);}
 function extraSoundOptions(){return '<optgroup label="أصوات الأذان">'+ADHAN_SOUNDS.map(a=>'<option value="adv:'+a.id+'">'+a.name+'</option>').join("")+'</optgroup><optgroup label="آيات قرآنية">'+VERSE_SOUNDS.map(v=>'<option value="vrs:'+v.id+'">'+v.name+'</option>').join("")+'</optgroup>';}
-function fajrToneOptions(){const opts=['<option value="adhan">الأذان (حسب إعدادات الأذان)</option>','<option value="built">نغمة مدمجة لطيفة</option>'];opts.push(extraSoundOptions());if(FILE_URLS["__adhan"])opts.push('<option value="__adhan">أذان مرفوع من جهازك</option>');Object.keys(FILE_URLS).filter(id=>id!=="__adhan").forEach(id=>{const f=NASHEEDS.find(x=>x.id===id);opts.push('<option value="'+id+'">'+(f?f.name:"ملف")+'</option>');});return opts.join("");}
-function fajrToneObj(){const v=S.fajrTone||"adhan";if(v==="built")return{type:"built"};if(v==="adhan")return{type:(S.adhanVoice==="file"&&FILE_URLS["__adhan"])?"file":"built",id:"__adhan",name:"الأذان"};if(v==="__adhan")return{type:"file",id:"__adhan",name:"أذان مرفوع من جهازك"};if(v.startsWith("adv:"))return{type:"adv",id:v.slice(4)};if(v.startsWith("vrs:"))return{type:"vrs",id:v.slice(4)};const n=NASHEEDS.find(x=>x.id===v);return n?{type:"nasheed",id:v,name:n.name}:{type:"built"};}
+function fajrToneOptions(){const opts=['<option value="adhan">الأذان (حسب إعدادات الأذان)</option>','<option value="built">نغمة مدمجة لطيفة</option>'];opts.push(extraSoundOptions());if(FILE_URLS["__adhan"]&&isPrem())opts.push('<option value="__adhan">أذان مرفوع من جهازك</option>');Object.keys(FILE_URLS).filter(id=>id!=="__adhan").forEach(id=>{const f=NASHEEDS.find(x=>x.id===id);opts.push('<option value="'+id+'">'+(f?f.name:"ملف")+'</option>');});return opts.join("");}
+function fajrToneObj(){const v=S.fajrTone||"adhan";if(v==="built")return{type:"built"};if(v==="adhan")return{type:(S.adhanVoice==="file"&&isPrem()&&FILE_URLS["__adhan"])?"file":"built",id:"__adhan",name:"الأذان"};if(v==="__adhan")return isPrem()?{type:"file",id:"__adhan",name:"أذان مرفوع من جهازك"}:{type:"built"};if(v.startsWith("adv:"))return{type:"adv",id:v.slice(4)};if(v.startsWith("vrs:"))return{type:"vrs",id:v.slice(4)};const n=NASHEEDS.find(x=>x.id===v);return n?{type:"nasheed",id:v,name:n.name}:{type:"built"};}
 /* ---------- ALARMS ---------- */
 let ALARMS=JSON.parse(localStorage.getItem("raf_alarms")||"[]");
 function saveAlarms(){localStorage.setItem("raf_alarms",JSON.stringify(ALARMS));}
@@ -955,7 +1002,7 @@ function renderAlarms(){
  el.querySelectorAll("[data-alarm-edit]").forEach(i=>i.addEventListener("click",e=>{const b=e.target.closest("[data-alarm-edit]");const a=ALARMS.find(x=>x.id===b.dataset.alarmEdit);if(a)openAlarmSheet(a);}));
 }
 function nasheedOptions(){const opts=['<option value="built">نغمة مدمجة لطيفة</option>','<option value="adhan">الأذان</option>'];opts.push(extraSoundOptions());
- if(FILE_URLS["__adhan"])opts.push('<option value="__adhan">أذان مرفوع من جهازك</option>');
+ if(FILE_URLS["__adhan"]&&isPrem())opts.push('<option value="__adhan">أذان مرفوع من جهازك</option>');
  Object.keys(FILE_URLS).filter(id=>id!=="__adhan").forEach(id=>{const f=NASHEEDS.find(x=>x.id===id);opts.push('<option value="'+id+'">'+(f?f.name:"ملف")+"</option>");});
  return opts.join("");}
 let NASHEEDS=JSON.parse(localStorage.getItem("raf_nasheeds")||"[]");
@@ -1041,7 +1088,7 @@ function checkPrayerAudio(now){
 function playAdhan(prayerName){
  if(S.adhanStyle==="short"){startTone("short");setTimeout(stopTone,8000);toast(tr("حان الآن وقت صلاة ")+prName(prayerName));return;}
  if(typeof S.adhanVoice==="string"&&S.adhanVoice.startsWith("adv:")){const snd=soundById("adv",S.adhanVoice.slice(4));if(snd){const au=$("playerAudio");au.src=snd.file;au.loop=false;au.volume=S.vol;au.play().catch(()=>{startTone("adhan");setTimeout(stopTone,15000);});toast(tr("الأذان — صلاة ")+prName(prayerName));return;}}
- if(S.adhanVoice==="file"&&FILE_URLS["__adhan"]){const au=$("playerAudio");au.src=FILE_URLS["__adhan"];au.volume=S.vol;au.play().catch(()=>{});toast(tr("الأذان — صلاة ")+prName(prayerName));}
+ if(S.adhanVoice==="file"&&isPrem()&&FILE_URLS["__adhan"]){const au=$("playerAudio");au.src=FILE_URLS["__adhan"];au.volume=S.vol;au.play().catch(()=>{});toast(tr("الأذان — صلاة ")+prName(prayerName));}
  else{toast(tr("حان الآن وقت صلاة ")+prName(prayerName));startTone("adhan");setTimeout(stopTone,15000);}
 }
 /* ---------- NASHEED LIBRARY ---------- */
@@ -1706,12 +1753,12 @@ setInterval(()=>{
  if(Math.abs(d-now)<60000){fireAlarm({id:"fajr",h:d.getHours(),m:d.getMinutes(),label:"استيقظ لصلاة الفجر — بداية نورك",tone:fajrToneObj(),gradual:S.fajrGradual,vibrate:S.vibrate,snooze:3});}
 },1000);
 $("btnAdhanFile").addEventListener("click",()=>$("adhanFileInput").click());
-$("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;
+$("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;if(!isPrem()){toast("الأذان المرفوع متاح في الاشتراك المدفوع");e.target.value="";return;}
  await idbPut({id:"__adhan",blob:f});await loadFileUrls();S.adhanVoice="file";saveS();const sv=$("adhanVoice");if(sv)sv.value="file";toast("تم رفع الأذان — صار صوت المنبه والصلاة");});
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v94";
+ window.RAF_CACHE="raf-v95";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
