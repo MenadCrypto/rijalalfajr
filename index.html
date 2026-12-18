@@ -1829,7 +1829,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v104";
+ window.RAF_CACHE="raf-v105";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
@@ -1973,16 +1973,21 @@ function renderSup(){var b=q("supBody");if(!b)return;paint("supTabs","sup",supMo
  b.innerHTML=out;}
 function send(col,ids,stateId,okMsg){
  var t=q(ids.text).value.trim();if(t.length<5){q(stateId).textContent="اكتب التفصيل أولا";q(stateId).className="muted";return;}
- var btn=q(ids.send);btn.disabled=true;q(stateId).textContent="جاري الإرسال…";q(stateId).className="muted";
- fbAdd(col,{name:q(ids.name).value.trim(),contact:q(ids.contact).value.trim(),text:t,status:"جديد",ts:Date.now(),app:"raf"}).then(function(){
-  q(ids.text).value="";q(stateId).textContent=okMsg;q(stateId).className="noteOk";btn.disabled=false;
- }).catch(function(){btn.disabled=false;q(stateId).textContent="تعذر الإرسال، تأكد من الاتصال أو راسلنا عبر واتساب.";q(stateId).className="noteEr";});
+ var n=q(ids.name).value.trim(),c=q(ids.contact).value.trim();
+ var k="";try{if(ids.kind)k=q(ids.kind).value;}catch(e){}
+ var head=(col==="raf_reports")?"بلاغ جديد من تطبيق رجال الفجر":"اقتراح جديد من تطبيق رجال الفجر";
+ var msg="*"+head+"*"+(k?"\nالنوع: "+k:"")+"\nالتفصيل: "+t+(n?"\nالاسم: "+n:"")+(c?"\nالتواصل: "+c:"");
+ try{var L=JSON.parse(localStorage.getItem("raf_local_reports")||"[]");L.push({col:col,name:n,contact:c,kind:k,text:t,ts:Date.now()});localStorage.setItem("raf_local_reports",JSON.stringify(L.slice(-100)));}catch(e){}
+ try{fbAdd(col,{name:n,contact:c,kind:k,text:t,status:"جديد",ts:Date.now(),app:"raf"}).catch(function(){});}catch(e){}
+ q(ids.text).value="";q(stateId).textContent=okMsg;q(stateId).className="noteOk";
+ var u="https://wa.me/213673859426?text="+encodeURIComponent(msg);
+ try{window.open(u,"_blank");}catch(e){location.href=u;}
 }
 document.addEventListener("click",function(e){
  var a=e.target.closest("[data-abt]");if(a){abtMode=a.dataset.abt;renderAbt();return;}
  var s=e.target.closest("[data-sup]");if(s){supMode=s.dataset.sup;renderSup();return;}
- if(e.target.closest("#rpSend")){send("raf_reports",{name:"rpName",contact:"rpContact",text:"rpText",send:"rpSend"},"rpState","توصلنا بالبلاغ، شكرا جزيلا. سنصلحه بإذن الله.");return;}
- if(e.target.closest("#sugSend")){send("raf_suggestions",{name:"sugName",contact:"sugContact",text:"sugText",send:"sugSend"},"sugState","وصل اقتراحك، شكرا على مشاركتك.");return;}
+ if(e.target.closest("#rpSend")){send("raf_reports",{name:"rpName",contact:"rpContact",kind:"rpKind",text:"rpText",send:"rpSend"},"rpState","فتحنا لك واتساب والرسالة جاهزة، كبّ إرسال باش يوصلنا البلاغ. شكرا.");return;}
+ if(e.target.closest("#sugSend")){send("raf_suggestions",{name:"sugName",contact:"sugContact",text:"sugText",send:"sugSend"},"sugState","فتحنا لك واتساب والرسالة جاهزة، كبّ إرسال باش يوصلنا اقتراحك. شكرا.");return;}
 });
 buildSecs();renderAbt();renderSup();
 })();
