@@ -47,6 +47,9 @@ html[data-theme="dark"] .gate .gtabs button.on{background:var(--gold);color:#102
 .gate .field label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:4px}
 .gate .field input{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);direction:ltr;font-size:1rem}
 .gate .gbtn{width:100%;padding:12px;border-radius:12px;background:var(--emerald);color:#fff;font-weight:800;font-size:1rem;margin-top:4px}
+.gdiv{text-align:center;color:var(--muted,#9aa);font-size:.72rem;margin:8px 0 2px}
+.ggl{background:#fff;color:#1f1f1f;border:1px solid #dadce0;display:flex;align-items:center;justify-content:center;gap:8px}
+.ggl:before{content:"";width:18px;height:18px;background:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Cpath fill=%27%23EA4335%27 d=%27M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z%27/%3E%3Cpath fill=%27%234285F4%27 d=%27M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z%27/%3E%3Cpath fill=%27%23FBBC05%27 d=%27M10.4 28.7a14.5 14.5 0 0 1 0-9.4l-7.8-6.1a24 24 0 0 0 0 21.6l7.8-6.1z%27/%3E%3Cpath fill=%27%2334A853%27 d=%27M24 48c6.2 0 11.4-2 15.2-5.5l-7.5-5.8c-2 1.4-4.6 2.2-7.7 2.2-6.4 0-11.8-3.8-13.6-9.2l-7.8 6.1C6.5 42.6 14.6 48 24 48z%27/%3E%3C/svg%3E") no-repeat center/contain}
 html[data-theme="dark"] .gate .gbtn{background:var(--gold);color:#10241c}
 .gate .glink{display:block;width:100%;text-align:center;margin-top:10px;color:var(--muted);font-size:.85rem;font-weight:700}
 .gate .gskip{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;margin:auto;text-align:center;color:#cfe0d6;font-size:.85rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;z-index:1}
@@ -709,6 +712,8 @@ function rafErr(e){var c=(e&&e.code)||"";
  if(c.indexOf("wrong-password")>-1||c.indexOf("invalid-credential")>-1)return "كلمة السر غير صحيحة";
  if(c.indexOf("too-many-requests")>-1)return "محاولات كثيرة — حاول بعد قليل";
  if(c.indexOf("network")>-1)return "تحقق من اتصال الإنترنت";
+ if(c.indexOf("account-exists-with-different-credential")>-1)return "هذا البريد مسجل بكلمة سر — سجل الدخول عادي";
+ if(c.indexOf("popup-closed-by-user")>-1||c.indexOf("cancelled-popup-request")>-1)return "أغلقت النافذة — حاول مجددا";
  return "تعذر إتمام العملية — حاول مجددا";}
 function rafVal(){var em=$("accEmail"),pw=$("accPass");if(!em||!pw)return null;
  var e=(em.value||"").trim(),p=pw.value||"";if(!e||!p){toast("أدخل البريد وكلمة السر");return null;}return{e:e,p:p};}
@@ -761,6 +766,10 @@ function rafGateBuild(mode){var c=$("rafGateCard");if(!c)return;c.innerHTML="";
   mk.then(function(){done();}).catch(function(err){done();toast(rafErr(err));});
  };
  c.appendChild(b);
+ var gd=document.createElement("div");gd.className="gdiv";gd.appendChild(document.createTextNode("— أو —"));c.appendChild(gd);
+ var gg=document.createElement("button");gg.className="gbtn ggl";gg.type="button";gg.textContent=tr("المتابعة بحساب قوقل");
+ gg.onclick=function(){try{localStorage.removeItem("raf_gate_skip");}catch(e){}rafGoogle();};
+ c.appendChild(gg);
  if(mode==="login"){var lk=document.createElement("button");lk.className="glink";lk.type="button";lk.textContent=tr("نسيت كلمة السر؟");
   lk.onclick=function(){var em3=$("gEmail");var e=em3?(em3.value||"").trim():"";if(!e){toast("أدخل بريدك أولا");return;}
    if(typeof RAF_AUTH==="undefined"||!RAF_AUTH){toast("تحقق من اتصال الإنترنت");return;}
@@ -769,6 +778,10 @@ function rafGateBuild(mode){var c=$("rafGateCard");if(!c)return;c.innerHTML="";
 }
 function rafGateShow(mode){var g=$("rafGate");if(!g)return;var sk=$("rafGateSkip");if(sk)sk.onclick=function(){localStorage.setItem("raf_gate_skip","1");rafGateHide();toast("دخلت كزائر — الحساب متى شئت من الإعدادات");};rafGateBuild(mode||"login");g.classList.add("show");}
 function rafGateHide(){var g=$("rafGate");if(g)g.classList.remove("show");}
+function rafGoogle(){if(typeof RAF_AUTH==="undefined"||!RAF_AUTH){toast("تحقق من اتصال الإنترنت");return;}
+ try{var p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
+  RAF_AUTH.signInWithPopup(p).catch(function(err){if(err&&(err.code==="popup-blocked"||err.code==="operation-not-supported-in-this-environment")){try{RAF_AUTH.signInWithRedirect(p);}catch(e2){toast(rafErr(err));}}else{toast(rafErr(err));}});
+ }catch(e){toast("تعذر إتمام العملية — حاول مجددا");}}
 
 
 if(typeof S.wilaya!=="number"){S.wilaya=ALG;S.commune=0;delete S.city;}
@@ -1992,7 +2005,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v123";
+ window.RAF_CACHE="raf-v124";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
