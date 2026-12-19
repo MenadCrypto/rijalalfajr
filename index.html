@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b3d2e">
 <title>رجال الفجر | RIJAL AL-FAJR</title>
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png?v=8"><link rel="apple-touch-icon" href="icon-192.png?v=8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -274,11 +274,21 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 </head>
 <body>
+<div id="intro" style="position:fixed;inset:0;z-index:300;background:#06231c;transition:opacity .5s">
+  <video id="introVid" src="intro.mp4?v=1" playsinline autoplay style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
+  <button id="introSkip" style="position:absolute;top:14px;left:14px;z-index:2;padding:7px 16px;border-radius:22px;background:rgba(0,0,0,.45);color:#e9dfc8;font-size:.85rem;border:1px solid rgba(233,223,200,.35)">تخطي</button>
+</div>
+<script>
+(function(){var v=document.getElementById("introVid"),w=document.getElementById("intro");if(!v||!w)return;
+var done=false;function end(){if(done)return;done=true;try{v.pause();}catch(e){}w.style.opacity="0";setTimeout(function(){var p=w.parentNode;if(p)p.removeChild(w);},550);}
+w.addEventListener("click",end);v.addEventListener("ended",end);
+try{var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;var p2=v.play();if(p2&&p2.catch)p2.catch(function(){end();});});}catch(e){try{v.muted=true;v.play();}catch(e2){end();}}
+setTimeout(end,13000);})();
+</script>
 <div class="splash" id="splash">
-  <img src="mosque.png?v=2" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6;z-index:0" alt=""><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,20,14,.35) 0%,rgba(3,20,14,.55) 45%,rgba(3,20,14,.78) 100%);z-index:0"></div>
-  <div class="name" style="position:relative;z-index:1;text-shadow:0 2px 14px rgba(0,0,0,.95),0 1px 3px rgba(0,0,0,.9)">رجال الفجر</div>
-  <div class="slogan" style="position:relative;z-index:1;text-shadow:0 2px 12px rgba(0,0,0,.95),0 1px 3px rgba(0,0,0,.9)">استيقظ على طاعة الله، واجعل فجرَك بداية نورك</div>
-  <div style="position:absolute;bottom:26px;left:0;right:0;text-align:center;direction:ltr;font-size:13px;font-weight:700;color:var(--gold2);opacity:.95">By menad Larbi</div>
+  <img src="splash.jpg?v=1" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0" alt="">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,20,14,0) 55%,rgba(3,20,14,.6) 100%);z-index:0"></div>
+  <div style="position:absolute;bottom:26px;left:0;right:0;text-align:center;direction:ltr;font-size:13px;font-weight:700;color:var(--gold2);opacity:.95;text-shadow:0 1px 6px rgba(0,0,0,.8)">By menad Larbi</div>
 </div>
 <div class="gate" id="rafGate">
   <img src="mosque.png?v=2" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;z-index:0" alt="">
@@ -1121,7 +1131,7 @@ function installAppSheet(){
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
  installProgress('<p class="muted" style="text-align:center;font-size:.85rem;margin-top:8px">'+(ios?tr("على الآيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».",{}):tr("والمتصفح ما يسمحش بالتثبيت التلقائي الآن (غالبا التطبيق موجود عندك من قبل): من قائمة المتصفح (⋮) اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».",{}))+'</p>');}
 function installProgress(note){
- var AS=["./","./index.html","./manifest.json","./icon-192.png","./icon-192.png?v=7","./icon-512.png","./mosque.png","./quran-hafs.js","./quran-warsh.js","./raf-ai-config.js","./founder.jpg"];
+ var AS=["./","./index.html","./manifest.json","./icon-192.png","./icon-192.png?v=8","./icon-512.png","./mosque.png","./intro.mp4","./splash.jpg","./quran-hafs.js","./quran-warsh.js","./raf-ai-config.js","./founder.jpg"];
  openSheet('<div class="card"><h2 class="sec">'+tr("تحميل التطبيق")+'</h2><div style="height:10px;border-radius:6px;background:rgba(128,128,128,.25);overflow:hidden;margin:14px 0"><div id="insBar" style="height:100%;width:0;background:var(--gold,#c9a227);transition:width .25s"></div></div><p class="muted" id="insTxt" style="text-align:center;font-size:.85rem">'+tr("جارٍ تحميل ملفات التطبيق…")+'</p>'+(note||'')+'<a class="btn gold" href="raf-app-v12.apk" download style="width:100%;margin-top:10px;display:block;text-align:center;text-decoration:none">'+tr("تحميل ملف التطبيق (APK)",{})+'</a>'+'</div>');
  var bar=$("insBar"),t=$("insTxt"),done=0,fail=0;
  function prog(p){if(bar)bar.style.width=p+"%";if(t&&p<100)t.textContent=p+"%";}
@@ -2019,7 +2029,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v132";
+ window.RAF_CACHE="raf-v133";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
