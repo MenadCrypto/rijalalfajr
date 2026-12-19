@@ -61,8 +61,9 @@ html[data-theme="dark"] #btnBack{color:var(--gold2)}
 .card{background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin-bottom:14px;border:1px solid var(--line)}
 .screen{display:none;animation:fade .35s}
 .mbar{overflow:hidden;white-space:nowrap;background:linear-gradient(90deg,#173a5e,#2d5a3d);color:#e9dfc8;font-size:.72rem;padding:5px 0;direction:rtl;border-bottom:1px solid rgba(255,255,255,.08)}
-.mbar span{display:inline-block;white-space:nowrap;padding-inline-start:100%;animation:mbarMove 18s linear infinite}
-@keyframes mbarMove{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+.mbar .mtrack{display:inline-flex;white-space:nowrap;animation:mbarMove 20s linear infinite}
+.mbar .mtrack span{flex:none;padding-inline-end:64px}
+@keyframes mbarMove{from{transform:translateX(0)}to{transform:translateX(50%)}}
 .screen.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 h2.sec{font-size:1rem;font-weight:800;margin:4px 0 10px;color:var(--emerald)}
@@ -296,7 +297,7 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
   </header>
   <!-- HOME -->
   <section class="screen active" id="screen-home">
-    <div class="mbar" id="betaBar" style="display:none"><span>التطبيق في مرحلة تجريبية — الانطلاقة ستكون يوم الجمعة 01 جانفي 2027. شارك الرابط مع أصحابك</span></div>
+    <div class="mbar" id="betaBar" style="display:none"><div class="mtrack"><span>التطبيق في مرحلة تجريبية — الانطلاقة ستكون يوم الجمعة 01 جانفي 2027. شارك الرابط مع أصحابك</span><span>التطبيق في مرحلة تجريبية — الانطلاقة ستكون يوم الجمعة 01 جانفي 2027. شارك الرابط مع أصحابك</span></div></div>
     <div class="hero">
       <svg class="sky" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <path d="M0 160 Q100 120 200 150 T400 140 V200 H0 Z" fill="rgba(255,255,255,.05)"/>
@@ -2018,7 +2019,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v128";
+ window.RAF_CACHE="raf-v129";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
