@@ -245,6 +245,9 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
 .aiNote{background:#083023;border:1px dashed #1d5a45;border-radius:12px;padding:12px;text-align:center;font-size:.85rem;color:#9fc3b3}
 #aiChips{margin-top:10px}
 </style>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 </head>
 <body>
 <div class="splash" id="splash">
@@ -445,6 +448,7 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
   <div class="card">
     <h2 class="sec">اشتراك رجال الفجر</h2>
     <div id="subStatus" style="padding:8px 0"></div>
+    <div id="subAcct" style="padding:8px 0"></div>
     <div id="subBuy">
       <div class="row"><div class="t1">البث المباشر للحرمين (مكة والمدينة)</div><div class="t1" style="color:var(--emerald)">✔</div></div>
       <div class="row"><div class="t1">راديو إنشاد وراديو أمجاد على مدار الساعة</div><div class="t1" style="color:var(--emerald)">✔</div></div>
@@ -615,7 +619,7 @@ let S=Object.assign({},DEF,JSON.parse(localStorage.getItem("raf_settings")||"{}"
 /* ---------- SUBSCRIPTION (freemium) ---------- */
 const PREM_NOPREM=/[?&]noprem=1/.test(location.search);
 (function(){var f=document.getElementById("subFree");if(!f)return;f.addEventListener("click",function(){window.open("https://wa.me/213673859426?text="+encodeURIComponent("السلام عليكم، أني من مستخدمي تطبيق رجال الفجر وأريد الاستفادة من عرض أول 100 مشترك: سنة مجانية."),"_blank");});})();
-function isPrem(){if(PREM_NOPREM)return false;return localStorage.getItem("raf_grand")==="1"||Date.now()<+(localStorage.getItem("raf_premU")||0);}
+function isPrem(){if(PREM_NOPREM)return false;return localStorage.getItem("raf_grand")==="1"||Date.now()<+(localStorage.getItem("raf_premU")||0)||Date.now()<RAF_ACCT_PREM;}
 const PREM_A="23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 function rafHash(x){let h=5381;for(let i=0;i<x.length;i++){h=((h*33)^PREM_A.indexOf(x[i]))>>>0;}return h>>>0;}
 function rafCodeOk(c){c=(c||"").trim().toUpperCase();const m=c.match(/^RAF-([1-9H])([A-Z2-9]{6})$/);if(!m)return false;const b=m[1]+m[2];return PREM_A[rafHash(b.slice(0,6))%32]===b[6];}
@@ -625,7 +629,69 @@ function renderSub(){const el=$("subStatus");if(!el)return;const buy=$("subBuy")
   el.innerHTML=g?'<div class="t1" style="color:var(--emerald);font-weight:800">النسخة الكاملة مفتوحة لديك مجانا</div><p class="muted" style="font-size:.75rem;margin-top:6px">أنت من المستخدمين الأوائل، شكرا لدعمك.</p>'
   :'<div class="t1" style="color:var(--emerald);font-weight:800">اشتراكك نشط</div><p class="muted" style="font-size:.75rem;margin-top:6px">ينتهي في '+new Date(u).toLocaleDateString("ar-DZ")+'</p>';
   if(buy)buy.style.display="none";}
- else{el.innerHTML='<div class="t1">أنت على النسخة المجانية</div><p class="muted" style="font-size:.75rem;margin-top:6px">البث المباشر والأذان المرفوع في الاشتراك السنوي الرمزي.</p>';if(buy)buy.style.display="";}}
+ else{el.innerHTML='<div class="t1">أنت على النسخة المجانية</div><p class="muted" style="font-size:.75rem;margin-top:6px">البث المباشر والأذان المرفوع في الاشتراك السنوي الرمزي.</p>';if(buy)buy.style.display="";}try{renderAcct();}catch(e){}}
+
+/* ---------- ACCOUNT (Firebase Auth: register / login / reset) ---------- */
+var RAF_ACCT_PREM=0,RAF_USER=null;
+try{
+ if(typeof firebase!=="undefined"){
+  firebase.initializeApp({apiKey:"AIzaSyAlsSMMYfm2uS3ctE5APzbrDzDuX6csNyY",authDomain:"rijalalfajr-bc225.firebaseapp.com",projectId:"rijalalfajr-bc225",appId:"1:915821546252:web:161954f36a40f6e74a9729"});
+  var RAF_AUTH=firebase.auth();RAF_AUTH.languageCode="ar";
+  var RAF_DB=firebase.firestore();
+  RAF_AUTH.onAuthStateChanged(function(u){
+   RAF_USER=u||null;window.RAF_USER=RAF_USER;
+   if(u){RAF_DB.collection("raf_users").doc(u.uid).get().then(function(d){RAF_ACCT_PREM=(d.exists&&+d.data().premUntil)||0;window.RAF_ACCT_PREM=RAF_ACCT_PREM;renderSub();}).catch(function(){RAF_ACCT_PREM=0;window.RAF_ACCT_PREM=0;});}
+   else{RAF_ACCT_PREM=0;window.RAF_ACCT_PREM=0;}
+   renderSub();
+  });
+ }
+}catch(e){}
+function rafErr(e){var c=(e&&e.code)||"";
+ if(c.indexOf("unauthorized-domain")>-1)return "نطاق الموقع غير مفعل في لوحة Firebase";
+ if(c.indexOf("operation-not-allowed")>-1)return "تسجيل الدخول بالبريد غير مفعل في لوحة Firebase";
+ if(c.indexOf("email-already-in-use")>-1)return "هذا البريد مسجل مسبقا — سجل الدخول";
+ if(c.indexOf("invalid-email")>-1)return "البريد الإلكتروني غير صحيح";
+ if(c.indexOf("weak-password")>-1)return "كلمة السر ضعيفة — 6 أحرف على الأقل";
+ if(c.indexOf("user-not-found")>-1)return "لا يوجد حساب بهذا البريد";
+ if(c.indexOf("wrong-password")>-1||c.indexOf("invalid-credential")>-1)return "كلمة السر غير صحيحة";
+ if(c.indexOf("too-many-requests")>-1)return "محاولات كثيرة — حاول بعد قليل";
+ if(c.indexOf("network")>-1)return "تحقق من اتصال الإنترنت";
+ return "تعذر إتمام العملية — حاول مجددا";}
+function rafVal(){var em=$("accEmail"),pw=$("accPass");if(!em||!pw)return null;
+ var e=(em.value||"").trim(),p=pw.value||"";if(!e||!p){toast("أدخل البريد وكلمة السر");return null;}return{e:e,p:p};}
+function rafImport(){try{var dev=+(localStorage.getItem("raf_premU")||0);
+ if(RAF_USER&&dev>Date.now()){RAF_DB.collection("raf_users").doc(RAF_USER.uid).set({premUntil:Math.max(dev,RAF_ACCT_PREM||0),email:RAF_USER.email},{merge:true});}}catch(e){}}
+function rafSignup(){var v=rafVal();if(!v)return;if(v.p.length<6){toast("كلمة السر: 6 أحرف على الأقل");return;}
+ RAF_AUTH.createUserWithEmailAndPassword(v.e,v.p).then(function(cr){RAF_USER=cr.user;window.RAF_USER=RAF_USER;rafImport();toast("تم إنشاء الحساب — اشتراكك مرتبط به الآن");renderSub();}).catch(function(e){toast(rafErr(e));});}
+function rafLogin(){var v=rafVal();if(!v)return;
+ RAF_AUTH.signInWithEmailAndPassword(v.e,v.p).then(function(cr){RAF_USER=cr.user;window.RAF_USER=RAF_USER;rafImport();toast("تم تسجيل الدخول");renderSub();}).catch(function(e){toast(rafErr(e));});}
+function rafReset(){var em=$("accEmail");var e=em?(em.value||"").trim():"";if(!e){toast("أدخل بريدك أولا");return;}
+ RAF_AUTH.sendPasswordResetEmail(e).then(function(){toast("أُرسلت رسالة استعادة كلمة السر إلى بريدك");}).catch(function(e2){toast(rafErr(e2));});}
+function renderAcct(){var el=$("subAcct");if(!el)return;
+ el.innerHTML="";
+ var card=document.createElement("div");card.className="card";card.style.marginBottom="10px";
+ var h=document.createElement("h2");h.className="sec";h.appendChild(document.createTextNode("الحساب"));card.appendChild(h);
+ if(RAF_USER){
+  var p1=document.createElement("p");p1.className="t1";p1.style.direction="ltr";p1.style.textAlign="left";p1.appendChild(document.createTextNode(RAF_USER.email));card.appendChild(p1);
+  var p2=document.createElement("p");p2.className="muted";p2.style.fontSize=".75rem";
+  p2.appendChild(document.createTextNode(RAF_ACCT_PREM>Date.now()?("اشتراك الحساب ينتهي في "+new Date(RAF_ACCT_PREM).toLocaleDateString("ar-DZ")):"مفعّل على هذا الجهاز — أدخل الكود وأنت مسجل ليرتبط بحسابك."));
+  card.appendChild(p2);
+  var b=document.createElement("button");b.className="del";b.style.marginTop="8px";b.appendChild(document.createTextNode("تسجيل خروج"));b.onclick=function(){RAF_AUTH.signOut();};
+  card.appendChild(b);
+ }else{
+  var p=document.createElement("p");p.className="muted";p.style.fontSize=".75rem";p.appendChild(document.createTextNode("أنشئ حسابا لتنتقل مدة اشتراكك معك على أي هاتف جديد."));card.appendChild(p);
+  var f1=document.createElement("div");f1.className="field";var l1=document.createElement("label");l1.appendChild(document.createTextNode("البريد الإلكتروني"));f1.appendChild(l1);
+  var em=document.createElement("input");em.id="accEmail";em.type="email";em.autocomplete="email";em.style.direction="ltr";em.style.width="100%";f1.appendChild(em);card.appendChild(f1);
+  var f2=document.createElement("div");f2.className="field";var l2=document.createElement("label");l2.appendChild(document.createTextNode("كلمة السر"));f2.appendChild(l2);
+  var pw=document.createElement("input");pw.id="accPass";pw.type="password";pw.autocomplete="new-password";pw.style.direction="ltr";pw.style.width="100%";f2.appendChild(pw);card.appendChild(f2);
+  var row=document.createElement("div");row.style.display="flex";row.style.gap="8px";row.style.marginTop="10px";
+  var b1=document.createElement("button");b1.className="btn";b1.style.flex="1";b1.appendChild(document.createTextNode("تسجيل الدخول"));b1.onclick=rafLogin;row.appendChild(b1);
+  var b2=document.createElement("button");b2.className="btn";b2.style.flex="1";b2.style.background="var(--line)";b2.appendChild(document.createTextNode("حساب جديد"));b2.onclick=rafSignup;row.appendChild(b2);
+  card.appendChild(row);
+  var lk=document.createElement("button");lk.className="del";lk.style.marginTop="8px";lk.appendChild(document.createTextNode("نسيت كلمة السر؟"));lk.onclick=rafReset;card.appendChild(lk);
+ }
+ el.appendChild(card);}
+
 
 if(typeof S.wilaya!=="number"){S.wilaya=ALG;S.commune=0;delete S.city;}
 if(!S.cty||(S.cty!=="DZ"&&!CTYS[S.cty]))S.cty="DZ";
@@ -927,8 +993,11 @@ window.addEventListener("popstate",()=>{const so=$("sheetOverlay");if(so&&so.cla
 document.querySelectorAll("#nav button,[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
 (function(){const sb=$("subBtn"),sc=$("subCode");if(!sb||!sc)return;
  const act=()=>{const v=sc.value||"";if(!rafCodeOk(v)){toast("الكود غير صحيح — تحقق منه وحاول مجددا");return;}
-  const y=rafCodeYears(v);const base=Math.max(Date.now(),+(localStorage.getItem("raf_premU")||0));
-  localStorage.setItem("raf_premU",String(base+y*365*86400000));sc.value="";toast("تم التفعيل — كل المميزات مفتوحة الآن");renderSub();};
+  const y=rafCodeYears(v);const base=Math.max(Date.now(),+(localStorage.getItem("raf_premU")||0),window.RAF_ACCT_PREM||0);
+  const until=base+y*365*86400000;
+  localStorage.setItem("raf_premU",String(until));
+  try{if(window.RAF_USER){firebase.firestore().collection("raf_users").doc(window.RAF_USER.uid).set({premUntil:until,email:window.RAF_USER.email},{merge:true}).catch(function(){});}}catch(e){}
+  sc.value="";toast("تم التفعيل — كل المميزات مفتوحة الآن");renderSub();};
  sb.addEventListener("click",act);
  sc.addEventListener("keydown",e=>{if(e.key==="Enter")act();});})();
 $("btnMore").addEventListener("click",()=>go("more"));
@@ -1845,7 +1914,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v116";
+ window.RAF_CACHE="raf-v117";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
