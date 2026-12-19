@@ -280,9 +280,9 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
 </div>
 <script>
 (function(){var v=document.getElementById("introVid"),w=document.getElementById("intro");if(!v||!w)return;
-if(window.RafBridge){try{v.pause();v.removeAttribute("src");v.load();}catch(e){}v.style.display="none";try{var im=document.createElement("img");im.src="splash.jpg?v=1";im.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:cover";w.insertBefore(im,v);}catch(e){}setTimeout(end,2600);return;}
+
 var done=false;function end(){if(done)return;done=true;try{v.pause();}catch(e){}sp();w.style.opacity="0";setTimeout(function(){var p=w.parentNode;if(p)p.removeChild(w);},550);}
-w.addEventListener("click",end);v.addEventListener("ended",end);function sp(){if(window.__splashBegin)window.__splashBegin();else{var s=document.getElementById("splash");if(s)setTimeout(function(){s.classList.add("hide");},2400);}}
+w.addEventListener("click",end);v.addEventListener("ended",end);v.addEventListener("error",function(){setTimeout(end,400);});function sp(){if(window.__splashBegin)window.__splashBegin();else{var s=document.getElementById("splash");if(s)setTimeout(function(){s.classList.add("hide");},2400);}}
 try{var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;var p2=v.play();if(p2&&p2.catch)p2.catch(function(){end();});});}catch(e){try{v.muted=true;v.play();}catch(e2){end();}}
 setTimeout(end,13000);})();
 </script>
@@ -2030,7 +2030,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v137";
+ window.RAF_CACHE="raf-v138";
 if(window.RafBridge){if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}}if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}else if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
