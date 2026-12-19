@@ -514,7 +514,7 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
       </div>
       <div style="text-align:center;margin-top:14px">
         <div id="shQr" style="display:inline-block;padding:10px;background:#fff;border-radius:12px"></div>
-        <p class="muted" style="font-size:.72rem;margin:6px 0 0">امسح الكود بكاميرا التليفون أو حمّله وشاركه.</p>
+        <p class="muted" style="font-size:.72rem;margin:6px 0 0">امسح الكود بكاميرا التليفون، ولا اضغط مطولا على الصورة وختر حفظ الصورة.</p>
         <button class="btn" id="shQrDl" style="width:100%;margin-top:10px">تحميل صورة QR</button>
       </div>
       </div>
@@ -2013,7 +2013,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v126";
+ window.RAF_CACHE="raf-v127";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
@@ -2054,9 +2054,9 @@ function renderShare(){var u=null;try{u=firebase.auth().currentUser;}catch(e){}
  var link=location.origin+location.pathname+"?ref="+code;
  var i=byId("shRefLink");if(i)i.value=link;
  var q=byId("shQr");
- if(q&&window.qrcode){try{var qr=qrcode(0,"M");qr.addData(link);qr.make();q.innerHTML=qr.createSvgTag({cellSize:4,margin:0});}catch(e){q.innerHTML="";}}
- var dl=byId("shQrDl");if(dl)dl.onclick=function(){try{var q2=qrcode(0,"M");q2.addData(link);q2.make();
-  var a=document.createElement("a");a.href=q2.createDataURL(8,8);a.download="rijalalfajr-qr.gif";document.body.appendChild(a);a.click();a.remove();}catch(e){}};
+ function rafQrPNG(size){var q2=qrcode(0,"M");q2.addData(link);q2.make();var n=q2.getModuleCount(),m=8,c=document.createElement("canvas");c.width=size;c.height=size;var x=c.getContext("2d");x.fillStyle="#ffffff";x.fillRect(0,0,size,size);var cell=Math.floor((size-2*m)/n),off=Math.floor((size-cell*n)/2);x.fillStyle="#000000";for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q2.isDark(r,k))x.fillRect(off+k*cell,off+r*cell,cell,cell);return c.toDataURL("image/png");}
+ if(q&&window.qrcode){try{q.innerHTML='<img src="'+rafQrPNG(360)+'" width="180" height="180" alt="QR" style="display:block;border-radius:6px">';}catch(e){q.innerHTML="";}}
+ var dl=byId("shQrDl");if(dl)dl.onclick=function(){try{var a=document.createElement("a");a.href=rafQrPNG(512);a.download="rijalalfajr-qr.png";document.body.appendChild(a);a.click();a.remove();toast("حمّلت صورة QR");}catch(e){toast("ما قدرتش نحمّلها — اضغط مطولا على الصورة وختر حفظ الصورة");}};
  var cp=byId("shCopy");if(cp)cp.onclick=function(){
   var done=function(){cp.textContent="تم النسخ";setTimeout(function(){cp.textContent="نسخ الرابط";},1800);};
   var legacy=function(){var t=document.createElement("textarea");t.value=link;document.body.appendChild(t);t.select();try{document.execCommand("copy");}catch(e){}t.remove();done();};
