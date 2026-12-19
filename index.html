@@ -2019,7 +2019,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v131";
+ window.RAF_CACHE="raf-v132";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
@@ -2068,7 +2068,7 @@ function renderShare(){var u=null;try{u=firebase.auth().currentUser;}catch(e){}
   var legacy=function(){var t=document.createElement("textarea");t.value=link;document.body.appendChild(t);t.select();try{document.execCommand("copy");}catch(e){}t.remove();done();};
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(done,legacy);}else legacy();};
  var wa=byId("shWa");if(wa)wa.onclick=function(){
-  var txt="دعوك تتحمّلها معايا: تطبيق رجال الفجر، مواقيت الصلاة والتنبيه والقرآن والمزيد. "+link;
+  var txt="أدعوك لمشاركتي الأجر والثواب، حمّل هذا التطبيق الإسلامي لعلّه يكون سببًا في نفعك ونفع غيرك، ولك بإذن الله أجر الانتفاع به ونشر الخير. جعلها الله في ميزان حسناتنا وحسناتكم. "+link;
   try{window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");}catch(e){}};}
 (function(){try{var m=location.search.match(/[?&]ref=([^&]+)/);if(m){var r=decodeURIComponent(m[1]).slice(0,24);if(r)localStorage.setItem("raf_ref",r);}}catch(e){}})();
 </script>
