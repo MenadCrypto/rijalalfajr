@@ -2019,7 +2019,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v130";
+ window.RAF_CACHE="raf-v131";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
@@ -2057,7 +2057,7 @@ function renderShare(){var u=null;try{u=firebase.auth().currentUser;}catch(e){}
  if(!u){if(body)body.style.display="none";if(lock)lock.style.display="";var r=byId("shReg");if(r)r.onclick=function(){try{localStorage.removeItem("raf_gate_skip");}catch(e){}rafGateShow("login");};return;}
  if(body)body.style.display="";if(lock)lock.style.display="none";
  var code=rafRefCode();
- var link=location.origin+location.pathname+"?ref="+code;
+ var link=location.origin+location.pathname.replace(/index\.html$/,"")+"raf-app.apk?ref="+code;
  var i=byId("shRefLink");if(i)i.value=link;
  var q=byId("shQr");
  function rafQrPNG(size){var q2=qrcode(0,"M");q2.addData(link);q2.make();var n=q2.getModuleCount(),m=8,c=document.createElement("canvas");c.width=size;c.height=size;var x=c.getContext("2d");x.fillStyle="#ffffff";x.fillRect(0,0,size,size);var cell=Math.floor((size-2*m)/n),off=Math.floor((size-cell*n)/2);x.fillStyle="#000000";for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q2.isDark(r,k))x.fillRect(off+k*cell,off+r*cell,cell,cell);return c.toDataURL("image/png");}
