@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>raf auth test</title></head>
+<body><pre id="out">start</pre>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script>
+const out=t=>{const e=document.getElementById("out");e.textContent+="\n"+t;};
+firebase.initializeApp({apiKey:"AIzaSyAlsSMMYfm2uS3ctE5APzbrDzDuX6csNyY",authDomain:"rijalalfajr-bc225.firebaseapp.com",projectId:"rijalalfajr-bc225",appId:"1:915821546252:web:161954f36a40f6e74a9729"});
+const auth=firebase.auth();
+auth.signInWithEmailAndPassword("raf.test.2026@gmail.com","TestRaf2026").then(u=>{
+ out("SIGNIN OK uid="+u.user.uid);
+ const db=firebase.firestore();
+ db.collection("raf_users").doc(u.user.uid).get().then(d=>{
+  out("READ ok exists="+d.exists+" data="+(d.exists?JSON.stringify(d.data()):"-"));
+  return db.collection("raf_users").doc(u.user.uid).set({premUntil:0,email:"raf.test.2026@gmail.com"}).then(()=>out("WRITE OK"));
+ }).catch(e=>out("FS ERR "+e.code+" "+e.message));
+}).catch(e=>out("AUTH ERR "+e.code+" "+e.message));
+</script></body></html>
