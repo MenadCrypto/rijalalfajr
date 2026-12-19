@@ -275,13 +275,13 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
 </head>
 <body>
 <div id="intro" style="position:fixed;inset:0;z-index:300;background:#06231c;transition:opacity .5s">
-  <video id="introVid" src="intro.mp4?v=1" playsinline autoplay style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
+  <video id="introVid" src="intro.mp4?v=1" poster="splash.jpg?v=1" playsinline autoplay style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
   <button id="introSkip" style="position:absolute;top:14px;left:14px;z-index:2;padding:7px 16px;border-radius:22px;background:rgba(0,0,0,.45);color:#e9dfc8;font-size:.85rem;border:1px solid rgba(233,223,200,.35)">تخطي</button>
 </div>
 <script>
 (function(){var v=document.getElementById("introVid"),w=document.getElementById("intro");if(!v||!w)return;
-var done=false;function end(){if(done)return;done=true;try{v.pause();}catch(e){}w.style.opacity="0";setTimeout(function(){var p=w.parentNode;if(p)p.removeChild(w);},550);}
-w.addEventListener("click",end);v.addEventListener("ended",end);
+var done=false;function end(){if(done)return;done=true;try{v.pause();}catch(e){}sp();w.style.opacity="0";setTimeout(function(){var p=w.parentNode;if(p)p.removeChild(w);},550);}
+w.addEventListener("click",end);v.addEventListener("ended",end);function sp(){if(window.__splashBegin)window.__splashBegin();else{var s=document.getElementById("splash");if(s)setTimeout(function(){s.classList.add("hide");},2400);}}
 try{var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;var p2=v.play();if(p2&&p2.catch)p2.catch(function(){end();});});}catch(e){try{v.muted=true;v.play();}catch(e2){end();}}
 setTimeout(end,13000);})();
 </script>
@@ -2029,7 +2029,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v133";
+ window.RAF_CACHE="raf-v134";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
@@ -2044,7 +2044,7 @@ fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(funct
  renderCalendar();
  loadWeather();
  tick();setInterval(tick,1000);
- setTimeout(()=>$("splash").classList.add("hide"),2400);
+ window.__splashBegin=function(){setTimeout(function(){var s=document.getElementById("splash");if(s)s.classList.add("hide");},2400);};
  if("Notification" in window&&Notification.permission==="default")setTimeout(()=>{Notification.requestPermission().then(p=>{S.notify=p==="granted";saveS();});},60000);
 });
 </script>
