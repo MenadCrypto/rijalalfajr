@@ -1992,7 +1992,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v122";
+ window.RAF_CACHE="raf-v123";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
@@ -2108,7 +2108,7 @@ function q(id){return document.getElementById(id);}
 function esc(t){return String(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function toFs(o){var f={},k,v;for(k in o){v=o[k];if(typeof v==="number")f[k]={integerValue:String(v)};else if(typeof v==="boolean")f[k]={booleanValue:v};else f[k]={stringValue:String(v)};}return f;}
 function fbAdd(col,o){return fetch(FBP+"/"+col+"?key="+FBKEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:toFs(o)})}).then(function(r){if(!r.ok)throw new Error("fs");return r.json();});}
-var CFG={name:"مناد العربي",role:"صاحب وكالة متخصصة في الخدمات الرقمية",bio:"مطوّر تطبيقات مهتم بالتقنية في خدمة الدين والمسلم.",wa:"213673859426",email:(window.RAF_PAY_EMAIL||"menadlarbi10@gmail.com"),sources:["القرآن الكريم: تلاوات برواية ورش وحفص من مكتبات صوتية مخصصة للمصاحف","مواقيت الصلاة: حساب فلكي معتمد على إحداثيات مدينتك مع احتمال فارق دقائق","الأذكار والأدعية: نصوص مأخوذة من كتب الأذكار المأثورة","الإذاعات: إذاعة إنشاد وإذاعة أمجاد عبر منصة Zeno FM","البث المباشر من الحرمين: عبر منصة يوتيوب","المساعد الديني: نموذج ذكاء اصطناعي (Gemini) بنظام يجاوب بتوازن بين المذاهب مع الدليل"]};
+var CFG={name:"مناد العربي",role:"صاحب وكالة متخصصة في الخدمات الرقمية",bio:"مناد العربي، صاحب وكالة متخصصة في الخدمات الرقمية، ومؤسس ومطوّر لعدد من التطبيقات والمشاريع الرقمية المميزة. يمتلك مهارات متقدمة في توظيف أدوات الذكاء الاصطناعي والبرمجة، ويهتم بابتكار الحلول التقنية وتطوير المنتجات الرقمية، مع الحرص على الجمع بين الإبداع والجودة وسهولة الاستخدام.",wa:"213673859426",email:(window.RAF_PAY_EMAIL||"menadlarbi10@gmail.com"),sources:["القرآن الكريم: تلاوات برواية ورش وحفص من مكتبات صوتية مخصصة للمصاحف","مواقيت الصلاة: حساب فلكي معتمد على إحداثيات مدينتك مع احتمال فارق دقائق","الأذكار والأدعية: نصوص مأخوذة من كتب الأذكار المأثورة","الإذاعات: إذاعة إنشاد وإذاعة أمجاد عبر منصة Zeno FM","البث المباشر من الحرمين: عبر منصة يوتيوب","المساعد الديني: نموذج ذكاء اصطناعي (Gemini) بنظام يجاوب بتوازن بين المذاهب مع الدليل"]};
 fetch(FBP+"/raf_config/app?key="+FBKEY).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
  var f=d.fields||{};function sv(k,dv){return (f[k]&&f[k].stringValue)?f[k].stringValue:dv;}
  CFG.name=sv("founder",CFG.name);CFG.role=sv("role",CFG.role);CFG.bio=sv("bio",CFG.bio);CFG.wa=sv("wa",CFG.wa);CFG.email=sv("email",CFG.email);
