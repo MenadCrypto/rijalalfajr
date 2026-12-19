@@ -644,7 +644,8 @@ let S=Object.assign({},DEF,JSON.parse(localStorage.getItem("raf_settings")||"{}"
 /* ---------- SUBSCRIPTION (freemium) ---------- */
 const PREM_NOPREM=/[?&]noprem=1/.test(location.search);
 (function(){var f=document.getElementById("subFree");if(!f)return;f.addEventListener("click",function(){window.open("https://wa.me/213673859426?text="+encodeURIComponent("السلام عليكم، أني من مستخدمي تطبيق رجال الفجر وأريد الاستفادة من عرض أول 100 مشترك: سنة مجانية."),"_blank");});})();
-function isPrem(){if(PREM_NOPREM)return false;return localStorage.getItem("raf_grand")==="1"||Date.now()<+(localStorage.getItem("raf_premU")||0)||Date.now()<RAF_ACCT_PREM;}
+const PREM_FREE_UNTIL=new Date("2027-02-05T23:59:59+01:00").getTime();
+function isPrem(){if(PREM_NOPREM)return false;if(Date.now()<PREM_FREE_UNTIL)return true;return localStorage.getItem("raf_grand")==="1"||Date.now()<+(localStorage.getItem("raf_premU")||0)||Date.now()<RAF_ACCT_PREM;}
 const PREM_A="23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 function rafHash(x){let h=5381;for(let i=0;i<x.length;i++){h=((h*33)^PREM_A.indexOf(x[i]))>>>0;}return h>>>0;}
 function rafCodeOk(c){c=(c||"").trim().toUpperCase();const m=c.match(/^RAF-([1-9H])([A-Z2-9]{6})$/);if(!m)return false;const b=m[1]+m[2];return PREM_A[rafHash(b.slice(0,6))%32]===b[6];}
@@ -654,7 +655,7 @@ function renderSub(){const el=$("subStatus");if(!el)return;const buy=$("subBuy")
   el.innerHTML=g?'<div class="t1" style="color:var(--emerald);font-weight:800">النسخة الكاملة مفتوحة لديك مجانا</div><p class="muted" style="font-size:.75rem;margin-top:6px">أنت من المستخدمين الأوائل، شكرا لدعمك.</p>'
   :'<div class="t1" style="color:var(--emerald);font-weight:800">اشتراكك نشط</div><p class="muted" style="font-size:.75rem;margin-top:6px">ينتهي في '+new Date(u).toLocaleDateString("ar-DZ")+'</p>';
   if(buy)buy.style.display="none";}
- else{el.innerHTML='<div class="t1">أنت على النسخة المجانية</div><p class="muted" style="font-size:.75rem;margin-top:6px">البث المباشر والأذان المرفوع في الاشتراك السنوي الرمزي.</p>';if(buy)buy.style.display="";}try{renderAcct();}catch(e){}}
+ else{el.innerHTML='<div class="t1" style="color:var(--emerald);font-weight:800">كل الميزات مجانية</div><p class="muted" style="font-size:.75rem;margin-top:6px">كل ميزات التطبيق مفتوحة مجانا حتى 5 فيفير 2027، وبعدها تفتح بالاشتراك.</p>';if(buy)buy.style.display="";}try{renderAcct();}catch(e){}}
 
 /* ---------- ACCOUNT (Firebase Auth: register / login / reset) ---------- */
 var RAF_ACCT_PREM=0,RAF_USER=null;
@@ -1964,7 +1965,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v119";
+ window.RAF_CACHE="raf-v120";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
