@@ -297,7 +297,7 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
   </header>
   <!-- HOME -->
   <section class="screen active" id="screen-home">
-    <div class="mbar" id="betaBar" style="display:none"><div class="mtrack"><span>التطبيق في مرحلة تجريبية — الانطلاقة ستكون يوم الجمعة 01 جانفي 2027. شارك الرابط مع أصحابك</span><span>التطبيق في مرحلة تجريبية — الانطلاقة ستكون يوم الجمعة 01 جانفي 2027. شارك الرابط مع أصحابك</span></div></div>
+    <div class="mbar" id="betaBar" style="display:none"><div class="mtrack"><span>التطبيق في مرحلة تجريبية — الانطلاقة ستكون يوم الجمعة 01 جانفي 2027. شارك الرابط مع أصدقائك</span><span>التطبيق في مرحلة تجريبية — الانطلاقة ستكون يوم الجمعة 01 جانفي 2027. شارك الرابط مع أصدقائك</span></div></div>
     <div class="hero">
       <svg class="sky" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <path d="M0 160 Q100 120 200 150 T400 140 V200 H0 Z" fill="rgba(255,255,255,.05)"/>
@@ -2019,7 +2019,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v129";
+ window.RAF_CACHE="raf-v130";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
