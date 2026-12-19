@@ -721,7 +721,7 @@ function rafGateBuild(mode){var c=$("rafGateCard");if(!c)return;c.innerHTML="";
  var f1=document.createElement("div");f1.className="field";var l1=document.createElement("label");l1.textContent=tr("البريد الإلكتروني");f1.appendChild(l1);
  var em=document.createElement("input");em.id="gEmail";em.type="email";em.autocomplete="email";em.dir="ltr";f1.appendChild(em);c.appendChild(f1);
  var f2=document.createElement("div");f2.className="field";var l2=document.createElement("label");l2.textContent=tr("كلمة السر");f2.appendChild(l2);
- var pw=document.createElement("input");pw.id="gPass";pw.type="password";pw.autocomplete=mode==="reg"?"new-password":"current-password";pw.dir="ltr";f2.appendChild(pw);c.appendChild(pw);
+ var pw=document.createElement("input");pw.id="gPass";pw.type="password";pw.autocomplete=mode==="reg"?"new-password":"current-password";pw.dir="ltr";f2.appendChild(pw);c.appendChild(f2);
  var b=document.createElement("button");b.className="gbtn";b.type="button";b.textContent=tr(mode==="reg"?"إنشاء حساب":"تسجيل الدخول");
  b.onclick=function(){var em2=$("gEmail"),pw2=$("gPass");if(!em2||!pw2)return;var e=(em2.value||"").trim(),p=pw2.value||"";
   if(!e||!p){toast("أدخل البريد وكلمة السر");return;}
@@ -1964,7 +1964,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v118";
+ window.RAF_CACHE="raf-v119";
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
