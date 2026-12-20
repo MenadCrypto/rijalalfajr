@@ -293,7 +293,6 @@ var started=false;v.addEventListener("playing",function(){started=true;});setTim
   <div style="position:absolute;bottom:26px;left:0;right:0;text-align:center;direction:ltr;font-size:13px;font-weight:700;color:var(--gold2);opacity:.95;text-shadow:0 1px 6px rgba(0,0,0,.8)">By menad Larbi</div>
 </div>
 <div class="gate" id="rafGate">
-  <img src="mosque.png?v=2" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;z-index:0" alt="">
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,20,14,.5) 0%,rgba(3,20,14,.72) 100%);z-index:0"></div>
   <div class="gname" style="position:relative;z-index:1;text-shadow:0 2px 14px rgba(0,0,0,.95),0 1px 3px rgba(0,0,0,.9)">رجال الفجر</div>
   <div class="gslog" style="position:relative;z-index:1;text-shadow:0 2px 12px rgba(0,0,0,.95)">سجّل حسابك — اشتراكك يتبعك على أي هاتف</div>
@@ -801,7 +800,7 @@ function rafGateBuild(mode){var c=$("rafGateCard");if(!c)return;c.innerHTML="";
    RAF_AUTH.sendPasswordResetEmail(e).then(function(){toast("أُرسلت رسالة استعادة كلمة السر إلى بريدك");}).catch(function(er){toast(rafErr(er));});
   };c.appendChild(lk);}
 }
-function rafGateShow(mode){var g=$("rafGate");if(!g)return;var sk=$("rafGateSkip");if(sk)sk.onclick=function(){localStorage.setItem("raf_gate_skip","1");rafGateHide();toast("دخلت كزائر — الحساب متى شئت من الإعدادات");};rafGateBuild(mode||"login");g.classList.add("show");}
+function rafGateShow(mode){var g=$("rafGate");if(!g)return;if(document.getElementById("intro")){setTimeout(function(){rafGateShow(mode);},600);return;}var sk=$("rafGateSkip");if(sk)sk.onclick=function(){localStorage.setItem("raf_gate_skip","1");rafGateHide();toast("دخلت كزائر — الحساب متى شئت من الإعدادات");};rafGateBuild(mode||"login");g.classList.add("show");}
 function rafGateHide(){var g=$("rafGate");if(g)g.classList.remove("show");}
 function rafGoogle(){if(typeof RAF_AUTH==="undefined"||!RAF_AUTH){toast("تحقق من اتصال الإنترنت");return;}
  try{var p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
@@ -2031,7 +2030,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v141";
+ window.RAF_CACHE="raf-v142";
 if(window.RafBridge){if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}}if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}else if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
