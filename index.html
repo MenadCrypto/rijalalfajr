@@ -286,7 +286,6 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
 <body>
 <div class="splash" id="splash">
   <img src="splash.jpg?v=1" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0" alt="">
-  <div style="position:absolute;top:49%;left:0;right:0;text-align:center;font-size:1.05rem;font-weight:800;color:var(--gold2);text-shadow:0 2px 12px rgba(0,0,0,.95);padding:0 24px">استيقظ على طاعة الله، واجعل فجرَك بداية نورك</div>
   <div id="splashCopy" style="position:absolute;bottom:26px;left:0;right:0;text-align:center;direction:ltr;font-size:13px;font-weight:700;color:var(--gold2);opacity:.95;text-shadow:0 1px 6px rgba(0,0,0,.8)"></div>
 </div>
 <audio id="splashAud" src="audio/adhan-fajr-dz.mp3?v=1" preload="auto"></audio>
@@ -2060,7 +2059,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v173";
+ window.RAF_CACHE="raf-v177";
 if(window.RafBridge){if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}}if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}else if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
