@@ -1186,7 +1186,7 @@ function qbStartCompass(){
 /* ---------- END QIBLA ---------- */
 /* ---------- HARAMAIN LIVE ---------- */
 const LIVE_CH={mk:"UCos52azQNBgW63_9uDJoPDA",md:"UCROKYPep-UuODNwyipe6JMw"};
-const LIVE_VID={mk:"IsJTAdC3-Jw",md:"N49rpEA5DiQ"};
+const LIVE_VID={mk:"IsJTAdC3-Jw",md:"lsOqkXH9reI"};
 function renderLive(){const t=S.lvTab==="md"?"md":S.lvTab==="ns"?"ns":S.lvTab==="am"?"am":"mk";
  const RAD={ns:{src:"https://stream.zeno.fm/r7b3nzkzng8uv",lbl:"راديو إنشاد — بث مباشر لأناشيد 24 ساعة",page:"https://zeno.fm/radio/Enshaad/"},
             am:{src:"https://stream.zeno.fm/1wdw5mwf0rhvv",lbl:"راديو أمجاد — بث مباشر لأناشيد 24 ساعة",page:"https://zeno.fm/radio/amjaad-radio/"}};
@@ -2027,7 +2027,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v147";
+ window.RAF_CACHE="raf-v148";
 if(window.RafBridge){if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}}if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}else if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
