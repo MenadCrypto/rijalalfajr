@@ -280,7 +280,15 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
   <div style="position:absolute;bottom:66px;left:0;right:0;text-align:center;font-size:1.05rem;font-weight:800;color:var(--gold2);text-shadow:0 2px 12px rgba(0,0,0,.95);padding:0 24px">استيقظ على طاعة الله، واجعل فجرَك بداية نورك</div>
   <div style="position:absolute;bottom:26px;left:0;right:0;text-align:center;direction:ltr;font-size:13px;font-weight:700;color:var(--gold2);opacity:.95;text-shadow:0 1px 6px rgba(0,0,0,.8)">By menad Larbi</div>
 </div>
-<script>setTimeout(function(){var s=document.getElementById("splash");if(s)s.classList.add("hide");},5000);</script>
+<audio id="splashAud" src="audio/adhan-fajr-dz.mp3?v=1" preload="auto"></audio>
+<script>
+(function(){var s=document.getElementById("splash"),a=document.getElementById("splashAud");if(!s)return;var hid=false;function hide(){if(hid)return;hid=true;try{s.classList.add("hide");}catch(e){}}
+setTimeout(hide,25000);
+a.addEventListener("ended",function(){setTimeout(hide,300);});
+a.addEventListener("error",function(){setTimeout(hide,3500);});
+try{var p=a.play();if(p&&p.catch)p.catch(function(){setTimeout(hide,3500);});}catch(e){setTimeout(hide,3500);}
+})();
+</script>
 <div class="gate" id="rafGate">
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,20,14,.5) 0%,rgba(3,20,14,.72) 100%);z-index:0"></div>
   <div class="gname" style="position:relative;z-index:1;text-shadow:0 2px 14px rgba(0,0,0,.95),0 1px 3px rgba(0,0,0,.9)">رجال الفجر</div>
@@ -2019,7 +2027,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v143";
+ window.RAF_CACHE="raf-v144";
 if(window.RafBridge){if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}}if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}else if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
