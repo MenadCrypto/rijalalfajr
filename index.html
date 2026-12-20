@@ -593,8 +593,10 @@ try{var p=a.play();if(p&&p.catch)p.catch(function(){setTimeout(hide,3500);});}ca
         <button class="chip" data-abt="disclaimer">إخلاء المسؤولية</button>
       </div>
       <div id="abtBody" style="margin-top:10px"></div>
+      <p class="muted" id="abtCopy" style="font-size:.72rem;margin:10px 0 0;text-align:center"></p>
     </div>
   </section>
+  <script>(function(){var e=document.getElementById("abtCopy");if(e)e.textContent="\u00a9 "+(new Date().getFullYear())+" Menad Larbi";})();</script>
   <section class="screen" id="screen-support">
     <div class="card">
       <h2 class="sec">الدعم والمساعدة</h2>
@@ -2027,7 +2029,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v148";
+ window.RAF_CACHE="raf-v149";
 if(window.RafBridge){if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}}if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}else if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
