@@ -304,7 +304,7 @@ try{var p=a.play();if(p&&p.catch)p.catch(function(){setTimeout(hide,3500);});}ca
   </header>
   <!-- HOME -->
   <section class="screen active" id="screen-home">
-    <div class="mbar" id="betaBar" style="display:none"><div class="mtrack"><span>التطبيق في مرحلة تجريبية — الانطلاقة ستكون يوم الجمعة 01 جانفي 2027. شارك الرابط مع أصدقائك</span><span>التطبيق في مرحلة تجريبية — الانطلاقة ستكون يوم الجمعة 01 جانفي 2027. شارك الرابط مع أصدقائك</span></div></div>
+    <div class="mbar" id="betaBar" style="display:none"><div class="mtrack"><span>التطبيق في مرحلة تجريبية — الإطلاق الرسمي يوم الجمعة 01 جانفي 2027. شارك الرابط مع أصدقائك</span><span>التطبيق في مرحلة تجريبية — الإطلاق الرسمي يوم الجمعة 01 جانفي 2027. شارك الرابط مع أصدقائك</span></div></div>
     <div class="hero">
       <svg class="sky" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <path d="M0 160 Q100 120 200 150 T400 140 V200 H0 Z" fill="rgba(255,255,255,.05)"/>
@@ -2029,7 +2029,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v151";
+ window.RAF_CACHE="raf-v152";
 if(window.RafBridge){if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}}if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}else if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
