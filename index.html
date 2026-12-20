@@ -28,6 +28,16 @@ body{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;background:var(--bg);color
   background-image:radial-gradient(1200px 500px at 50% -10%, rgba(212,175,55,.10), transparent 60%);}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 input,select{font-family:inherit;font-size:1rem}
+#ctyField{position:relative}
+.cty-trig{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel2);color:var(--text);font-family:inherit;font-size:1rem;text-align:right}
+.cty-flag{width:24px;height:17px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.18);flex:none}
+#ctyName{flex:1;font-weight:700}
+.cty-chev{opacity:.55;font-size:.8rem}
+.cty-menu{position:absolute;top:calc(100% + 6px);right:0;left:0;z-index:80;max-height:320px;overflow-y:auto;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:6px}
+.cty-grp{font-size:.75rem;font-weight:800;color:var(--muted,#8a9);padding:8px 10px 4px}
+.cty-it{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:9px;font-size:.95rem;color:var(--text);text-align:right}
+.cty-it:hover{background:var(--panel2)}
+.cty-it.on{background:var(--panel2);font-weight:800}
 .splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
   background:linear-gradient(180deg,var(--emerald) 0%,var(--emerald2) 55%,var(--emerald3) 100%);color:var(--ivory);transition:opacity .7s}
 .splash .name{font-size:2rem;font-weight:900;letter-spacing:1px;color:var(--gold2)}
@@ -359,7 +369,7 @@ try{var p=a.play();if(p&&p.catch)p.catch(function(){setTimeout(hide,3500);});}ca
   <section class="screen" id="screen-prayer">
     <div class="card">
       <h2 class="sec">الموقع وطريقة الحساب</h2>
-      <div class="field"><label>الدولة</label><select id="countrySelect"></select></div>
+      <div class="field" id="ctyField"><label>الدولة</label><select id="countrySelect" style="display:none"></select><button type="button" id="ctyTrigger" class="cty-trig"><img id="ctyFlag" class="cty-flag" alt="" src="https://flagcdn.com/w40/dz.png"><span id="ctyName">الجزائر</span><span class="cty-chev">▾</span></button><div id="ctyMenu" class="cty-menu" hidden></div></div>
       <div class="field"><label>الولاية</label><select id="wilayaSelect"></select></div>
       <div class="field"><label>البلدية</label><select id="communeSelect"></select></div>
       <div class="field"><label>عواصم دول العالم</label><button class="btn ghost" id="capBtn" style="width:100%;margin-top:4px">🌍 عرض عواصم دول العالم حسب القارات</button><div class="muted" style="font-size:.8rem;margin-top:4px">اضغط على أي دولة لعرض مواقيت عاصمتها بتوقيتها المحلي</div><div id="capBox" style="display:none;margin-top:8px;max-height:320px;overflow:auto"></div></div>
@@ -1982,6 +1992,12 @@ function applySettings(){
  function fillLoc(){
   if(csel.value==="DZ"){wsel.innerHTML=DZ.map((w,i)=>'<option value="'+i+'">'+w[0]+" - "+w[1]+'</option>').join("");wsel.value=Math.min(S.wilaya,DZ.length-1);const w=DZ[+wsel.value];cs2.innerHTML=w[2].map((c,i)=>'<option value="'+i+'">'+c[0]+'</option>').join("");cs2.value=Math.min(S.commune,w[2].length-1);}
   else{const C=CTYS[csel.value];if((C.g===0||C.g===1)&&!C.f)loadCty(csel.value);wsel.innerHTML=C.r.map((r,i)=>'<option value="'+i+'">'+r[0]+'</option>').join("");wsel.value=Math.min(S.wr||0,C.r.length-1);const r=C.r[+wsel.value];cs2.innerHTML=r[1].map((c,i)=>'<option value="'+i+'">'+c[0]+'</option>').join("");cs2.value=Math.min(S.wc||0,r[1].length-1);}}
+function ctyFlagImg(k){return '<img class="cty-flag" loading="lazy" alt="" src="https://flagcdn.com/w40/'+k.toLowerCase()+'.png">";}
+function syncCty(){const k=csel.value||"DZ",C=CTYS[k],f=$("ctyFlag"),nm=$("ctyName");if(f){f.src="https://flagcdn.com/w40/"+k.toLowerCase()+".png";f.alt=C?C.n:k;}if(nm)nm.textContent=C?C.n:k;const m=$("ctyMenu");if(m&&!m.hidden){[...m.querySelectorAll(".cty-it")].forEach(b=>b.classList.toggle("on",b.dataset.k===k));}}
+function buildCtyMenu(){const m=$("ctyMenu");if(m.dataset.b)return;m.dataset.b=1;let h="";const strip=t=>{const i=t.indexOf(" ");return i<0?t:t.slice(i+1);};[...csel.children].forEach(el=>{if(el.tagName==="OPTGROUP"){h+='<div class="cty-grp">'+el.label+"</div>";[...el.children].forEach(x=>{h+='<button type="button" class="cty-it" data-k="'+x.value+'">'+ctyFlagImg(x.value)+"<span>"+strip(x.textContent)+"</span></button>";});}else{h+='<button type="button" class="cty-it" data-k="'+el.value+'">'+ctyFlagImg(el.value)+"<span>"+strip(el.textContent)+"</span></button>";}});m.innerHTML=h;}
+$("ctyTrigger").addEventListener("click",e=>{e.stopPropagation();const m=$("ctyMenu");buildCtyMenu();syncCty();m.hidden=!m.hidden;if(!m.hidden){const it=m.querySelector('.cty-it[data-k="'+csel.value+'"]');if(it)it.scrollIntoView({block:"center"});}});
+$("ctyMenu").addEventListener("click",e=>{const b=e.target.closest(".cty-it");if(!b)return;$("ctyMenu").hidden=true;if(csel.value!==b.dataset.k){csel.value=b.dataset.k;csel.dispatchEvent(new Event("change"));}});
+document.addEventListener("click",e=>{const m=$("ctyMenu");if(m&&!m.hidden&&!e.target.closest("#ctyMenu")&&!e.target.closest("#ctyTrigger"))m.hidden=true;});
  function loadCty(k){window.__cl=window.__cl||{};if(window.__cl[k]||CTYS[k].f)return;window.__cl[k]=1;const sc=document.createElement("script");sc.src="cty/"+k+".js?v=2";sc.onload=()=>{if(window.CTYFULL&&window.CTYFULL[k]&&csel.value===k&&CTYS[k].r!==window.CTYFULL[k]){CTYS[k].r=window.CTYFULL[k];CTYS[k].f=1;saveS();fillLoc();updateNextPrayer(new Date());renderMonthTable();loadWeather();}};document.head.appendChild(sc);}
  fillCty();fillLoc();
  csel.addEventListener("change",e=>{S.manual=null;const v=e.target.value;if(v==="DZ"){S.cty="DZ";if(typeof S.wilaya!=="number"){S.wilaya=ALG;S.commune=0;}}else{S.cty=v;S.wr=0;S.wc=0;}saveS();fillLoc();updateNextPrayer(new Date());renderMonthTable();loadWeather();toast("تم تغيير الدولة");});
@@ -2040,7 +2056,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v161";
+ window.RAF_CACHE="raf-v162";
 if(window.RafBridge){if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}}if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}else if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
