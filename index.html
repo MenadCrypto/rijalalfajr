@@ -54,14 +54,13 @@ html[data-theme="dark"] .gate .gbtn{background:var(--gold);color:#10241c}
 .gate .glink{display:block;width:100%;text-align:center;margin-top:10px;color:var(--muted);font-size:.85rem;font-weight:700}
 .gate .gskip{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;margin:auto;text-align:center;color:#cfe0d6;font-size:.85rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;z-index:1}
 .app{max-width:640px;margin:0 auto;padding:14px 14px 0}
-header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;background:linear-gradient(135deg,#e6c765 0%,#d4af37 45%,#b8912a 100%);border-radius:16px;padding:10px 14px;color:#231a05;box-shadow:0 2px 10px rgba(212,175,55,.35)}
-header.top h1{font-size:1.05rem;font-weight:900;color:#231a05}
-html[data-theme="dark"] header.top h1{color:#231a05}
-.topCopy{flex:1;text-align:center;font-size:.66rem;font-weight:700;color:#4a3708;white-space:nowrap}
+header.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+header.top h1{font-size:1.05rem;font-weight:900;color:var(--emerald)}
+html[data-theme="dark"] header.top h1{color:var(--gold2)}
 html[data-theme="dark"] #btnBack{color:var(--gold2)}
 .card{background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin-bottom:14px;border:1px solid var(--line)}
 .screen{display:none;animation:fade .35s}
-.mbar{overflow:hidden;white-space:nowrap;background:linear-gradient(90deg,#173a5e,#2d5a3d);color:#e9dfc8;font-size:.72rem;padding:5px 0;direction:rtl;border-bottom:1px solid rgba(255,255,255,.08)}
+.mbar{overflow:hidden;white-space:nowrap;background:linear-gradient(90deg,#e6c765,#d4af37,#b8912a);color:#231a05;font-size:.72rem;font-weight:700;padding:5px 0;direction:rtl;border-bottom:1px solid rgba(0,0,0,.15)}
 .mbar .mtrack{display:inline-flex;white-space:nowrap;animation:mbarMove 20s linear infinite}
 .mbar .mtrack span{flex:none;padding-inline-end:64px}
 @keyframes mbarMove{from{transform:translateX(0)}to{transform:translateX(50%)}}
@@ -299,7 +298,6 @@ try{var p=a.play();if(p&&p.catch)p.catch(function(){setTimeout(hide,3500);});}ca
 <div class="app">
   <header class="top">
     <div style="display:flex;align-items:center;gap:10px"><button id="btnBack" title="رجوع" aria-label="رجوع" style="display:none;width:32px;height:32px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:0;align-items:center;justify-content:center;color:var(--emerald)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><h1 id="appTitle">رجال الفجر</h1></div>
-    <div class="topCopy" id="topCopy"></div>
     <button id="btnMore" title="المزيد" aria-label="المزيد">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>
     </button>
@@ -598,7 +596,7 @@ try{var p=a.play();if(p&&p.catch)p.catch(function(){setTimeout(hide,3500);});}ca
       <p class="muted" id="abtCopy" style="font-size:.72rem;margin:10px 0 0;text-align:center"></p>
     </div>
   </section>
-  <script>(function(){var y=(new Date().getFullYear()),t="\u00a9 "+y+" Menad Larbi";var e=document.getElementById("abtCopy");if(e)e.textContent=t;var c=document.getElementById("topCopy");if(c)c.textContent=t;})();</script>
+  <script>(function(){var y=(new Date().getFullYear()),t="\u00a9 "+y+" Menad Larbi";var e=document.getElementById("abtCopy");if(e)e.textContent=t;var b=document.getElementById("betaBar");if(b){var sp=b.querySelectorAll(".mtrack span");for(var i=0;i<sp.length;i++){if(!sp[i].getAttribute("data-copy")){sp[i].textContent=sp[i].textContent+" \u2022 "+t;sp[i].setAttribute("data-copy","1");}}}})();</script>
   <section class="screen" id="screen-support">
     <div class="card">
       <h2 class="sec">الدعم والمساعدة</h2>
@@ -2031,7 +2029,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v150";
+ window.RAF_CACHE="raf-v151";
 if(window.RafBridge){if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}}if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}else if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
