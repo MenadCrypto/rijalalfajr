@@ -1509,7 +1509,7 @@ function ramUnit(n){if(S.lang==="ar")return n===1?"يوم واحد":n===2?"يو�
 function ramDayLine(day){const m={ar:"اليوم "+day+" من رمضان",fr:"Jour "+day+" de Ramadan",en:"Day "+day+" of Ramadan",es:"Día "+day+" de Ramadán",tr:"Ramazan'ın "+day+". günü",ur:"رمضان کا "+day+"واں دن"};return m[S.lang]||m.ar;}
 function ramDateTxt(d){try{return new Intl.DateTimeFormat(S.lang==="ar"?"ar":S.lang,{day:"numeric",month:"long",year:"numeric"}).format(d);}catch(_){return d.toLocaleDateString();}}
 function renderRamadan(){const el=$("ramInner");if(!el)return;const t=new Date();const p=ramPair();const days=Math.ceil((p.rm-t)/86400000);let head="";
- if(days>0){head='<div style="display:flex;align-items:center;gap:14px"><div style="min-width:78px;text-align:center;background:linear-gradient(135deg,#d4af37,#9a7b1e);color:#fff;border-radius:14px;padding:10px 8px"><div style="font-size:2rem;font-weight:800;line-height:1">'+days+'</div><div style="font-size:.75rem">'+ramUnit(days)+'</div></div><div><div class="t1">'+tr("باقي على دخول رمضان")+'</div><div class="t2 muted">'+ramDateTxt(p.rm)+" • "+tr("تقريبي")+'</div></div></div>';}
+ if(days>0){const ms=p.rm-t;const dD=Math.max(0,Math.floor(ms/86400000)),hH=Math.floor(ms%86400000/3600000),mM=Math.floor(ms%3600000/60000);const col=function(n,u){return '<div style="min-width:46px;text-align:center"><div style="font-size:1.5rem;font-weight:800;line-height:1">'+n+'</div><div style="font-size:.68rem;opacity:.92">'+u+'</div></div>';};head='<div style="display:flex;align-items:center;gap:14px"><div style="display:flex;gap:8px;background:linear-gradient(135deg,#d4af37,#9a7b1e);color:#fff;border-radius:14px;padding:10px 12px">'+col(dD,"يوم")+col(hH,"ساعة")+col(mM,"دقيقة")+'</div><div><div class="t1">'+tr("باقي على دخول رمضان")+'</div><div class="t2 muted">'+ramDateTxt(p.rm)+" • "+tr("تقريبي")+'</div></div></div>';}
  else{const day=Math.max(1,Math.min(30,Math.floor((t-stripT(p.rm))/86400000)+1));head='<div style="display:flex;align-items:center;gap:14px"><div style="font-size:2.4rem">🌙</div><div><div class="t1" style="color:var(--gold)">'+tr("رمضان مبارك")+'</div><div class="t2 muted">'+ramDayLine(day)+'</div></div></div>';}
  el.innerHTML=head;}
 $("ramCard").addEventListener("click",()=>{if($("btnRamadan"))$("btnRamadan").click();});
@@ -2040,7 +2040,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v155";
+ window.RAF_CACHE="raf-v156";
 if(window.RafBridge){if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}}if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}else if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
