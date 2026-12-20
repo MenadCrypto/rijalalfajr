@@ -278,6 +278,14 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
 #aiBar input{flex:1}
 .aiNote{background:#083023;border:1px dashed #1d5a45;border-radius:12px;padding:12px;text-align:center;font-size:.85rem;color:#9fc3b3}
 #aiChips{margin-top:10px}
+
+/* mosques near me */
+.mqCard{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.mqIco{font-size:1.5rem;flex-shrink:0}
+.mqInfo{flex:1;min-width:0}
+.mqName{font-weight:800;font-size:.95rem;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mqMeta{font-size:.78rem;color:var(--muted);margin-top:2px}
+.mqGo{background:#d4af37;color:#04120b;font-weight:800;font-size:.78rem;border:0;border-radius:10px;padding:8px 12px;text-decoration:none;flex-shrink:0}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
@@ -571,10 +579,20 @@ try{var p=a.play();if(p&&p.catch)p.catch(function(){setTimeout(hide,3500);});}ca
       </div>
     </div>
   </section>
+  <section class="screen" id="screen-mosque">
+    <div class="card">
+      <h2 class="sec">مسجد قريب مني</h2>
+      <p class="muted" id="mqLoc" style="font-size:.8rem;margin:2px 0 8px;text-align:center"></p>
+      <div id="mqStatus" style="text-align:center;font-size:.85rem;color:var(--gold2);padding:14px 4px"></div>
+      <div id="mqList" style="display:flex;flex-direction:column;gap:10px"></div>
+      <button class="btn" id="mqRefresh" style="margin-top:12px;width:100%">تحديث البحث</button>
+    </div>
+  </section>
   <section class="screen" id="screen-more">
     <div class="card">
       <h2 class="sec">المزيد</h2>
       <div class="moregrid">
+        <button data-go="mosque"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3c2.5 1.5 4 3.5 4 6H8c0-2.5 1.5-4.5 4-6zM4 21V11h16v10M4 21h16M9 21v-4h6v4"/></svg>المساجد القريبة</button>
         <button data-go="ai"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 01-8.5 8.5c-1.6 0-3.1-.4-4.4-1.2L3 20l1.2-5.1A8.5 8.5 0 1121 11.5z"/></svg>المساعد الديني</button>
 
         <button data-go="about"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 10h8M8 14h5"/></svg>من نحن</button>
@@ -1104,6 +1122,22 @@ function hifzSheet(){
 }
 /* ---------- NAV ---------- */
 let goStack=[];
+/* ---------- MOSQUES NEAR ME ---------- */
+function mqEsc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function mqDist(al,an,bl,bn){const R=6371,t=Math.PI/180,dl=(bl-al)*t,dn=(bn-an)*t,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(al*t)*Math.cos(bl*t)*Math.sin(dn/2)*Math.sin(dn/2);return 2*R*Math.asin(Math.sqrt(x));}
+function mqFmt(m){if(m<1000)return Math.round(m)+" م";const k=(m/1000).toFixed(1);return (k.endsWith(".0")?k.slice(0,-2):k)+" كم";}
+function mqGps(){return new Promise(function(res){try{if(!navigator.geolocation){res(null);return;}let fin=false;const to=setTimeout(function(){if(!fin){fin=true;res(null);}},8000);navigator.geolocation.getCurrentPosition(function(p){if(!fin){fin=true;clearTimeout(to);res({lat:p.coords.latitude,lng:p.coords.longitude});}},function(){if(!fin){fin=true;clearTimeout(to);res(null);}},{enableHighAccuracy:false,timeout:7500,maximumAge:60000});}catch(e){res(null);}});}
+function mqFetch(lat,lng){const q='[out:json][timeout:25];(node(around:5000,'+lat+','+lng+')["amenity"="place_of_worship"]["religion"="muslim"];way(around:5000,'+lat+','+lng+')["amenity"="place_of_worship"]["religion"="muslim"];node(around:5000,'+lat+','+lng+')["building"="mosque"];way(around:5000,'+lat+','+lng+')["building"="mosque"];);out center;';const eps=["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter"];const seq=async function(){for(let i=0;i<eps.length;i++){try{const ac=new AbortController();const tm=setTimeout(function(){ac.abort();},20000);const r=await fetch(eps[i],{method:"POST",body:"data="+encodeURIComponent(q),headers:{"Content-Type":"application/x-www-form-urlencoded"},signal:ac.signal});clearTimeout(tm);if(!r.ok)continue;const j=await r.json();if(j&&j.elements)return j.elements;}catch(e){}}return null;};return seq();}
+async function renderMosque(){const st=$("mqStatus"),ls=$("mqList"),lp=$("mqLoc");if(!st||!ls)return;ls.innerHTML="";st.textContent="جاري البحث عن المساجد القريبة…";const g=await mqGps();const L=(typeof loc==="function")?loc():null;let lat,lng,src;if(g){lat=g.lat;lng=g.lng;src="موقعك الحالي (GPS)";}else if(L){lat=L.lat;lng=L.lng;src="موقع الصلاة في الإعدادات";}else{st.textContent="ماكانش الموقع — حدد الدولة والبلدية في الإعدادات وعاود البحث";lp.textContent="";return;}
+ lp.textContent=src;
+ const els=await mqFetch(lat,lng);if(els===null){st.textContent="تعذر جلب المساجد — تأكد من الاتصال بالإنترنت وعاود البحث";return;}
+ const seen={};const list=[];for(const e of els){const la=(e.lat!==undefined)?e.lat:((e.center)?e.center.lat:undefined);const ln=(e.lon!==undefined)?e.lon:((e.center)?e.center.lng:undefined);if(la===undefined||ln===undefined)continue;const t=e.tags||{};const key=Math.round(la*100000)+"_"+Math.round(ln*100000);if(seen[key])continue;seen[key]=1;list.push({la:la,ln:ln,name:t["name:ar"]||t.name||"مسجد",street:t["addr:street"]||"",d:mqDist(lat,lng,la,ln)*1000});}
+ list.sort(function(a,b){return a.d-b.d;});const top=list.slice(0,30);
+ if(!top.length){st.textContent="ما لقيناش مساجد في دائرة 5 كم";return;}
+ st.textContent="لقينا "+top.length+" مسجد في دائرة 5 كم:";
+ ls.innerHTML=top.map(function(m){const gl="https://www.google.com/maps/dir/?api=1&destination="+m.la+","+m.ln;return '<div class="mqCard"><div class="mqIco">🕌</div><div class="mqInfo"><div class="mqName">'+mqEsc(m.name)+'</div><div class="mqMeta">'+mqFmt(m.d)+(m.street?" • "+mqEsc(m.street):"")+'</div></div><a class="mqGo" href="'+gl+'" target="_blank" rel="noopener">الاتجاهات</a></div>';}).join("");}
+var mqRf=$("mqRefresh");if(mqRf)mqRf.addEventListener("click",function(){renderMosque();});
+
 function go(name,fromBack){const cur=document.querySelector(".screen.active");const curName=cur?cur.id.replace("screen-",""):null;
  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
  $("screen-"+name).classList.add("active");
@@ -1111,7 +1145,7 @@ function go(name,fromBack){const cur=document.querySelector(".screen.active");co
  if(!fromBack&&curName&&curName!==name)goStack.push(curName);
  const bb=$("btnBack");if(bb)bb.style.display=(name==="home")?"none":"flex";
  if(!fromBack&&curName&&curName!==name)try{history.pushState({s:name},"")}catch(_){}
- if(typeof lvFsOn==="function"&&lvFsOn())lvFsOff();window.scrollTo(0,0);const _li=$("lvIfr");if(_li&&name!=="live"&&_li.getAttribute("src")){_li.removeAttribute("src");}const _au=$("lvAudio");if(_au&&name!=="live"){if(!_au.paused)_au.pause();_au.removeAttribute("src");}if(name==="qibla")renderQibla();if(name==="live")renderLive();if(name==="sub")renderSub();if(name==="share")renderShare();}
+ if(typeof lvFsOn==="function"&&lvFsOn())lvFsOff();window.scrollTo(0,0);const _li=$("lvIfr");if(_li&&name!=="live"&&_li.getAttribute("src")){_li.removeAttribute("src");}const _au=$("lvAudio");if(_au&&name!=="live"){if(!_au.paused)_au.pause();_au.removeAttribute("src");}if(name==="qibla")renderQibla();if(name==="live")renderLive();if(name==="sub")renderSub();if(name==="share")renderShare();if(name==="mosque")renderMosque();}
 function goBack(){const p=goStack.pop();go(p||"home",true);}
 $("btnBack").addEventListener("click",goBack);
 try{if(Date.now()<new Date("2027-01-01T00:00:00+01:00").getTime()){var _bb=document.getElementById("betaBar");if(_bb)_bb.style.display="";}}catch(e){}
@@ -2060,7 +2094,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v180";
+ window.RAF_CACHE="raf-v181";
 if(window.RafBridge){if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}}if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}else if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
