@@ -957,7 +957,7 @@ function tick(){
  $("homeDigital").innerHTML=disp+'<small id="homeSec">:'+pad2(Se)+'</small>';
  const g=new Intl.DateTimeFormat(S.lang==="ar"?"ar":S.lang,{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
  const hj=hijriOf(now);
- $("homeDate").innerHTML=g+'<br><span class="hijri">'+(hj?hj.d+" "+H_MONTHS[hj.m-1]+" "+hj.y+" هـ":"")+" — الإطلاق الرسمي: الجمعة 01 جانفي 2027</span>";
+ $("homeDate").innerHTML=g+'<br><span class="hijri">'+(hj?hj.d+" "+H_MONTHS[hj.m-1]+" "+hj.y+" هـ":"")+"</span>";
  drawAnalog(H,M,Se);applyClockStyle();
  updateNextPrayer(now);
  checkAlarms(now);
@@ -2040,7 +2040,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v159";
+ window.RAF_CACHE="raf-v160";
 if(window.RafBridge){if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}}if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}else if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
