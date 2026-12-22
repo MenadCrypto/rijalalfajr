@@ -872,7 +872,7 @@ function rafGoogle(){if(typeof RAF_AUTH==="undefined"||!RAF_AUTH){toast("تحق�
 
 if(typeof S.wilaya!=="number"){S.wilaya=ALG;S.commune=0;delete S.city;}
 if(!S.cty||(S.cty!=="DZ"&&!CTYS[S.cty]))S.cty="DZ";
-function saveS(){localStorage.setItem("raf_settings",JSON.stringify(S));}
+function saveS(){localStorage.setItem("raf_settings",JSON.stringify(S));azNativePack();}
 const $=id=>document.getElementById(id);
 function toast(m){m=tr(m);const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600);}
 /* ---------- HIJRI ---------- */
@@ -1500,9 +1500,35 @@ function azPGet(n){S.azP=S.azP||{};S.azP[n]=Object.assign({on:true,voice:"",iq:t
 function azFired(){try{return JSON.parse(localStorage.getItem("raf_azFired")||"{}")}catch(e){return{}}}
 function azMark(k){const f=azFired();f[k]=new Date().toDateString();const ks=Object.keys(f);while(ks.length>60){delete f[ks.shift()];}try{localStorage.setItem("raf_azFired",JSON.stringify(f));}catch(e){}}
 function azHas(k){try{return azFired()[k]===new Date().toDateString();}catch(e){return false;}}
+function azNativeAvail(){return typeof window!=="undefined"&&window.RafBridge&&typeof window.RafBridge.schedule==="function";}
+function azSndOf(v,style){v=v||S.adhanVoice||"built";if(typeof v==="string"&&v.startsWith("adv:")){const id=v.slice(4);return style==="short"?"tone":(id.indexOf("adhan2")===0?"adhan2":id.indexOf("adhan3")===0?"adhan3":"adhan1");}if(v==="file")return "adhan1";return "tone";}
+function azIqSnd(){const v=S.iqamaSound||"none";if(v==="none")return "none";if(typeof v==="string"&&v.startsWith("adv:")){const id=v.slice(4);return id.indexOf("adhan2")===0?"adhan2":id.indexOf("adhan3")===0?"adhan3":"adhan1";}if(v==="file")return "adhan1";return "tone";}
+function azNativePack(){
+ if(!azNativeAvail())return"";
+ try{
+  const evs=[];const names=["fajr","dhuhr","asr","maghrib","isha"];
+  for(let dayOff=0;dayOff<2;dayOff++){
+   const dt=new Date();dt.setDate(dt.getDate()+dayOff);
+   const l=loc();const tt=prayerTimes(dt,l.lat,l.lng,l.tz,S.method);
+   for(const n of names){const v=tt[n];if(v===null)continue;const p=azPGet(n);
+    const d=new Date(dt);d.setHours(Math.floor(v),Math.round((v%1)*60),0,0);
+    if(S.adhanOn&&p.on)evs.push(d.getTime()+"|a:"+dayOff+n+"|"+prName(n)+"|"+azSndOf(p.voice||S.adhanVoice,S.adhanStyle)+"|a");
+    if(S.iqamaOn&&p.iq){const id=new Date(d.getTime()+iqamaDelayOf(n)*60000);evs.push(id.getTime()+"|i:"+dayOff+n+"|"+prName(n)+"|"+azIqSnd()+"|i");}
+   }}
+  const cutoff=Date.now()-15000;
+  const kept=evs.filter(e=>parseInt(e.split("|")[0],10)>cutoff).sort((a,b)=>parseInt(a.split("|")[0],10)-parseInt(b.split("|")[0],10)).slice(0,24);
+  const packed=kept.join(";");
+  if(packed===window.__azLastPack)return"same";
+  window.__azLastPack=packed;
+  try{RafBridge.schedule(packed);}catch(e){}
+  return packed;
+ }catch(e){return"";}
+}
+
 function iqamaDelayOf(n){const p=azPGet(n);return p.del===-1?(p.delc||20):(p.del||S.iqamaDef||15);}
 function azLog(m){if(window.__rafTestTimes){(window.__azLog=window.__azLog||[]).push(m);}}
 function checkPrayerAudio(now){
+ if(azNativeAvail()){azNativePack();return;}
  const t=window.__rafTestTimes||todayTimes();const names=["fajr","dhuhr","asr","maghrib","isha"];
  const key=now.toDateString();
  for(const n of names){const v=t[n];if(v===null)continue;
@@ -2270,7 +2296,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 window.addEventListener("load",()=>{
  applySettings();
  try{updateOffCard();}catch(e){}
- window.RAF_CACHE="raf-v204";
+ window.RAF_CACHE="raf-v205";
 if(window.RafBridge){if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}}if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}else if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 function rafUpdCheck(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
