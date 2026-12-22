@@ -289,6 +289,7 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
 .mqMeta{font-size:.78rem;color:var(--muted);margin-top:2px}
 .mqGo{background:#d4af37;color:#04120b;font-weight:800;font-size:.78rem;border:0;border-radius:10px;padding:8px 12px;text-decoration:none;flex-shrink:0}
 </style>
+<script>window.__RAF_ERRS=[];window.addEventListener("error",function(e){window.__RAF_ERRS.push(String(e.message||e.type||"خطأ")+(e.lineno?"@"+e.lineno:""));},true);window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;window.__RAF_ERRS.push("وعد: "+((r&&r.message)||String(r)));});</script>
 </head>
 <body>
 <div class="splash" id="splash">
@@ -298,7 +299,7 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
 </div>
 <audio id="splashAud" src="audio/adhan-fajr-dz.mp3?v=1" preload="auto"></audio>
 <script>
-(function(){var s=document.getElementById("splash"),a=document.getElementById("splashAud");if(!s)return;var hid=false;function hide(){if(hid)return;hid=true;try{s.classList.add("hide");}catch(e){}}
+(function(){var s=document.getElementById("splash"),a=document.getElementById("splashAud");if(!s)return;var hid=false,t0=Date.now();function hide(){if(hid)return;var g=document.getElementById("rafGate");if(!g&&Date.now()-t0<40000){setTimeout(hide,250);return;}hid=true;try{s.classList.add("hide");}catch(e){}}
 setTimeout(hide,25000);
 a.addEventListener("ended",function(){setTimeout(hide,300);});
 a.addEventListener("error",function(){setTimeout(hide,3500);});
@@ -1197,7 +1198,7 @@ function installAppSheet(){
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
  installProgress('<p class="muted" style="text-align:center;font-size:.85rem;margin-top:8px">'+(ios?tr("على الآيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».",{}):tr("والمتصفح ما يسمحش بالتثبيت التلقائي الآن (غالبا التطبيق موجود عندك من قبل): من قائمة المتصفح (⋮) اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».",{}))+'</p>');}
 function installProgress(note){
- var AS=["./","./index.html","./manifest.json?v=13","./icon-192.png","./icon-192.png?v=12","./icon-512.png","./mosque.png","./intro.mp4","./splash.jpg","./quran-hafs.js","./quran-warsh.js","./raf-ai-config.js","./founder.jpg"];
+ var AS=["./","./index.html","./manifest.json?v=13","./icon-192.png","./icon-192.png?v=12","./icon-512.png","./mosque.png","./splash.jpg","./quran-hafs.js","./quran-warsh.js","./raf-ai-config.js","./founder.jpg"];
  openSheet('<div class="card"><h2 class="sec">'+tr("تحميل التطبيق")+'</h2><div style="height:10px;border-radius:6px;background:rgba(128,128,128,.25);overflow:hidden;margin:14px 0"><div id="insBar" style="height:100%;width:0;background:var(--gold,#c9a227);transition:width .25s"></div></div><p class="muted" id="insTxt" style="text-align:center;font-size:.85rem">'+tr("جارٍ تحميل ملفات التطبيق…")+'</p>'+(note||'')+''+'</div>');
  var bar=$("insBar"),t=$("insTxt"),done=0,fail=0;
  function prog(p){if(bar)bar.style.width=p+"%";if(t&&p<100)t.textContent=p+"%";}

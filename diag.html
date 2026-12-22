@@ -22,4 +22,27 @@ if("serviceWorker" in navigator){
 var s1=ms();fetch("index.html",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){add("تحميل الصفحة من الشبكة: نجح في "+(ms()-s1)+"ms ("+t.length+" حرف)");}).catch(function(e){add("تحميل الصفحة من الشبكة: فشل — "+e);});
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/const CACHE="([^"]+)"/);add("sw.js من الشبكة: "+(m?m[1]:"؟"));}).catch(function(e){add("sw.js: فشل — "+e);});
 setTimeout(function(){add("انتهى القياس — صوّر الشاشة");},9000);
-</script></body></html>
+</script>
+<script>
+(function(){
+ var f=document.createElement("iframe");
+ f.style.cssText="width:380px;height:640px;opacity:0;pointer-events:none;position:fixed;left:-9999px;top:0";
+ f.src="index.html?probe="+Date.now();document.body.appendChild(f);
+ function add(t){var d=document.createElement("div");d.textContent=t;d.style.color="#cfe8dc";d.style.margin="2px 0";var box=document.getElementById("diagList")||document.body;box.appendChild(d);}
+ setTimeout(function(){try{
+  var w=f.contentWindow,doc=w.document;
+  add("APP: الرابط="+w.location.pathname+w.location.search);
+  var errs=(w.__RAF_ERRS&&w.__RAF_ERRS.length)?w.__RAF_ERRS.slice(0,5).join(" | "):"لا شيء";
+  add("APP: أخطاء JS مسجلة: "+errs);
+  var sp=doc.getElementById("splash");
+  add("APP: السبلاش "+(sp?(sp.classList.contains("hide")?"مخفي (انتقل)":"لا يزال ظاهرا"):"مفقود"));
+  var g=doc.getElementById("rafGate");
+  add("APP: بوابة الدخول "+(g?(getComputedStyle(g).display!=="none"&&g.classList.contains("show")?"ظاهرة":(g.classList.contains("show")?"show بدون ظهور":"مخفية")):"مفقودة"));
+  add("APP: body display="+(doc.body?getComputedStyle(doc.body).display:"؟"));
+  var c=doc.getElementById("rafGateCard")||g&&g.querySelector(".card,section,div");
+  add("APP: بطاقة البوابة "+(c?"موجودة ("+c.querySelectorAll("*").length+" عنصر)":"مفقودة"));
+  add("APP: انتهى فحص التطبيق — قارن مع التقرير");
+ }catch(e){add("APP: فشل قراءة الإطار: "+e);}},16000);
+})();
+</script>
+</body></html>
