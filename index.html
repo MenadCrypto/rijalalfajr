@@ -1548,6 +1548,7 @@ function playIqamaSound(){
  startTone("short");setTimeout(stopTone,6000);
 }
 /* per-prayer adhan UI */
+const SVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.2 6.6a8 8 0 1 0 11.6 0"/></svg>';
 const AZ_NAMES=["fajr","dhuhr","asr","maghrib","isha"];
 function azVoiceOpts(){return '<option value="">'+tr("افتراضي")+'</option><option value="built">'+tr("نغمة مدمجة")+'</option><option value="file">'+tr("ملف مرفوع")+'</option><option value="adv:adhan1">أذان ١</option><option value="adv:adhan2">أذان ٢</option><option value="adv:adhan3">أذان ٣</option>';}
 function renderAzPrayers(){
@@ -2269,7 +2270,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 window.addEventListener("load",()=>{
  applySettings();
  try{updateOffCard();}catch(e){}
- window.RAF_CACHE="raf-v203";
+ window.RAF_CACHE="raf-v204";
 if(window.RafBridge){if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}}if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}else if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 function rafUpdCheck(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
