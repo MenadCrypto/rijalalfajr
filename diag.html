@@ -1,0 +1,25 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تشخيص المزمل</title>
+<style>body{background:#04120b;color:#e6ddc6;font-family:system-ui,sans-serif;font-size:17px;padding:16px;line-height:1.8;margin:0}h1{color:#d4af37;font-size:20px;margin:0 0 10px}li{margin:5px 0;word-break:break-all}</style></head>
+<body><h1>تشخيص تحميل المزمل</h1><ul id="log"></ul>
+<script>
+var t0=performance.now(),L=document.getElementById("log");
+function ms(){return Math.round(performance.now()-t0);}
+function add(s){var li=document.createElement("li");li.textContent="["+ms()+"ms] "+s;L.appendChild(li);}
+add("الصفحة وصلت وبدأت");
+try{var cn=navigator.connection;add("الاتصال: "+(navigator.onLine?"متصل":"غير متصل")+(cn?" / نوع: "+cn.effectiveType+" / سرعة: "+cn.downlink+"Mb / زمن: "+cn.rtt+"ms":""));}catch(e){add("الاتصال: خطأ في القراءة");}
+try{add("الجهاز: "+(navigator.userAgent.match(/Android[^;)]*/)||["؟"])[0]+" / "+(navigator.userAgent.match(/Chrome\/[0-9.]+/)||["؟"])[0]);}catch(e){}
+(function(){var i=new Image(),st=ms();i.onload=function(){add("صورة السبلاش: وصلت في "+(ms()-st)+"ms ("+i.naturalWidth+"x"+i.naturalHeight+")");};i.onerror=function(){add("صورة السبلاش: فشل التحميل");};i.src="splash.jpg?v=3&d="+Date.now();})();
+if("serviceWorker" in navigator){
+ if(navigator.serviceWorker.controller){
+  var c=navigator.serviceWorker.controller;add("يوجد كاش خدمة يتحكم الآن: "+c.scriptURL);
+  var got=false,tm=setTimeout(function(){if(!got)add("الكاش الخدمي ما جاوبش على السؤال (قديم بلا تحديث)");},2500);
+  try{c.postMessage({rafVer:1});}catch(e){}
+  navigator.serviceWorker.addEventListener("message",function(ev){if(ev.data&&ev.data.rafVer){got=true;clearTimeout(tm);add("نسخة الكاش الخدمي: "+ev.data.rafVer);}});
+ } else add("لا يوجد كاش خدمة يتحكم (جيد)");
+ try{navigator.serviceWorker.getRegistrations().then(function(rs){add("التسجيلات: "+rs.length+(rs.length?" — "+rs.map(function(r){return r.active?r.active.scriptURL:(r.installing?"جاري التثبيت":"بانتظار");}).join(" ، "):""));});}catch(e){}
+ if(window.caches&&caches.keys)caches.keys().then(function(ks){add("الكاشات المخزنة: "+(ks.length?ks.join(" ، "):"لا شيء"));});
+} else add("المتصفح ما يدعمش الكاش الخدمي");
+var s1=ms();fetch("index.html",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){add("تحميل الصفحة من الشبكة: نجح في "+(ms()-s1)+"ms ("+t.length+" حرف)");}).catch(function(e){add("تحميل الصفحة من الشبكة: فشل — "+e);});
+fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/const CACHE="([^"]+)"/);add("sw.js من الشبكة: "+(m?m[1]:"؟"));}).catch(function(e){add("sw.js: فشل — "+e);});
+setTimeout(function(){add("انتهى القياس — صوّر الشاشة");},9000);
+</script></body></html>
