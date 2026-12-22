@@ -11,16 +11,10 @@ self.addEventListener("fetch",e=>{
  var u=new URL(q.url);
  if(u.origin===location.origin){
   if(q.mode==="navigate"){
-  e.respondWith(new Promise(function(res){
-   var done=false;
-   var t=setTimeout(function(){if(done)return;done=true;caches.match(q,{ignoreSearch:true}).then(function(r){return r||caches.match("./index.html");}).then(res);},2500);
-   fetch(q).then(function(r){
-    if(r&&r.status===200){try{caches.open(CACHE).then(function(c){c.put(q,r.clone());});}catch(x){}}
-    if(!done){done=true;clearTimeout(t);res(r);}
-   },function(){
-    if(done)return;done=true;clearTimeout(t);
-    caches.match(q,{ignoreSearch:true}).then(function(r){return r||caches.match("./index.html");}).then(res);
-   });
+  e.respondWith(caches.match(q,{ignoreSearch:true}).then(function(hit){
+   function upd(){fetch(q).then(function(r){if(r&&r.status===200){try{caches.open(CACHE).then(function(c){c.put(q,r.clone());});}catch(x){}}}).catch(function(){});}
+   if(hit){upd();return hit;}
+   return caches.match("./index.html").then(function(h2){if(h2){upd();return h2;}return fetch(q).then(function(r){if(r&&r.status===200){try{caches.open(CACHE).then(function(c){c.put(q,r.clone());});}catch(x){}}return r;}).catch(function(){return Response.error();});});
   }));
   return;
  }
