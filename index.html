@@ -43,8 +43,6 @@ input,select{font-family:inherit;font-size:1rem}
 .splash .name{font-size:2rem;font-weight:900;letter-spacing:1px;color:var(--gold2)}
 .splash .slogan{font-size:.95rem;color:#e6ddc6;text-align:center;max-width:320px;line-height:1.9}
 .splash.hide{opacity:0;pointer-events:none}
-#offBtn{position:absolute;left:50%;transform:translateX(-50%);bottom:52px;z-index:6;background:#d4af37;color:#04120b;font-weight:800;font-size:.9rem;border:0;border-radius:12px;padding:11px 18px;box-shadow:0 4px 14px rgba(0,0,0,.55)}
-#offBtn[hidden]{display:none!important}
 /* auth gate */
 .gate{position:fixed;inset:0;z-index:150;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;background:linear-gradient(180deg,var(--emerald) 0%,var(--emerald2) 55%,var(--emerald3) 100%);color:var(--ivory)}
 .gate.show{display:flex}
@@ -289,29 +287,25 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
 .mqMeta{font-size:.78rem;color:var(--muted);margin-top:2px}
 .mqGo{background:#d4af37;color:#04120b;font-weight:800;font-size:.78rem;border:0;border-radius:10px;padding:8px 12px;text-decoration:none;flex-shrink:0}
 </style>
-<script>window.__RAF_ERRS=[];window.addEventListener("error",function(e){window.__RAF_ERRS.push(String(e.message||e.type||"خطأ")+(e.lineno?"@"+e.lineno:""));},true);window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;window.__RAF_ERRS.push("وعد: "+((r&&r.message)||String(r)));});</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 </head>
 <body>
 <div class="splash" id="splash">
   <img src="splash.jpg?v=3" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0" alt="">
   <div style="position:absolute;top:55%;left:0;right:0;text-align:center;font-size:1.05rem;font-weight:800;color:var(--gold2);text-shadow:0 2px 12px rgba(0,0,0,.95);padding:0 24px">استيقظ على طاعة الله، واجعل فجرَك بداية نورك</div>
-  <div id="splashCopy" style="position:absolute;bottom:12px;left:0;right:0;text-align:center;direction:ltr;font-size:13px;font-weight:700;color:var(--gold2);opacity:.95;text-shadow:0 1px 6px rgba(0,0,0,.8)"><button id="offBtn" type="button" hidden>فتح بدون إنترنت</button>
+  <div id="splashCopy" style="position:absolute;bottom:12px;left:0;right:0;text-align:center;direction:ltr;font-size:13px;font-weight:700;color:var(--gold2);opacity:.95;text-shadow:0 1px 6px rgba(0,0,0,.8)"></div>
 </div>
 <audio id="splashAud" src="audio/adhan-fajr-dz.mp3?v=1" preload="auto"></audio>
 <script>
-(function(){var s=document.getElementById("splash"),a=document.getElementById("splashAud");if(!s)return;var hid=false,t0=Date.now();function hide(){if(hid)return;var g=document.getElementById("rafGate");if(!g&&Date.now()-t0<40000){setTimeout(hide,250);return;}hid=true;try{s.classList.add("hide");}catch(e){}}
+(function(){var s=document.getElementById("splash"),a=document.getElementById("splashAud");if(!s)return;var hid=false;function hide(){if(hid)return;hid=true;try{s.classList.add("hide");}catch(e){}}
 setTimeout(hide,25000);
 a.addEventListener("ended",function(){setTimeout(hide,300);});
 a.addEventListener("error",function(){setTimeout(hide,3500);});
 try{var p=a.play();if(p&&p.catch)p.catch(function(){setTimeout(hide,3500);});}catch(e){setTimeout(hide,3500);}
 })();
 </script>
-<script>
-(function(){var b=document.getElementById("offBtn");if(!b)return;function set(){b.hidden=!!navigator.onLine;}set();window.addEventListener("online",set);window.addEventListener("offline",set);b.addEventListener("click",function(){try{var a=document.getElementById("splashAud");if(a)a.pause();}catch(e){}b.hidden=true;var sp=document.getElementById("splash");if(sp)sp.classList.add("hide");});})();
-</script>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 <div class="gate" id="rafGate">
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,20,14,.5) 0%,rgba(3,20,14,.72) 100%);z-index:0"></div>
   <div class="gname" style="position:relative;z-index:1;text-shadow:0 2px 14px rgba(0,0,0,.95),0 1px 3px rgba(0,0,0,.9)">المزمل</div>
@@ -1193,13 +1187,13 @@ window.addEventListener("appinstalled",()=>{installEvt=null;toast("تم تثبي
 function installAppSheet(){
  const st=window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches;
  if(st||(navigator.standalone===true)){installProgress('<p class="muted" style="text-align:center;font-size:.85rem;margin-top:8px">'+tr("التطبيق مثبت بالفعل على جهازك، والشريط يتأكد أن كل الملفات موجودة للعمل بلا أنترنيت.",{})+'</p>');return;}
- if(installEvt){openSheet('<div class="card"><h2 class="sec">'+tr("تحميل التطبيق")+'</h2><p class="muted">'+tr("ثبّت التطبيق على هاتفك ليعمل بسرعة وبدون إنترنت، ويظهر أيقونة في الشاشة الرئيسية.")+'</p><button class="btn gold" id="btnDoInstall" style="width:100%;margin-top:10px">'+tr("تثبيت الآن")+'</button>'+''+'</div>');
+ if(installEvt){openSheet('<div class="card"><h2 class="sec">'+tr("تحميل التطبيق")+'</h2><p class="muted">'+tr("ثبّت التطبيق على هاتفك ليعمل بسرعة وبدون إنترنت، ويظهر أيقونة في الشاشة الرئيسية.")+'</p><button class="btn gold" id="btnDoInstall" style="width:100%;margin-top:10px">'+tr("تثبيت الآن")+'</button>'+'<a class="btn gold" href="raf-app-v12.apk" download style="width:100%;margin-top:10px;display:block;text-align:center;text-decoration:none">'+tr("تحميل ملف التطبيق (APK)",{})+'</a>'+'</div>');
   const b=$("btnDoInstall");if(b)b.addEventListener("click",()=>{try{installEvt.prompt();}catch(_){}if(installEvt.userChoice)installEvt.userChoice.then(function(ch){installEvt=null;if(ch&&ch.outcome==="accepted")installProgress();});});return;}
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
  installProgress('<p class="muted" style="text-align:center;font-size:.85rem;margin-top:8px">'+(ios?tr("على الآيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».",{}):tr("والمتصفح ما يسمحش بالتثبيت التلقائي الآن (غالبا التطبيق موجود عندك من قبل): من قائمة المتصفح (⋮) اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».",{}))+'</p>');}
 function installProgress(note){
- var AS=["./","./index.html","./manifest.json?v=13","./icon-192.png","./icon-192.png?v=12","./icon-512.png","./mosque.png","./splash.jpg","./quran-hafs.js","./quran-warsh.js","./raf-ai-config.js","./founder.jpg"];
- openSheet('<div class="card"><h2 class="sec">'+tr("تحميل التطبيق")+'</h2><div style="height:10px;border-radius:6px;background:rgba(128,128,128,.25);overflow:hidden;margin:14px 0"><div id="insBar" style="height:100%;width:0;background:var(--gold,#c9a227);transition:width .25s"></div></div><p class="muted" id="insTxt" style="text-align:center;font-size:.85rem">'+tr("جارٍ تحميل ملفات التطبيق…")+'</p>'+(note||'')+''+'</div>');
+ var AS=["./","./index.html","./manifest.json?v=13","./icon-192.png","./icon-192.png?v=12","./icon-512.png","./mosque.png","./intro.mp4","./splash.jpg","./quran-hafs.js","./quran-warsh.js","./raf-ai-config.js","./founder.jpg"];
+ openSheet('<div class="card"><h2 class="sec">'+tr("تحميل التطبيق")+'</h2><div style="height:10px;border-radius:6px;background:rgba(128,128,128,.25);overflow:hidden;margin:14px 0"><div id="insBar" style="height:100%;width:0;background:var(--gold,#c9a227);transition:width .25s"></div></div><p class="muted" id="insTxt" style="text-align:center;font-size:.85rem">'+tr("جارٍ تحميل ملفات التطبيق…")+'</p>'+(note||'')+'<a class="btn gold" href="raf-app-v12.apk" download style="width:100%;margin-top:10px;display:block;text-align:center;text-decoration:none">'+tr("تحميل ملف التطبيق (APK)",{})+'</a>'+'</div>');
  var bar=$("insBar"),t=$("insTxt"),done=0,fail=0;
  function prog(p){if(bar)bar.style.width=p+"%";if(t&&p<100)t.textContent=p+"%";}
  function one(u){return fetch(u,{cache:"reload",headers:{"x-inspull":"1"}}).then(function(res){
@@ -2116,16 +2110,15 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 /* ---------- BOOT ---------- */
 window.addEventListener("load",()=>{
  applySettings();
- window.RAF_CACHE="raf-v199";
+ window.RAF_CACHE="raf-v195";
 if(window.RafBridge){if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}}if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}else if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
-(function(){if(!("serviceWorker" in navigator)||window.RafBridge)return;var c=null;try{c=navigator.serviceWorker.controller;}catch(e){}if(!c||!c.postMessage)return;if(sessionStorage.getItem("rafKill"))return;var done=false;function kill(){if(done)return;done=true;try{sessionStorage.setItem("rafKill","1");}catch(e){}var p=navigator.serviceWorker.getRegistrations?navigator.serviceWorker.getRegistrations():Promise.resolve([]);p.then(function(rs){rs.forEach(function(r){try{r.unregister();}catch(e){}});});if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf("raf-v")===0)caches.delete(k);});});setTimeout(function(){location.reload();},400);}try{c.postMessage({rafVer:1});}catch(e){kill();return;}var to=setTimeout(kill,2500);navigator.serviceWorker.addEventListener("message",function(ev){try{if(!ev||!ev.data||!ev.data.rafVer)return;done=true;clearTimeout(to);if(ev.data.rafVer!==window.RAF_CACHE)kill();}catch(e){}});})();
 (function(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
  var m=(t.match(/const CACHE="([a-z0-9-]+)"/)||[])[1];
  if(m&&window.RAF_CACHE&&m!==window.RAF_CACHE){sessionStorage.setItem("rafUpd","1");
   var p=navigator.serviceWorker.getRegistrations?navigator.serviceWorker.getRegistrations():Promise.resolve([]);
   p.then(function(rs){rs.forEach(function(r){r.unregister();});});
-  if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf("raf-v")===0)caches.delete(k);});});
+  if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});
   setTimeout(function(){location.reload();},400);}
 }).catch(function(){});})();
  loadFileUrls().then(()=>{renderAlarms();renderNasheeds();});
