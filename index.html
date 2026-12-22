@@ -417,9 +417,7 @@ try{var p=a.play();if(p&&p.catch)p.catch(function(){setTimeout(hide,3500);});}ca
       <div class="row"><div class="t1">أذان عند دخول الوقت</div><label class="tgl"><input type="checkbox" id="adhanOn" checked><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.2 6.6a8 8 0 1 0 11.6 0"/></svg></i></label></div>
       <div class="row"><div class="t1">نوع الأذان</div><select id="adhanStyle" style="width:auto"><option value="full">الأذان كاملاً</option><option value="short">تنبيه قصير</option></select></div>
       <div class="row"><div class="t1">صوت الأذان</div><div style="display:flex;gap:6px;align-items:center"><select id="adhanVoice" style="width:auto"><option value="built">نغمة مدمجة</option><option value="file">ملف مرفوع</option><optgroup label="أصوات الأذان"><option value="adv:adhan1">أذان ١</option><option value="adv:adhan2">أذان ٢</option><option value="adv:adhan3">أذان ٣</option></optgroup></select><button class="btn small ghost" id="btnAdhanFile">رفع ملف</button><button class="btn small ghost" id="btnAzTest" title="تجربة الصوت">▶</button><input type="file" id="adhanFileInput" accept="audio/*" style="display:none"></div></div>
-      <div class="row"><div class="t1">إشعار قبل الصلاة</div><select id="notifyBefore" style="width:auto"><option value="0">بلا</option><option value="5">5 دقائق</option><option value="10">10 دقائق</option><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option></select></div>
-      <div class="row"><div class="t1">إشعار وقت الصلاة</div><label class="tgl"><input type="checkbox" id="notifyAt" checked><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.2 6.6a8 8 0 1 0 11.6 0"/></svg></i></label></div>
-    </div>
+                </div>
     <div class="card">
       <h2 class="sec">منبه إقامة الصلاة</h2>
       <div class="row"><div class="t1">تنبيه بعد الأذان</div><label class="tgl"><input type="checkbox" id="iqamaOn"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.2 6.6a8 8 0 1 0 11.6 0"/></svg></i></label></div>
@@ -1025,7 +1023,6 @@ function tick(){
  updateNextPrayer(now);
  checkAlarms(now);
  checkPrayerAudio(now);
- checkPrayerNotify(now);
 }
 function applyClockStyle(){const w=document.querySelector(".analog-wrap"),el=$("homeDigital");if(!w||!el)return;if(S.clockStyle==="digital"){w.style.display="none";el.style.fontSize="3.6rem";}else{w.style.display="flex";el.style.fontSize="2.2rem";}}
 function drawAnalog(H,M,Se){
@@ -1534,24 +1531,10 @@ function checkPrayerAudio(now){
  for(const n of names){const v=t[n];if(v===null)continue;
   const d=new Date(now);d.setHours(Math.floor(v),Math.round((v%1)*60),0,0);
   const p=azPGet(n);
-  if(S.notifyBefore>0&&S.notify&&Notification&&Notification.permission==="granted"){
-   const nb=new Date(d.getTime()-S.notifyBefore*60000);
-   const kb="nb"+key+n;
-   if(Math.abs(nb-now)<60000&&!window["_"+kb]){window["_"+kb]=1;try{new Notification("المزمل",{body:tr("تبقى ")+S.notifyBefore+tr(" دقائق على صلاة ")+prName(n)});}catch(e){}}}
   const k="a:"+n;
   if(S.adhanOn&&p.on&&Math.abs(d-now)<60000&&!azHas(k)){azMark(k);azLog("adhan:"+n);playAdhan(n,p.voice||S.adhanVoice);}
   if(S.iqamaOn&&p.iq){const id=new Date(d.getTime()+iqamaDelayOf(n)*60000);const ki="i:"+n;
    if(Math.abs(id-now)<60000&&!azHas(ki)){azMark(ki);azLog("iqama:"+n);fireIqama(n);}}
- }
-}
-function checkPrayerNotify(now){
- if(!S.notifyAt||!S.notify||!window.Notification||Notification.permission!=="granted")return;
- const t=window.__rafTestTimes||todayTimes();const names=["fajr","dhuhr","asr","maghrib","isha"];
- const key=now.toDateString();
- for(const n of names){const v=t[n];if(v===null)continue;
-  const d=new Date(now);d.setHours(Math.floor(v),Math.round((v%1)*60),0,0);
-  const k="at"+key+n;
-  if(Math.abs(d-now)<60000&&!window[k]){window[k]=1;try{new Notification("المزمل",{body:tr("حان الآن وقت صلاة ")+prName(n)});}catch(e){}}
  }
 }
 function playAdhan(prayerName,voice){
@@ -2238,14 +2221,12 @@ document.addEventListener("click",e=>{const m=$("ctyMenu");if(m&&!m.hidden&&!e.t
  ms.addEventListener("change",e=>{S.method=e.target.value;saveS();updateNextPrayer(new Date());renderMonthTable();});
  if(S.manual){$("latManual").value=S.manual.lat;$("lngManual").value=S.manual.lng;$("tzManual").value=S.manual.tz;}
  ["latManual","lngManual","tzManual"].forEach(id=>$(id).addEventListener("change",()=>{if($("latManual").value&&$("lngManual").value){S.manual={lat:$("latManual").value,lng:$("lngManual").value,tz:$("tzManual").value||1};saveS();updateNextPrayer(new Date());renderMonthTable();}}));
- $("adhanOn").checked=S.adhanOn;$("adhanStyle").value=S.adhanStyle;$("adhanVoice").value=S.adhanVoice;$("notifyBefore").value=S.notifyBefore;const na=$("notifyAt");if(na)na.checked=S.notifyAt!==false;syncIqamaUI();renderAzPrayers();
+ $("adhanOn").checked=S.adhanOn;$("adhanStyle").value=S.adhanStyle;$("adhanVoice").value=S.adhanVoice;syncIqamaUI();renderAzPrayers();
  $("fajrAlarmOn").checked=S.fajrAlarm;$("fajrBeforeMin").value=S.fajrBeforeMin;$("fajrGradual").checked=S.fajrGradual;const ftEl=$("fajrTone");if(ftEl){ftEl.innerHTML=fajrToneOptions();try{ftEl.value=S.fajrTone||"adhan";}catch(err){}}
 }
 $("adhanOn").addEventListener("change",e=>{S.adhanOn=e.target.checked;saveS();});
 $("adhanStyle").addEventListener("change",e=>{S.adhanStyle=e.target.value;saveS();});
 $("adhanVoice").addEventListener("change",e=>{S.adhanVoice=e.target.value;saveS();});
-$("notifyBefore").addEventListener("change",e=>{S.notifyBefore=+e.target.value;saveS();});
-$("notifyAt").addEventListener("change",e=>{S.notifyAt=e.target.checked;saveS();if(S.notifyAt&&"Notification" in window&&Notification.permission!=="granted")Notification.requestPermission().then(p=>{S.notify=p==="granted";saveS();});});
 $("iqamaOn").addEventListener("change",e=>{S.iqamaOn=e.target.checked;saveS();});
 $("iqamaDef").addEventListener("change",e=>{S.iqamaDef=+e.target.value;saveS();syncIqamaUI();});
 $("iqamaDefC").addEventListener("change",e=>{S.iqamaDefC=Math.min(120,Math.max(1,+e.target.value||20));e.target.value=S.iqamaDefC;saveS();});
@@ -2296,7 +2277,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 window.addEventListener("load",()=>{
  applySettings();
  try{updateOffCard();}catch(e){}
- window.RAF_CACHE="raf-v205";
+ window.RAF_CACHE="raf-v206";
 if(window.RafBridge){if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}}if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}else if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 function rafUpdCheck(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
