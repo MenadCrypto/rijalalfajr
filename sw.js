@@ -45,3 +45,5 @@ self.addEventListener("fetch",e=>{
   return fetch(q).then(function(r){if(r&&r.status===200&&r.type!=="error"){try{c.put(q,r.clone());}catch(x){}}return r;}).catch(function(){return Response.error();});
  });}));
 });
+
+self.addEventListener("message",function(e){try{if(e.data&&e.data.rafVer&&e.source&&e.source.postMessage)e.source.postMessage({rafVer:CACHE});}catch(_){}});
