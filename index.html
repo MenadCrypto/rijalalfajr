@@ -2193,7 +2193,7 @@ function applySettings(){
  document.documentElement.dataset.theme=S.theme;applyColors();applyFont();applyLang();
  const csel=$("countrySelect"),wsel=$("wilayaSelect"),cs2=$("communeSelect");
  function fillCty(){const GI=[0,1,2],GL=["الدول العربية","الدول الإسلامية","باقي دول العالم"];
-  csel.innerHTML='<option value="DZ">الجزائر</option><option value="TN">تونس</option>'+GI.map((gi,ix)=>{const ks=Object.keys(CTYS).filter(k=>CTYS[k].g===gi&&k!=="TN").sort((a,b)=>(a==="EH"?-1:b==="EH"?1:0)||CTYS[a].n.localeCompare(CTYS[b].n,"ar"));return ks.length?'<optgroup label="'+GL[ix]+'">'+ks.map(k=>'<option value="'+k+'">'+CTYS[k].n+'</option>').join("")+'</optgroup>':"";}).join("");
+  csel.innerHTML='<option value="DZ">الجزائر</option><option value="TN">تونس</option><option value="PS">فلسطين</option>'+GI.map((gi,ix)=>{let ks=Object.keys(CTYS).filter(k=>CTYS[k].g===gi&&k!=="TN"&&k!=="PS").sort((a,b)=>(a==="EH"?-1:b==="EH"?1:0)||CTYS[a].n.localeCompare(CTYS[b].n,"ar"));if(gi===0){const ai=ks.indexOf("AE");if(ai>-1){ks.splice(ai,1);ks.splice(5,0,"AE");}}return ks.length?'<optgroup label="'+GL[ix]+'">'+ks.map(k=>'<option value="'+k+'">'+CTYS[k].n+'</option>').join("")+'</optgroup>':"";}).join("");
   csel.value=(S.cty&&S.cty!=="DZ"&&CTYS[S.cty])?S.cty:"DZ";}
  function fillLoc(){
   if(csel.value==="DZ"){wsel.innerHTML=DZ.map((w,i)=>'<option value="'+i+'">'+w[0]+" - "+w[1]+'</option>').join("");wsel.value=Math.min(S.wilaya,DZ.length-1);const w=DZ[+wsel.value];cs2.innerHTML=w[2].map((c,i)=>'<option value="'+i+'">'+c[0]+'</option>').join("");cs2.value=Math.min(S.commune,w[2].length-1);}
@@ -2277,7 +2277,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 window.addEventListener("load",()=>{
  applySettings();
  try{updateOffCard();}catch(e){}
- window.RAF_CACHE="raf-v206";
+ window.RAF_CACHE="raf-v207";
 if(window.RafBridge){if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}}if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}else if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 function rafUpdCheck(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
