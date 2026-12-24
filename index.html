@@ -398,10 +398,28 @@ try{var p=a.play();if(p&&p.catch)p.catch(function(){setTimeout(hide,3500);});}ca
       <div class="field"><label>عواصم دول العالم</label><button class="btn ghost" id="capBtn" style="width:100%;margin-top:4px">🌍 عرض عواصم دول العالم حسب القارات</button><div class="muted" style="font-size:.8rem;margin-top:4px">اضغط على أي دولة لعرض مواقيت عاصمتها بتوقيتها المحلي</div><div id="capBox" style="display:none;margin-top:8px;max-height:320px;overflow:auto"></div></div>
       <div class="field"><label>طريقة الحساب</label><select id="methodSelect">
         <option value="MWL">رابطة العالم الإسلامي</option>
+        <option value="ISNA">الجمعية الإسلامية لأمريكا الشمالية (ISNA)</option>
         <option value="EGYPT">الهيئة المصرية العامة للمساحة</option>
-        <option value="KARACHI">جامعة العلوم الإسلامية، كراتشي</option>
-        <option value="ISNA">الجمعية الإسلامية لأمريكا الشمالية</option>
-        <option value="MAKKAH">أم القرى (مكة)</option>
+        <option value="MAKKAH">أم القرى — مكة المكرمة</option>
+        <option value="KARACHI">جامعة العلوم الإسلامية — كراتشي</option>
+        <option value="TEHRAN">معهد الجيوفيزياء — جامعة طهران</option>
+        <option value="JAFARI">معهد ليفا — قم (الشيعة الإثنا عشرية)</option>
+        <option value="GULF">إقليم الخليج العربي</option>
+        <option value="KUWAIT">وزارة الأوقاف — الكويت</option>
+        <option value="QATAR">وزارة الأوقاف — قطر</option>
+        <option value="SINGAPORE">المجلس الإسلامي — سنغافورة (MUIS)</option>
+        <option value="FRANCE">اتحاد المنظمات الإسلامية — فرنسا (UOIF)</option>
+        <option value="TURKEY">رئاسة الشؤون الدينية — تركيا (ديانت)</option>
+        <option value="RUSSIA">الإدارة الروحية لمسلمي روسيا</option>
+        <option value="MOONSIGHTING">لجنة رؤية الهلال العالمية</option>
+        <option value="DUBAI">الهيئة الدولية للاعتماد — دبي</option>
+        <option value="JAKIM">إدارة التنمية الإسلامية — ماليزيا (JAKIM)</option>
+        <option value="TUNISIA">وزارة الشؤون الدينية — تونس</option>
+        <option value="ALGERIA">وزارة الشؤون الدينية والأوقاف — الجزائر</option>
+        <option value="KEMENAG">وزارة الشؤون الدينية — إندونيسيا</option>
+        <option value="MOROCCO">وزارة الأوقاف والشؤون الإسلامية — المغرب</option>
+        <option value="PORTUGAL">الجماعة الإسلامية — لشبونة (البرتغال)</option>
+        <option value="JORDAN">وزارة الأوقاف — الأردن</option>
       </select></div>
       <div class="field"><label>أو تحديد يدوي: خط العرض، خط الطول، فارق التوقيت</label>
         <div style="display:flex;gap:8px"><input type="number" id="latManual" step="0.001" placeholder="خط العرض"><input type="number" id="lngManual" step="0.001" placeholder="خط الطول"><input type="number" id="tzManual" step="0.5" placeholder="UTC±"></div>
@@ -739,13 +757,34 @@ const CITIES=[
 ];
 const METHODS={
  MWL:{fajr:18,isha:17,label:"رابطة العالم الإسلامي"},
- EGYPT:{fajr:19.5,isha:17.5,label:"الهيئة المصرية"},
- KARACHI:{fajr:18,isha:18,label:"كراتشي"},
- ISNA:{fajr:15,isha:15,label:"أمريكا الشمالية"},
- MAKKAH:{fajr:18.5,ishaMin:90,label:"أم القرى"}
+ ISNA:{fajr:15,isha:15,label:"الجمعية الإسلامية لأمريكا الشمالية (ISNA)"},
+ EGYPT:{fajr:19.5,isha:17.5,label:"الهيئة المصرية العامة للمساحة"},
+ MAKKAH:{fajr:18.5,ishaMin:90,ishaMinRamadan:120,label:"أم القرى — مكة المكرمة"},
+ KARACHI:{fajr:18,isha:18,asr:2,label:"جامعة العلوم الإسلامية — كراتشي"},
+ TEHRAN:{fajr:17.7,isha:14,maghribAngle:4.5,label:"معهد الجيوفيزياء — جامعة طهران"},
+ JAFARI:{fajr:16,isha:14,maghribAngle:4,label:"معهد ليفا — قم (الشيعة الإثنا عشرية)"},
+ GULF:{fajr:19.5,ishaMin:90,label:"إقليم الخليج العربي"},
+ KUWAIT:{fajr:18,isha:17.5,label:"وزارة الأوقاف — الكويت"},
+ QATAR:{fajr:18,ishaMin:90,label:"وزارة الأوقاف — قطر"},
+ SINGAPORE:{fajr:20,isha:18,label:"المجلس الإسلامي — سنغافورة (MUIS)"},
+ FRANCE:{fajr:12,isha:12,label:"اتحاد المنظمات الإسلامية — فرنسا (UOIF)"},
+ TURKEY:{fajr:18,isha:17,label:"رئاسة الشؤون الدينية — تركيا (ديانت)"},
+ RUSSIA:{fajr:16,isha:15,label:"الإدارة الروحية لمسلمي روسيا"},
+ MOONSIGHTING:{fajr:18,isha:18,label:"لجنة رؤية الهلال العالمية"},
+ DUBAI:{fajr:18.2,isha:18.2,label:"الهيئة الدولية للاعتماد — دبي"},
+ JAKIM:{fajr:20,isha:18,label:"إدارة التنمية الإسلامية — ماليزيا (JAKIM)"},
+ TUNISIA:{fajr:18,isha:18,label:"وزارة الشؤون الدينية — تونس"},
+ ALGERIA:{fajr:18,isha:17,label:"وزارة الشؤون الدينية والأوقاف — الجزائر"},
+ KEMENAG:{fajr:20,isha:18,label:"وزارة الشؤون الدينية — إندونيسيا"},
+ MOROCCO:{fajr:19,isha:17,label:"وزارة الأوقاف والشؤون الإسلامية — المغرب"},
+ PORTUGAL:{fajr:18,ishaMin:77,maghribMin:3,label:"الجماعة الإسلامية — لشبونة (البرتغال)"},
+ JORDAN:{fajr:18,isha:18,maghribMin:5,label:"وزارة الأوقاف — الأردن"}
 };
+/* المرجعية الدينية المعتمدة افتراضيا في كل دولة */
+const CTYM={"SA":"MAKKAH","EG":"EGYPT","MA":"MOROCCO","TN":"TUNISIA","LY":"EGYPT","AE":"DUBAI","QA":"QATAR","BH":"MAKKAH","KW":"KUWAIT","OM":"MAKKAH","YE":"MAKKAH","IQ":"EGYPT","SY":"JORDAN","LB":"EGYPT","JO":"JORDAN","PS":"JORDAN","MR":"MWL","SD":"EGYPT","SO":"EGYPT","DJ":"EGYPT","KM":"EGYPT","EH":"MOROCCO","AF":"KARACHI","AL":"MWL","AZ":"RUSSIA","BA":"MWL","BD":"KARACHI","BN":"JAKIM","CI":"MWL","CM":"MWL","ET":"EGYPT","GM":"MWL","ID":"KEMENAG","IN":"KARACHI","IR":"TEHRAN","KG":"MWL","KZ":"MWL","ML":"MWL","MV":"KARACHI","MY":"JAKIM","NE":"MWL","NG":"MWL","PK":"KARACHI","SN":"MWL","TD":"MWL","TJ":"MWL","TM":"MWL","TR":"TURKEY","UZ":"MWL","XK":"TURKEY","AR":"MWL","AT":"MWL","AU":"MWL","BE":"MWL","BR":"MWL","CA":"ISNA","CH":"MWL","CN":"MWL","DE":"MWL","DK":"MWL","ES":"MWL","FR":"FRANCE","GB":"MOONSIGHTING","GH":"MWL","GR":"MWL","IT":"MWL","JP":"MWL","KR":"MWL","KE":"MWL","MX":"ISNA","NL":"MWL","NO":"MWL","NZ":"MWL","PH":"MWL","PL":"MWL","PT":"PORTUGAL","RO":"MWL","RU":"RUSSIA","SE":"MWL","TH":"MWL","UA":"MWL","US":"ISNA","VN":"MWL","ZA":"MWL"};
+function ctyMethod(k){if(k==="DZ")return "ALGERIA";return CTYM[k]||"MWL";}
 const PR_NAMES={fajr:"الفجر",sunrise:"الشروق",dhuhr:"الظهر",asr:"العصر",maghrib:"المغرب",isha:"العشاء"};
-const DEF={wilaya:ALG,commune:0,cty:"DZ",wr:0,wc:0,method:"MWL",manual:null,theme:"light",color:"gold",font:"cairo",h12:false,clockStyle:"analog",vol:0.9,vibrate:true,adhanOn:true,adhanStyle:"full",adhanVoice:"built",notifyBefore:15,notifyAt:true,fajrAlarm:false,fajrTone:"adhan",fajrBeforeMin:20,fajrGradual:true,lang:"ar",zcur:"DZD",worldCities:[],eventAdjust:{},khatma:{},tasbihTotal:0,tasbihCount:0,tasbihDhikr:0,notify:false,iqamaOn:false,iqamaDef:15,iqamaDefC:20,iqamaSound:"none",azP:{}};
+const DEF={wilaya:ALG,commune:0,cty:"DZ",wr:0,wc:0,method:"ALGERIA",manual:null,theme:"light",color:"gold",font:"cairo",h12:false,clockStyle:"analog",vol:0.9,vibrate:true,adhanOn:true,adhanStyle:"full",adhanVoice:"built",notifyBefore:15,notifyAt:true,fajrAlarm:false,fajrTone:"adhan",fajrBeforeMin:20,fajrGradual:true,lang:"ar",zcur:"DZD",worldCities:[],eventAdjust:{},khatma:{},tasbihTotal:0,tasbihCount:0,tasbihDhikr:0,notify:false,iqamaOn:false,iqamaDef:15,iqamaDefC:20,iqamaSound:"none",azP:{}};
 let S=Object.assign({},DEF,JSON.parse(localStorage.getItem("raf_settings")||"{}"));
 /* ---------- SUBSCRIPTION (freemium) ---------- */
 const PREM_NOPREM=/[?&]noprem=1/.test(location.search);
@@ -997,10 +1036,22 @@ function prayerTimes(date,lat,lng,tz,methodKey){
   const v=(Math.sin(rad(alt))-Math.sin(rad(sp.decl))*Math.sin(rad(lat)))/(Math.cos(rad(sp.decl))*Math.cos(rad(lat)));
   if(v>1||v<-1)return NaN;const a=deg(Math.acos(v))/15;return noon+(ccw?-a:a);}
  function asrT(t,f){const sp=sunPos(jd+t);const angle=deg(Math.atan(1/(f+Math.tan(rad(Math.abs(lat-sp.decl))))));return T(angle,t,false);}
- let fajr=T(-M.fajr,5/24,true),sunrise=T(-0.833,6/24,true),dhuhr=midDay(12/24)+0/60;
- let asr=asrT(12/24,1),maghrib=T(-0.833,18/24,false);
- let isha=M.ishaMin?maghrib+M.ishaMin/60:T(-M.isha,18.25,false);
- [fajr,sunrise,dhuhr,asr,maghrib,isha].forEach((v,i,arr)=>{if(isNaN(v))arr[i]=null;});
+ /* هل الشهر رمضان؟ (لأم القرى: العشاء 120 دقيقة في رمضان) */
+ let ram=false;try{const h=hijriOf(date);ram=!!(h&&h.m===9);}catch(e){}
+ let sunrise=T(-0.833,6/24,true),rawSet=T(-0.833,18/24,false),dhuhr=midDay(12/24);
+ let asr=asrT(12/24,M.asr||1);
+ let fajr=T(-M.fajr,5/24,true);
+ let maghrib=(M.maghribAngle?T(-M.maghribAngle,18/24,false):rawSet);
+ if(M.maghribMin&&maghrib!==null&&!isNaN(maghrib))maghrib+=M.maghribMin/60;
+ let ishaMin=(M.ishaMinRamadan&&ram)?M.ishaMinRamadan:M.ishaMin;
+ let isha=ishaMin?((maghrib!==null&&!isNaN(maghrib))?maghrib+ishaMin/60:NaN):T(-M.isha,18.25,false);
+ /* المناطق ذات خطوط العرض العالية: بديل منتصف الليل بنسبة من الليل عند تعذر الزاوية */
+ if(sunrise!==null&&!isNaN(sunrise)&&rawSet!==null&&!isNaN(rawSet)){
+  const night=24-(rawSet-sunrise);
+  if(fajr===null||isNaN(fajr))fajr=sunrise-night*(M.fajr/60);
+  if(isha===null||isNaN(isha))isha=rawSet+night*((M.isha||18)/60);
+ }
+ [fajr,sunrise,dhuhr,asr,maghrib,isha].forEach((v,i,arr)=>{if(v===null||isNaN(v))arr[i]=null;});
  if(dhuhr!==null)dhuhr+=1/60; if(maghrib!==null)maghrib+=2/60; if(fajr!==null)fajr+=2/60; if(isha!==null)isha+=2/60; if(sunrise!==null)sunrise+=2/60; if(asr!==null)asr+=2/60;
  return{fajr,sunrise,dhuhr,asr,maghrib,isha};
 }
@@ -2207,7 +2258,7 @@ $("ctyMenu").addEventListener("click",e=>{const b=e.target.closest(".cty-it");if
 document.addEventListener("click",e=>{const m=$("ctyMenu");if(m&&!m.hidden&&!e.target.closest("#ctyMenu")&&!e.target.closest("#ctyTrigger"))m.hidden=true;});
  function loadCty(k){window.__cl=window.__cl||{};if(window.__cl[k]||CTYS[k].f)return;window.__cl[k]=1;const sc=document.createElement("script");sc.src="cty/"+k+".js?v=6";sc.onload=()=>{if(window.CTYFULL&&window.CTYFULL[k]&&csel.value===k&&CTYS[k].r!==window.CTYFULL[k]){CTYS[k].r=window.CTYFULL[k];CTYS[k].f=1;saveS();fillLoc();updateNextPrayer(new Date());renderMonthTable();loadWeather();}};document.head.appendChild(sc);}
  fillCty();fillLoc();
- csel.addEventListener("change",e=>{S.manual=null;const v=e.target.value;if(v==="DZ"){S.cty="DZ";if(typeof S.wilaya!=="number"){S.wilaya=ALG;S.commune=0;}}else{S.cty=v;S.wr=0;S.wc=0;}saveS();fillLoc();updateNextPrayer(new Date());renderMonthTable();loadWeather();toast("تم تغيير الدولة");});
+ csel.addEventListener("change",e=>{S.manual=null;const v=e.target.value;if(v==="DZ"){S.cty="DZ";if(typeof S.wilaya!=="number"){S.wilaya=ALG;S.commune=0;}}else{S.cty=v;S.wr=0;S.wc=0;}S.method=ctyMethod(v);const ms0=$("methodSelect");if(ms0)ms0.value=S.method;saveS();fillLoc();updateNextPrayer(new Date());renderMonthTable();loadWeather();toast("تم تغيير الدولة — طريقة الحساب: "+(METHODS[S.method]?METHODS[S.method].label:""));});
  wsel.addEventListener("change",e=>{S.manual=null;if(csel.value==="DZ"){S.wilaya=+e.target.value;S.commune=0;}else{S.wr=+e.target.value;S.wc=0;}saveS();fillLoc();updateNextPrayer(new Date());renderMonthTable();loadWeather();toast("تم تغيير الولاية");});
  cs2.addEventListener("change",e=>{S.manual=null;if(csel.value==="DZ")S.commune=+e.target.value;else S.wc=+e.target.value;saveS();updateNextPrayer(new Date());renderMonthTable();loadWeather();toast("تم تغيير البلدية");});
  $("capBtn").addEventListener("click",()=>{const b=$("capBtn"),x=$("capBox");if(x.style.display==="none"){if(!x.innerHTML){x.innerHTML=WORLD.map(g=>'<button class="wcapH" data-cont>'+g[0]+' ('+g[1].length+' دولة)<span>▾</span></button><div class="wcapB" style="display:none">'+g[1].map(c=>'<div class="wcapR" data-cc="'+c[0]+'"><span>'+c[0]+'</span><span>'+c[1]+'</span></div>').join("")+'</div>').join("");x.querySelectorAll("[data-cont]").forEach(hh=>hh.addEventListener("click",()=>{const n=hh.nextElementSibling;n.style.display=n.style.display==="none"?"":"none";}));
@@ -2218,6 +2269,7 @@ document.addEventListener("click",e=>{const m=$("ctyMenu");if(m&&!m.hidden&&!e.t
   const t=prayerTimes(new Date(),d[0],d[1],tz,S.method);
   const dv=document.createElement("div");dv.className="wcapD";dv.innerHTML='<b>'+tr("مواقيت ")+cap+tr(" (توقيت العاصمة)")+'</b><div class="wcG"><span>'+tr("الفجر")+'</span><b>'+fmtT(t.fajr)+'</b>'+tr("الشروق")+'</span><b>'+fmtT(t.sunrise)+'</b>'+tr("الظهر")+'</span><b>'+fmtT(t.dhuhr)+'</b>'+tr("العصر")+'</span><b>'+fmtT(t.asr)+'</b>'+tr("المغرب")+'</span><b>'+fmtT(t.maghrib)+'</b>'+tr("العشاء")+'</span><b>'+fmtT(t.isha)+'</b></div>';
   r.classList.add("open");r.after(dv);}));}x.style.display="";b.textContent="🌍 إخفاء عواصم دول العالم";}else{x.style.display="none";b.textContent="🌍 عرض عواصم دول العالم حسب القارات";}});
+ if(!METHODS[S.method])S.method=ctyMethod(S.cty||"DZ");
  const ms=$("methodSelect");ms.value=S.method;
  ms.addEventListener("change",e=>{S.method=e.target.value;saveS();updateNextPrayer(new Date());renderMonthTable();});
  if(S.manual){$("latManual").value=S.manual.lat;$("lngManual").value=S.manual.lng;$("tzManual").value=S.manual.tz;}
@@ -2278,7 +2330,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 window.addEventListener("load",()=>{
  applySettings();
  try{updateOffCard();}catch(e){}
- window.RAF_CACHE="raf-v208";
+ window.RAF_CACHE="raf-v210";
 if(window.RafBridge){if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}}if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}else if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 function rafUpdCheck(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
