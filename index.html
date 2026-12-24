@@ -2477,7 +2477,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 window.addEventListener("load",()=>{
  applySettings();
  try{updateOffCard();}catch(e){}
- window.RAF_CACHE="raf-v214";
+ window.RAF_CACHE="raf-v215";
 if(window.RafBridge){if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}}if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}else if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 function rafUpdCheck(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
@@ -2551,7 +2551,8 @@ const SYS=`أنت "مرشد المزمل"، مساعد إسلامي داخل ت�
 4) إذا لم تكن متأكدا من حديث أو آية، لا تنسبهما؛ قل إن الأمر يحتاج تحققا، ولا تخترع مصادر أبدا.
 5) اجعل الجواب مختصرا (من 3 إلى 8 أسطر) وواضحا، إلا إذا طلب السائل تفصيلا.
 6) ابق في المواضيع الدينية والعلم الشرعي والعبادات والأخلاق والسيرة؛ وإن خرج السؤال عنها فاعتذر بلطف وعد إلى تخصصك.
-7) لا تجر سياسات ولا منازعات الفرق، ولا تحقر مذهبا أو جماعة، ولا تعطي معلومات طبية أو مالية تفصيلية كأنك متخصص، بل وجه للطبيب أو المختص.`;
+7) لا تجر سياسات ولا منازعات الفرق، ولا تحقر مذهبا أو جماعة، ولا تعطي معلومات طبية أو مالية تفصيلية كأنك متخصص، بل وجه للطبيب أو المختص.
+8) إذا أُعطيت في السياق أحاديث ذات صلة (من HadeethEnc.com)، فاقتبس منها (أو من بعضها) مع ذكر عنوانها والدرجة ومصدرها HadeethEnc.com، ولا تختلق أحاديث. إذا لم تكن مناسبة فتجاهلها.`;
 const LIMIT=5;
 const msgsEl=document.getElementById("aiMsgs"),inEl=document.getElementById("aiIn"),sendEl=document.getElementById("aiSend");
 let hist=[],busy=false;
@@ -2565,13 +2566,27 @@ async function ask(q){
   if(!KEYGET()&&!TEST){toast("المساعد يجهز حاليا، تابعنا قريبا");return;}
   if(!isPrem()&&used()>=LIMIT){toast("وصلت حد اليوم ("+LIMIT+" رسائل) — الاشتراك يفتح المساعد بلا حدود");go("sub");return;}
   busy=true;sendEl.disabled=true;
-  addM("u",q);const ty=addM("a","يكتب…");inEl.value="";
+  addM("u",q);const ty=addM("a","يبحث في الأحاديث…");inEl.value="";
   try{
     let t;
     if(TEST){await new Promise(r=>setTimeout(r,900));t="(رد تجريبي) هذا اختبار للواجهة فقط، والردود الحقيقية تبدأ بعد تركيب المفتاح.";}
     else{
+      // تأصيل: جلب أحاديث ذات صلة من HadeethEnc
+      let hdCtx="";
+      try{
+        const hr=await fetch('https://hadeethenc.com/api/v1/hadeeths/search?language=ar&phrase='+encodeURIComponent(q.slice(0,120)));
+        if(hr.status!==204){
+          const hd=await hr.json();
+          if(Array.isArray(hd)&&hd.length){
+            const top=hd.slice(0,4);
+            hdCtx=top.map((x,i)=>(i+1)+') '+ (x.title||'') +' — ' + ((x.hadith_text||'').replace(/\s+/g,' ').slice(0,320)) + ' [الدرجة: ' + (x.grade||'') + ']').join('\n');
+          }
+        }
+      }catch(_){}
+      ty.textContent="يكتب…";
+      const sysWithHd=hdCtx? (SYS+"\n\nأحاديث ذات صلة (من HadeethEnc.com، استخدمها إن كانت مناسبة مع ذكر عنوانها والدرجة والمصدر):\n"+hdCtx) : SYS;
       const contents=hist.concat([{role:"user",parts:[{text:q}]}]);
-      const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+MODEL+":generateContent?key="+encodeURIComponent(KEYGET()),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({systemInstruction:{parts:[{text:SYS}]},contents:contents,generationConfig:{temperature:0.6,maxOutputTokens:900}})});
+      const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+MODEL+":generateContent?key="+encodeURIComponent(KEYGET()),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({systemInstruction:{parts:[{text:sysWithHd}]},contents:contents,generationConfig:{temperature:0.6,maxOutputTokens:900}})});
       const j=await r.json();
       if(j&&j.promptFeedback&&j.promptFeedback.blockReason)throw new Error("لم يقدر المساعد يجاوب على هذا السؤال");
       t=(((j.candidates||[])[0]||{content:{parts:[]}}).content.parts||[]).map(p=>p.text||"").join("\n").trim();
