@@ -2477,7 +2477,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 window.addEventListener("load",()=>{
  applySettings();
  try{updateOffCard();}catch(e){}
- window.RAF_CACHE="raf-v215";
+ window.RAF_CACHE="raf-v216";
 if(window.RafBridge){if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}}if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}else if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 function rafUpdCheck(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
@@ -2552,7 +2552,7 @@ const SYS=`أنت "مرشد المزمل"، مساعد إسلامي داخل ت�
 5) اجعل الجواب مختصرا (من 3 إلى 8 أسطر) وواضحا، إلا إذا طلب السائل تفصيلا.
 6) ابق في المواضيع الدينية والعلم الشرعي والعبادات والأخلاق والسيرة؛ وإن خرج السؤال عنها فاعتذر بلطف وعد إلى تخصصك.
 7) لا تجر سياسات ولا منازعات الفرق، ولا تحقر مذهبا أو جماعة، ولا تعطي معلومات طبية أو مالية تفصيلية كأنك متخصص، بل وجه للطبيب أو المختص.
-8) إذا أُعطيت في السياق أحاديث ذات صلة (من HadeethEnc.com)، فاقتبس منها (أو من بعضها) مع ذكر عنوانها والدرجة ومصدرها HadeethEnc.com، ولا تختلق أحاديث. إذا لم تكن مناسبة فتجاهلها.`;
+8) إذا أُعطيت في السياق أحاديث ذات صلة (من HadeethEnc.com)، فاقتبس منها (أو من بعضها) مع ذكر عنوانها والدرجة ومصدرها HadeethEnc.com، واستخدم النص العربي كأصل واذكر الترجمة إن وُجدت، ولا تختلق أحاديث. إذا لم تكن مناسبة فتجاهلها.`;
 const LIMIT=5;
 const msgsEl=document.getElementById("aiMsgs"),inEl=document.getElementById("aiIn"),sendEl=document.getElementById("aiSend");
 let hist=[],busy=false;
@@ -2571,15 +2571,37 @@ async function ask(q){
     let t;
     if(TEST){await new Promise(r=>setTimeout(r,900));t="(رد تجريبي) هذا اختبار للواجهة فقط، والردود الحقيقية تبدأ بعد تركيب المفتاح.";}
     else{
-      // تأصيل: جلب أحاديث ذات صلة من HadeethEnc
+      // تأصيل: جلب أحاديث ذات صلة من HadeethEnc (بالعربية + ترجمة بلغة المستخدم)
       let hdCtx="";
       try{
-        const hr=await fetch('https://hadeethenc.com/api/v1/hadeeths/search?language=ar&phrase='+encodeURIComponent(q.slice(0,120)));
-        if(hr.status!==204){
-          const hd=await hr.json();
-          if(Array.isArray(hd)&&hd.length){
-            const top=hd.slice(0,4);
-            hdCtx=top.map((x,i)=>(i+1)+') '+ (x.title||'') +' — ' + ((x.hadith_text||'').replace(/\s+/g,' ').slice(0,320)) + ' [الدرجة: ' + (x.grade||'') + ']').join('\n');
+        const L=(window.S&&S.lang)||'ar';
+        const hasAr=/[\u0600-\u06FF]/.test(q);
+        const searchLang=hasAr?'ar':((typeof HD_LANGS!=='undefined'&&HD_LANGS.indexOf(L)>-1)?L:'ar');
+        const phrase=q.slice(0,120);
+        if(phrase.trim().length>=3){
+          const hr=await fetch('https://hadeethenc.com/api/v1/hadeeths/search/?phrase='+encodeURIComponent(phrase)+'&language='+encodeURIComponent(searchLang));
+          if(hr.status!==204 && hr.ok){
+            const hd=await hr.json();
+            if(Array.isArray(hd)&&hd.length){
+              const top=hd.slice(0,4);
+              const ids=top.map(x=>x.id).filter(Boolean).join(',');
+              let arDetails=[];
+              try{const arR=await fetch('https://hadeethenc.com/api/v1/hadeeths/multiple/?ids='+encodeURIComponent(ids)+'&language=ar');if(arR.ok)arDetails=await arR.json();}catch(_){}
+              const arMap={};arDetails.forEach(d=>{arMap[d.id]=d;});
+              let lDetails=[];
+              if(L!=='ar'){try{const lR=await fetch('https://hadeethenc.com/api/v1/hadeeths/multiple/?ids='+encodeURIComponent(ids)+'&language='+encodeURIComponent(L));if(lR.ok)lDetails=await lR.json();}catch(_){}}
+              const lMap={};lDetails.forEach(d=>{lMap[d.id]=d;});
+              hdCtx=top.map((x,i)=>{
+                const d=arMap[x.id]||x;
+                const arText=((d.hadeeth||d.hadith_text||'').replace(/\s+/g,' ').slice(0,300));
+                const grade=(d.grade_ar||d.grade||x.grade||'');
+                const title=(d.title||x.title||'');
+                let line=(i+1)+') '+title+' — '+arText+' [الدرجة: '+grade+']';
+                const ld=lMap[x.id];
+                if(ld && L!=='ar'){const trText=((ld.hadeeth||'').replace(/\s+/g,' ').slice(0,300));if(trText)line+='\n   ترجمة ('+L+'): '+trText;}
+                return line;
+              }).join('\n');
+            }
           }
         }
       }catch(_){}

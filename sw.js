@@ -1,4 +1,4 @@
-const CACHE="raf-v215";
+const CACHE="raf-v216";
 const RT="raf-rt";
 const ASSETS=["./","./index.html","./offline.html","./manifest.json","./manifest.json?v=13","./icon-192.png","./icon-192.png?v=12","./icon-512.png","./splash.jpg","./splash.jpg?v=3","./quran-hafs.js","./quran-warsh.js","./raf-ai-config.js","./founder.jpg","./qr.min.js","./audio/adhan-fajr-dz.mp3?v=1"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(ASSETS.map(u=>c.add(u).catch(function(){})))).then(()=>self.skipWaiting()));});
