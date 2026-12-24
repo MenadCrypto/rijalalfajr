@@ -1,4 +1,4 @@
-const CACHE="raf-v208";
+const CACHE="raf-v209";
 const RT="raf-rt";
 const ASSETS=["./","./index.html","./offline.html","./manifest.json","./manifest.json?v=13","./icon-192.png","./icon-192.png?v=12","./icon-512.png","./splash.jpg","./splash.jpg?v=3","./quran-hafs.js","./quran-warsh.js","./raf-ai-config.js","./founder.jpg","./qr.min.js","./audio/adhan-fajr-dz.mp3?v=1"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(ASSETS.map(u=>c.add(u).catch(function(){})))).then(()=>self.skipWaiting()));});
@@ -23,11 +23,9 @@ self.addEventListener("fetch",e=>{
  if(u.origin===location.origin){
   function put(r){if(r&&r.status===200){try{caches.open(CACHE).then(function(c){c.put(q,r.clone());});}catch(x){}}}
   if(q.mode==="navigate"){
-   e.respondWith(caches.match(q,{ignoreSearch:true}).then(function(hit){
-    if(hit)return hit;
-    return caches.match("./index.html").then(function(h2){
-     if(h2)return h2;
-     return fetch(q).then(function(r){put(r);return r;}).catch(function(){return caches.match("./offline.html").then(function(o){return o||Response.error();});});
+   e.respondWith(fetch(q).then(function(r){put(r);return r;}).catch(function(){
+    return caches.match("./index.html",{ignoreSearch:true}).then(function(h2){
+     return h2||caches.match("./offline.html").then(function(o){return o||Response.error();});
     });
    }));
    return;
