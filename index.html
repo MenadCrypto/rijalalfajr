@@ -2031,44 +2031,80 @@ async function hdOpen(i,lang){
  }catch(e){box.innerHTML='<p class="muted">تعذر التحميل.</p>';}
 }
 
-/* ---------- ISLAMHOUSE BROWSER ---------- */
-const IH_TYPES=[["showall","الكل"],["books","كتب"],["articles","مقالات"],["audios","صوتيات"],["videos","فيديو"],["fatwa","فتاوى"],["khotab","خطب"]];
-let ihPage=1,ihType='showall',ihLang='ar';
+/* ---------- ISLAMHOUSE ANSWER SEARCH ---------- */
+let ihPage=1,ihQuery="",ihResults=[];
+function ihClean(s){return String(s||"").replace(/<small[\s\S]*?<\/small>/gi," ").replace(/<[^>]*>/g," ").replace(/&[a-z#0-9]+;/gi," ").replace(/\s+/g," ").trim();}
 function ihouseSheet(){
- const topts=IH_TYPES.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('');
- const lopts=HD_LANGS.map(c=>'<option value="'+c+'"'+(c==="ar"?" selected":"")+'>'+c+'</option>').join('');
  openSheet('<h3>محتوى إسلام هاوس</h3>'+
- '<div style="display:flex;gap:8px;margin-bottom:8px">'+
-  '<div class="field" style="flex:1;margin:0"><label>النوع</label><select id="ihType">'+topts+'</select></div>'+
-  '<div class="field" style="flex:1;margin:0"><label>اللغة</label><select id="ihLang">'+lopts+'</select></div></div>'+
- '<button class="btn" id="ihBtn" style="width:100%">تحميل</button>'+
- '<div id="ihList" style="margin-top:12px"><p class="muted">اختر وحمّل…</p></div>'+
- '<p class="muted" style="font-size:.72rem;margin-top:10px">المصدر: IslamHouse.com — محتوى منشور (كتب، مقالات، صوتيات، فتاوى). لا تغيّر النص. البقاء على الاتصال.</p>');
- $("ihBtn").addEventListener("click",()=>{ihPage=1;ihType=$("ihType").value;ihLang=$("ihLang").value;ihLoad();});
+ '<div class="field"><label>ابحث عن سؤال أو كلمة</label><input id="ihQ" placeholder="مثال: حكم صلاة الجماعة" style="width:100%"></div>'+
+ '<button class="btn" id="ihBtn" style="width:100%">بحث عن الإجابات</button>'+
+ '<div id="ihList" style="margin-top:12px"><p class="muted">اكتب سؤالك واضغط بحث…</p></div>'+
+ '<p class="muted" style="font-size:.72rem;margin-top:10px">المصدر: IslamHouse.com — فتاوى ومقالات وكتب. لا نغيّر النص. يحتاج اتصالا بالإنترنت.</p>');
+ $("ihBtn").addEventListener("click",ihSearch);
+ $("ihQ").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();ihSearch();}});
+}
+function ihSearch(){
+ const q=($("ihQ").value||"").trim();
+ if(q.length<2){$("ihList").innerHTML='<p class="muted">اكتب كلمة أو أكثر للبحث.</p>';return;}
+ ihQuery=q;ihPage=1;ihLoad();
 }
 async function ihLoad(){
  const box=$("ihList");
- box.innerHTML='<p class="muted">جارٍ التحميل…</p>';
+ box.innerHTML='<p class="muted">جارٍ البحث…</p>';
+ const L=((window.S&&S.lang)||"ar");
+ const lang=HD_LANGS.indexOf(L)>-1?L:"ar";
+ const url=lang==="ar"?"https://islamhouse.com/search/search_v2.php":"https://islamhouse.com/search/search.php";
  try{
-  const url='https://api3.islamhouse.com/v3/paV29H2gm56kvLPy/main/'+encodeURIComponent(ihType)+'/'+encodeURIComponent(ihLang)+'/'+encodeURIComponent(ihLang)+'/'+ihPage+'/12/json';
-  const r=await fetch(url);
+  const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({term:ihQuery,flang:lang,page:ihPage,types:["fatwa","articles","books"],langs:[lang]})});
   const d=await r.json();
-  if(d&&d.error){box.innerHTML='<p class="muted">'+hdEsc(d.error)+'</p>';return;}
-  const items=(d&&d.data)||[];
+  const items=(d&&d.items)||[];
   if(!items.length){box.innerHTML='<p class="muted">لا توجد نتائج.</p>';return;}
-  let html=items.map(it=>{
-   const atts=(it.attachments||[]).map(a=>'<a class="btn small ghost" href="'+hdEsc(a.url)+'" target="_blank" rel="noopener" style="margin-inline-end:4px">'+hdEsc(a.extension_type||'ملف')+' · '+hdEsc(a.size||'')+'</a>').join('');
+  ihResults=items;
+  let html='<p class="muted" style="font-size:.75rem;margin:0 0 8px">'+hdEsc(d.numFound||items.length)+' نتيجة</p>';
+  html+=items.map((it,i)=>{
+   const t=ihClean(it.title||""),sn=ihClean(it.nabza||"");
    return '<div class="lrow" style="flex-direction:column;align-items:stretch;margin-bottom:10px">'+
-    '<div class="t1" style="font-weight:700;margin-bottom:2px">'+hdEsc(it.title||'')+'</div>'+
-    (it.prepared_by&&it.prepared_by.length?'<div class="t2 muted" style="font-size:.75rem;margin-bottom:4px">'+hdEsc(it.prepared_by.map(p=>p.title).join('، '))+'</div>':'')+
-    (it.description?'<div class="t2" style="font-size:.85rem;line-height:1.7;margin-bottom:6px">'+hdEsc(it.description)+'</div>':'')+
-    '<div>'+ (atts||'<span class="muted">لا يوجد ملف</span>')+'</div></div>';
+    '<div class="t1" style="font-weight:700;margin-bottom:2px">'+hdEsc(t)+'</div>'+
+    (it.author_name?'<div class="t2 muted" style="font-size:.75rem;margin-bottom:4px">'+hdEsc(it.author_name)+'</div>':'')+
+    (sn?'<div class="t2" style="font-size:.85rem;line-height:1.7;margin-bottom:6px">'+hdEsc(sn)+'</div>':'')+
+    '<div><button class="btn small" data-ihopen="'+i+'">قراءة الجواب</button></div></div>';
   }).join('');
-  html+='<div style="display:flex;gap:8px;margin-top:8px"><button class="btn ghost" id="ihPrev" '+(ihPage<=1?'disabled':'')+'>السابق</button><button class="btn" id="ihNext">التالي</button></div>';
+  if(ihPage>1||(d&&d.showMore)) html+='<div style="display:flex;gap:8px;margin-top:8px"><button class="btn ghost" id="ihPrev" '+(ihPage<=1?'disabled':'')+'>السابق</button><button class="btn" id="ihNext" '+((d&&d.showMore)?'':'disabled')+'>التالي</button></div>';
   box.innerHTML=html;
-  const prev=box.querySelector('#ihPrev'); if(prev) prev.addEventListener('click',()=>{if(ihPage>1){ihPage--;ihLoad();}});
-  const next=box.querySelector('#ihNext'); if(next) next.addEventListener('click',()=>{ihPage++;ihLoad();});
- }catch(e){box.innerHTML='<p class="muted">تعذر التحميل — تحقق من الإنترنت.</p>';}
+  box.querySelectorAll("[data-ihopen]").forEach(b=>b.addEventListener("click",()=>ihOpen(+b.dataset.ihopen)));
+  const prev=box.querySelector("#ihPrev"); if(prev) prev.addEventListener("click",()=>{if(ihPage>1){ihPage--;ihLoad();}});
+  const next=box.querySelector("#ihNext"); if(next) next.addEventListener("click",()=>{ihPage++;ihLoad();});
+ }catch(e){box.innerHTML='<p class="muted">تعذر البحث — تحقق من الإنترنت.</p>';}
+}
+function ihSanitize(el){
+ el.querySelectorAll("script,style,iframe,form,button,input,select,textarea").forEach(n=>n.remove());
+ el.querySelectorAll("*").forEach(n=>{Array.from(n.attributes).forEach(a=>{if(/^on/i.test(a.name)||(/^(href|src)$/i.test(a.name)&&/^\s*javascript:/i.test(a.value)))n.removeAttribute(a.name);});});
+ return el.innerHTML;
+}
+async function ihOpen(i){
+ const it=ihResults[i];if(!it)return;
+ const box=$("ihList");
+ box.innerHTML='<p class="muted">جارٍ فتح الجواب…</p>';
+ const url="https://islamhouse.com/"+encodeURIComponent(it.id);
+ try{
+  const r=await fetch(url);
+  const html=await r.text();
+  const doc=new DOMParser().parseFromString(html,"text/html");
+  const h1=doc.querySelector("h1");
+  const fullEl=doc.querySelector(".full-description");
+  const shortEl=doc.querySelector(".short_desc_text");
+  let out=libBack()+'<div class="lhead">'+hdEsc(ihClean(h1?h1.textContent:it.title))+'</div>';
+  if(it.author_name) out+='<div class="t2 muted" style="font-size:.78rem;margin-bottom:8px">'+hdEsc(it.author_name)+'</div>';
+  const fullTxt=fullEl?ihClean(fullEl.textContent):"";
+  const shortTxt=shortEl?ihClean(shortEl.textContent):"";
+  if(fullTxt.length>40){out+='<div style="line-height:1.95;text-align:justify">'+ihSanitize(fullEl)+'</div>';}
+  else if(shortTxt){out+='<div style="line-height:1.95;text-align:justify">'+hdEsc(shortTxt)+'</div>';}
+  else{out+='<p class="muted">المحتوى الكامل غير متوفر نصا هنا. افتحه في إسلام هاوس.</p>';}
+  out+='<div style="margin-top:10px"><a class="btn small ghost" href="'+hdEsc(url)+'" target="_blank" rel="noopener">فتح في إسلام هاوس</a></div>';
+  out+='<p class="muted" style="font-size:.72rem;margin-top:10px">المصدر: IslamHouse.com</p>';
+  box.innerHTML=out;
+  const back=box.querySelector("[data-libback]"); if(back) back.addEventListener("click",ihLoad);
+ }catch(e){box.innerHTML='<p class="muted">تعذر فتح الجواب — تحقق من الإنترنت.</p>';}
 }
 /* ---------- LIBRARY ---------- */
 const ADHAN_LIB=[{"c": "الجزائر", "items": [{"n": "رابح بن دراح الجزائري", "u": "https://media.assabile.com/assabile/adhan_3435370/0bf83c80b583.mp3"}, {"n": "وليد مهساس", "u": "https://media.assabile.com/assabile/adhan_3435370/c2f99053fed8.mp3"}, {"n": "رياض الجزائري", "u": "https://media.assabile.com/assabile/adhan_3435370/c1e523eb696f.mp3"}, {"n": "حاج سليمان مختار", "u": "https://media.assabile.com/assabile/adhan_3435370/251cb703bcad.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/5e35645d76b2.mp3"}]}, {"c": "تونس", "items": [{"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/09215c77c5f0.mp3"}]}, {"c": "مكة", "items": [{"n": "محمد رمضان سعد", "u": "https://media.assabile.com/assabile/adhan_3435370/e9bb86af0d30.mp3"}, {"n": "علي بن أحمد ملا", "u": "https://media.assabile.com/assabile/adhan_3435370/54944191e2e2.mp3"}, {"n": "علي بن أحمد ملا", "u": "https://media.assabile.com/assabile/adhan_3435370/a3c148ae770f.mp3"}, {"n": "علي بن أحمد ملا", "u": "https://media.assabile.com/assabile/adhan_3435370/a4ab138564ce.mp3"}, {"n": "علي بن أحمد ملا", "u": "https://media.assabile.com/assabile/adhan_3435370/77873f64ead9.mp3"}, {"n": "علي بن أحمد ملا", "u": "https://media.assabile.com/assabile/adhan_3435370/166d1f7c435a.mp3"}, {"n": "علي بن أحمد ملا", "u": "https://media.assabile.com/assabile/adhan_3435370/3b44ab2cf844.mp3"}, {"n": "علي بن أحمد ملا", "u": "https://media.assabile.com/assabile/adhan_3435370/e78f06a068fc.mp3"}, {"n": "محمد خليل رمل", "u": "https://media.assabile.com/assabile/adhan_3435370/c7ba5fb672b3.mp3"}, {"n": "نايف صالح فيده", "u": "https://media.assabile.com/assabile/adhan_3435370/7f701468a8dc.mp3"}, {"n": "فاروق عبد الرحمن حضراوي", "u": "https://media.assabile.com/assabile/adhan_3435370/1aadb2df7d5c.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/518b4e081437.mp3"}]}, {"c": "المدينة", "items": [{"n": "عصام بخاري", "u": "https://media.assabile.com/assabile/adhan_3435370/7487fa449eeb.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/b30ca9a3e115.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/c84496bf1a8c.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/efc564e3b1d2.mp3"}]}, {"c": "القدس", "items": [{"n": "نور الدين حمزة المغربي", "u": "https://media.assabile.com/assabile/adhan_3435370/768559b47c2e.mp3"}, {"n": "ناجي قزاز", "u": "https://media.assabile.com/assabile/adhan_3435370/c888cbd50d15.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/03fb23407291.mp3"}]}, {"c": "مصر", "items": [{"n": "عمران منصور", "u": "https://media.assabile.com/assabile/adhan_3435370/68b0e4999e85.mp3"}, {"n": "عبد الله الذهبي", "u": "https://media.assabile.com/assabile/adhan_3435370/c2f802f38c47.mp3"}, {"n": "إبراهيم جبر أبو رحيق", "u": "https://media.assabile.com/assabile/adhan_3435370/e37acc95ebe1.mp3"}, {"n": "محمود الطوخي", "u": "https://media.assabile.com/assabile/adhan_3435370/bdf9f3101b4c.mp3"}, {"n": "أحمد علي", "u": "https://media.assabile.com/assabile/adhan_3435370/f77eba62a35f.mp3"}, {"n": "عبد الباسط عبد الصمد", "u": "https://media.assabile.com/assabile/adhan_3435370/1a014366658c.mp3"}, {"n": "عبد الباسط عبد الصمد", "u": "https://media.assabile.com/assabile/adhan_3435370/0e56abfb1eb3.mp3"}, {"n": "عبد الباسط عبد الصمد", "u": "https://media.assabile.com/assabile/adhan_3435370/566852c1d145.mp3"}, {"n": "عبد الباسط عبد الصمد", "u": "https://media.assabile.com/assabile/adhan_3435370/d336be9b95d7.mp3"}, {"n": "عبد الباسط عبد الصمد", "u": "https://media.assabile.com/assabile/adhan_3435370/02f1bec971bb.mp3"}, {"n": "عبد الباسط عبد الصمد", "u": "https://media.assabile.com/assabile/adhan_3435370/1125f640d83b.mp3"}, {"n": "عبد الباسط عبد الصمد", "u": "https://media.assabile.com/assabile/adhan_3435370/4318b757fd42.mp3"}, {"n": "مصطفى إسماعيل", "u": "https://media.assabile.com/assabile/adhan_3435370/dd5f42239b71.mp3"}, {"n": "محمود خليل الحصري", "u": "https://media.assabile.com/assabile/adhan_3435370/cdb24a4bd658.mp3"}, {"n": "محمد صديق المنشاوي", "u": "https://media.assabile.com/assabile/adhan_3435370/5771e6a59f2b.mp3"}, {"n": "محمد صديق المنشاوي", "u": "https://media.assabile.com/assabile/adhan_3435370/a2b25725149e.mp3"}, {"n": "ابو العينين شعيشع", "u": "https://media.assabile.com/assabile/adhan_3435370/414827669391.mp3"}, {"n": "أحمد نعينع", "u": "https://media.assabile.com/assabile/adhan_3435370/97ff79250506.mp3"}, {"n": "أحمد نعينع", "u": "https://media.assabile.com/assabile/adhan_3435370/da48b2a26635.mp3"}, {"n": "محمود علي البنا", "u": "https://media.assabile.com/assabile/adhan_3435370/48f9d6984758.mp3"}, {"n": "محمد رفعت", "u": "https://media.assabile.com/assabile/adhan_3435370/d8a3a72860e8.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/b97727c9dffc.mp3"}]}, {"c": "المغرب", "items": [{"n": "عمر القزابري", "u": "https://media.assabile.com/assabile/adhan_3435370/f77bff859f61.mp3"}, {"n": "كمال محمد المروش", "u": "https://media.assabile.com/assabile/adhan_3435370/dedbc7c0f60c.mp3"}]}, {"c": "السعودية", "items": [{"n": "حسن صلاح بعلول", "u": "https://media.assabile.com/assabile/adhan_3435370/a031983fa2b6.mp3"}, {"n": "ياسر الدوسري", "u": "https://media.assabile.com/assabile/adhan_3435370/f5370aa1a7e2.mp3"}, {"n": "ناصر القطامي", "u": "https://media.assabile.com/assabile/adhan_3435370/6f509ec934a4.mp3"}, {"n": "ناصر القطامي", "u": "https://media.assabile.com/assabile/adhan_3435370/d3aa494b7320.mp3"}, {"n": "حمدان المالكي", "u": "https://media.assabile.com/assabile/adhan_3435370/2bdf5fda46cf.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/81c22585afb5.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/d03e858bb952.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/101c4a790ab1.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/5a91acdece6e.mp3"}]}, {"c": "الكويت", "items": [{"n": "أحمد الطرابلسي", "u": "https://media.assabile.com/assabile/adhan_3435370/ebfa3977664d.mp3"}, {"n": "أحمد الطرابلسي", "u": "https://media.assabile.com/assabile/adhan_3435370/0ac57c399dc8.mp3"}, {"n": "أحمد الطرابلسي", "u": "https://media.assabile.com/assabile/adhan_3435370/37a192967b75.mp3"}, {"n": "أحمد الطرابلسي", "u": "https://media.assabile.com/assabile/adhan_3435370/9302b5c2153b.mp3"}, {"n": "أحمد الطرابلسي", "u": "https://media.assabile.com/assabile/adhan_3435370/31f4182515ea.mp3"}, {"n": "مشاري بن راشد العفاسي", "u": "https://media.assabile.com/assabile/adhan_3435370/b45e93f1efb3.mp3"}, {"n": "مشاري بن راشد العفاسي", "u": "https://media.assabile.com/assabile/adhan_3435370/e9ab8052fdb8.mp3"}, {"n": "مشاري بن راشد العفاسي", "u": "https://media.assabile.com/assabile/adhan_3435370/ddb21f7363eb.mp3"}, {"n": "مشاري بن راشد العفاسي", "u": "https://media.assabile.com/assabile/adhan_3435370/b91e1c5095cd.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/a4af4ff71c86.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/cd03fc75a7f2.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/c6bbb7699f82.mp3"}]}, {"c": "قطر", "items": [{"n": "ياسر عبد الله الحوري", "u": "https://media.assabile.com/assabile/adhan_3435370/1e21d991e100.mp3"}, {"n": "أحمد فخرو", "u": "https://media.assabile.com/assabile/adhan_3435370/ac58ff63de71.mp3"}, {"n": "أحمد العمادي", "u": "https://media.assabile.com/assabile/adhan_3435370/232673ccf543.mp3"}, {"n": "أحمد العمادي", "u": "https://media.assabile.com/assabile/adhan_3435370/3cf9690b4671.mp3"}, {"n": "أحمد العمادي", "u": "https://media.assabile.com/assabile/adhan_3435370/b22e0b06946e.mp3"}, {"n": "حسن خلفان", "u": "https://media.assabile.com/assabile/adhan_3435370/ebdaa88540dd.mp3"}, {"n": "صالح النابت", "u": "https://media.assabile.com/assabile/adhan_3435370/ac16894fd536.mp3"}, {"n": "علي حسن عبد الخالق", "u": "https://media.assabile.com/assabile/adhan_3435370/27662a08c410.mp3"}, {"n": "معاذ القاسمي", "u": "https://media.assabile.com/assabile/adhan_3435370/492b38278518.mp3"}, {"n": "ناصر العبد الجبار", "u": "https://media.assabile.com/assabile/adhan_3435370/f0c25ce57633.mp3"}]}, {"c": "العراق", "items": [{"n": "ياسين العساف", "u": "https://media.assabile.com/assabile/adhan_3435370/b0c404561e49.mp3"}]}, {"c": "الأردن", "items": [{"n": "محمد ناصرالدين الالباني", "u": "https://media.assabile.com/assabile/adhan_3435370/affead740cb6.mp3"}]}, {"c": "فلسطين", "items": [{"n": "صهيب هاني خطبا", "u": "https://media.assabile.com/assabile/adhan_3435370/7879228bc194.mp3"}]}, {"c": "سوريا", "items": [{"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/a5a348cb518f.mp3"}]}, {"c": "لبنان", "items": [{"n": "السيد متولي العال", "u": "https://media.assabile.com/assabile/adhan_3435370/152f81cfd66c.mp3"}, {"n": "عبد الرزاق صالح", "u": "https://media.assabile.com/assabile/adhan_3435370/83d71480327a.mp3"}]}, {"c": "الإمارات", "items": [{"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/19de39ba56eb.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/c1dea6614fdb.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/bb596a0f509b.mp3"}]}, {"c": "عمان", "items": [{"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/062d856eb556.mp3"}]}, {"c": "تركيا", "items": [{"n": "أنور دومان", "u": "https://media.assabile.com/assabile/adhan_3435370/4da17588fe1b.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/3073e5ff27a5.mp3"}, {"n": "مؤذن", "u": "https://media.assabile.com/assabile/adhan_3435370/baab3a1b17ef.mp3"}]}];
@@ -2470,7 +2506,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 window.addEventListener("load",()=>{
  applySettings();
  try{updateOffCard();}catch(e){}
- window.RAF_CACHE="raf-v224";
+ window.RAF_CACHE="raf-v225";
 if(window.RafBridge){if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}}if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}else if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 function rafUpdCheck(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
