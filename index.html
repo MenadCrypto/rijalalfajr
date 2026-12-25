@@ -2578,7 +2578,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 window.addEventListener("load",()=>{
  applySettings();
  try{updateOffCard();}catch(e){}
- window.RAF_CACHE="raf-v230";
+ window.RAF_CACHE="raf-v231";
 if(window.RafBridge){if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}}if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}else if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 function rafUpdCheck(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
@@ -2701,7 +2701,10 @@ const scr=document.getElementById("screen-ai");if(!scr)return;
 try{localStorage.removeItem("raf_ai_key");}catch(e){}
 const SEARX_KEY="raf_ai_searx",OLLAMA_KEY="raf_ai_ollama";
 const OLLAMA_MODEL=window.RAF_OLLAMA_MODEL||"qwen2.5:3b";
-const SRV=()=>{const s=(localStorage.getItem(SEARX_KEY)||window.RAF_SEARXNG_URL||"").trim().replace(/\/+$/,"");const o=(localStorage.getItem(OLLAMA_KEY)||window.RAF_OLLAMA_URL||"").trim().replace(/\/+$/,"");return (s&&o)?{s:s,o:o}:null;};
+const AI_FBK="AIzaSyAlsSMMYfm2uS3ctE5APzbrDzDuX6csNyY",AI_FBP="https://firestore.googleapis.com/v1/projects/rijalalfajr-bc225/databases/(default)/documents";
+let SRV_REMOTE=null;
+const SRV=()=>{const g=(k,w)=>{let v="";if(SRV_REMOTE&&SRV_REMOTE[k])v=SRV_REMOTE[k];else if(window[w])v=String(window[w]);else try{v=localStorage.getItem(k==="s"?SEARX_KEY:OLLAMA_KEY)||"";}catch(e){}return v.trim().replace(/\/+$/,"");};const s=g("s","RAF_SEARXNG_URL"),o=g("o","RAF_OLLAMA_URL");return (s&&o)?{s:s,o:o}:null;};
+async function loadSrvRemote(){try{const r=await fetch(AI_FBP+"/raf_config/app?key="+AI_FBK);if(!r.ok)return;const j=await r.json();const f=(j&&j.fields)||{};const s=String((f.searxng_url&&f.searxng_url.stringValue)||"").trim();const o=String((f.ollama_url&&f.ollama_url.stringValue)||"").trim();if(s&&o){SRV_REMOTE={s:s,o:o};try{localStorage.setItem(SEARX_KEY,s);localStorage.setItem(OLLAMA_KEY,o);}catch(e){}}}catch(e){}refresh();}
 const TEST=/[?&]aitest=1/.test(location.search);
 const LIMIT=5;
 const msgsEl=document.getElementById("aiMsgs"),inEl=document.getElementById("aiIn"),sendEl=document.getElementById("aiSend");
@@ -2839,7 +2842,7 @@ async function gatherSources(q,L){
 }
 async function ask(q){
   q=(q||"").trim();if(!q||busy)return;
-  if(!TEST&&!SRV()){toast("المساعد يجهز حاليا، تابعنا قريبا");return;}
+  if(!TEST&&!SRV()){await loadSrvRemote();if(!SRV()){toast("المساعد يجهز حاليا، تابعنا قريبا");return;}}
   if(!isPrem()&&used()>=LIMIT){toast("وصلت حد اليوم ("+LIMIT+" رسائل) — الاشتراك يفتح المساعد بلا حدود");go("sub");return;}
   busy=true;sendEl.disabled=true;
   addM("u",q);const ty=addM("a","يبحث في المكتبة…");inEl.value="";
@@ -2886,7 +2889,7 @@ sendEl.addEventListener("click",()=>ask(inEl.value));
 inEl.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();ask(inEl.value);}});
 new MutationObserver(refresh).observe(scr,{attributes:true,attributeFilter:["class","style"]});
 addM("a","مرحبا بك! اسألني في أي مسألة شرعية، وسأجيب بتوازن بين المذاهب الأربعة مع الدليل من القرآن والسنة.");
-refresh();
+refresh();loadSrvRemote();
 })();
 </script>
 
