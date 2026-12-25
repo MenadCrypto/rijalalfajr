@@ -2578,7 +2578,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 window.addEventListener("load",()=>{
  applySettings();
  try{updateOffCard();}catch(e){}
- window.RAF_CACHE="raf-v228";
+ window.RAF_CACHE="raf-v229";
 if(window.RafBridge){if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}}if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}else if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 function rafUpdCheck(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
@@ -2700,9 +2700,12 @@ buildSecs();renderAbt();renderSup();
 const scr=document.getElementById("screen-ai");if(!scr)return;
 const KEYGET=()=>{const l=(localStorage.getItem("raf_ai_key")||"").trim();const c=(window.RAF_AI_KEY||"").trim();return l||c;};
 const MODEL=window.RAF_AI_MODEL||"gemini-2.5-flash";
+const SEARX_KEY="raf_ai_searx",OLLAMA_KEY="raf_ai_ollama";
+const OLLAMA_MODEL=window.RAF_OLLAMA_MODEL||"qwen2.5:3b";
+const SRV=()=>{const s=(localStorage.getItem(SEARX_KEY)||window.RAF_SEARXNG_URL||"").trim().replace(/\/+$/,"");const o=(localStorage.getItem(OLLAMA_KEY)||window.RAF_OLLAMA_URL||"").trim().replace(/\/+$/,"");return (s&&o)?{s:s,o:o}:null;};
 const FBK="AIzaSyAlsSMMYfm2uS3ctE5APzbrDzDuX6csNyY";
 const FBP="https://firestore.googleapis.com/v1/projects/rijalalfajr-bc225/databases/(default)/documents";
-async function loadAiKeyRemote(){try{const r=await fetch(FBP+"/raf_config/app?key="+FBK);if(!r.ok)return;const j=await r.json();const f=(j&&j.fields)||{};const v=f.ai_key&&f.ai_key.stringValue;if(v){window.RAF_AI_KEY=v;try{localStorage.setItem("raf_ai_key",v);}catch(e){}}}catch(e){}}
+async function loadAiKeyRemote(){try{const r=await fetch(FBP+"/raf_config/app?key="+FBK);if(!r.ok)return;const j=await r.json();const f=(j&&j.fields)||{};const v=f.ai_key&&f.ai_key.stringValue;if(v){window.RAF_AI_KEY=v;try{localStorage.setItem("raf_ai_key",v);}catch(e){}}if(f.searxng_url&&f.searxng_url.stringValue!==undefined){try{localStorage.setItem(SEARX_KEY,String(f.searxng_url.stringValue||"").trim());}catch(e){}}if(f.ollama_url&&f.ollama_url.stringValue!==undefined){try{localStorage.setItem(OLLAMA_KEY,String(f.ollama_url.stringValue||"").trim());}catch(e){}}}catch(e){}}
 const TEST=/[?&]aitest=1/.test(location.search);
 const SYS=`أنت "مرشد المزمل"، مساعد إسلامي داخل تطبيق المزمل.
 قواعدك:
@@ -2725,7 +2728,7 @@ let hist=[],busy=false;
 function dayKey(){const d=new Date();return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();}
 function used(){const d=localStorage.getItem("raf_ai_d");if(d!==dayKey()){localStorage.setItem("raf_ai_d",dayKey());localStorage.setItem("raf_ai_n","0");return 0;}return +(localStorage.getItem("raf_ai_n")||0);}
 function bump(){localStorage.setItem("raf_ai_n",String(used()+1));}
-function refresh(){const ok=!!KEYGET()||TEST;document.getElementById("aiNoKey").style.display=ok?"none":"";const left=isPrem()?null:LIMIT-used();const ln=document.getElementById("aiLimitNote");ln.style.display=left===null?"none":"";if(left!==null)ln.textContent="بقيت "+left+" من "+LIMIT+" رسائل اليوم، والمشتركون بلا حدود.";}
+function refresh(){const ok=!!KEYGET()||TEST||!!SRV();document.getElementById("aiNoKey").style.display=ok?"none":"";const left=isPrem()?null:LIMIT-used();const ln=document.getElementById("aiLimitNote");ln.style.display=left===null?"none":"";if(left!==null)ln.textContent="بقيت "+left+" من "+LIMIT+" رسائل اليوم، والمشتركون بلا حدود.";}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function addM(cls,txt){const d=document.createElement("div");d.className="aiM "+cls;d.textContent=txt;msgsEl.appendChild(d);msgsEl.scrollTop=msgsEl.scrollHeight;return d;}
 function parseFields(txt){
@@ -2751,6 +2754,26 @@ function tfetch(u,ms){
   const c=(typeof AbortController!=="undefined")?new AbortController():null;
   const t=setTimeout(function(){try{c&&c.abort();}catch(_){}} ,ms||8000);
   return fetch(u,c?{signal:c.signal}:undefined).finally(function(){clearTimeout(t);});
+}
+function tfetchPost(u,body,ms){
+  const c=(typeof AbortController!=="undefined")?new AbortController():null;
+  const t=setTimeout(function(){try{c&&c.abort();}catch(_){}} ,ms||45000);
+  const o={method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)};
+  if(c)o.signal=c.signal;
+  return fetch(u,o).finally(function(){clearTimeout(t);});
+}
+function renderWeb(el,txt,results){
+  let html='<div style="margin-bottom:8px">'+esc(txt).replace(/\n/g,"<br>")+'</div>';
+  html+='<div style="font-weight:700;margin-bottom:4px">المصادر</div><ol style="margin:0;padding-inline-start:18px">';
+  results.forEach(function(r){
+    const raw=String(r.url||"").trim();
+    const u=/^https?:\/\//i.test(raw)?raw.replace(/"/g,"%22").replace(/'/g,"%27"):"";
+    const t=String(r.title||u||raw);
+    const snip=cleanTxt(r.content||"",180);
+    html+='<li style="margin-bottom:6px"><a href="'+esc(u)+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">'+esc(t)+'</a>'+(snip?'<div class="muted" style="font-size:.78rem">'+esc(snip)+'</div>':'')+'</li>';
+  });
+  html+='</ol>';
+  el.innerHTML=html;
 }
 function cleanTxt(s,n){return String(s||"").replace(/<[^>]*>/g," ").replace(/&[a-z#0-9]+;/gi," ").replace(/\s+/g," ").trim().slice(0,n||350);}
 let QE_KEYS=null;
@@ -2835,13 +2858,37 @@ async function gatherSources(q,L){
 }
 async function ask(q){
   q=(q||"").trim();if(!q||busy)return;
-  if(!KEYGET()&&!TEST){await loadAiKeyRemote();if(!KEYGET()){toast("المساعد يجهز حاليا، تابعنا قريبا");return;}}
+  if(!KEYGET()&&!TEST&&!SRV()){await loadAiKeyRemote();if(!KEYGET()&&!SRV()){toast("المساعد يجهز حاليا، تابعنا قريبا");return;}}
   if(!isPrem()&&used()>=LIMIT){toast("وصلت حد اليوم ("+LIMIT+" رسائل) — الاشتراك يفتح المساعد بلا حدود");go("sub");return;}
   busy=true;sendEl.disabled=true;
   addM("u",q);const ty=addM("a","يبحث في المكتبة…");inEl.value="";
   try{
-    let t;
+    let t,webRes=null;
     if(TEST){await new Promise(r=>setTimeout(r,900));t="الإجابة: (رد تجريبي) هذا اختبار للواجهة فقط.\nالنص المقتبس: لا يوجد\nالمصدر: اختبار\nملاحظة: الردود الحقيقية تبدأ بعد تركيب المفتاح.";}
+    else if(SRV()){
+      const srv=SRV();
+      ty.textContent="يبحث في الإنترنت…";
+      let results=[];
+      try{
+        const sr=await tfetch(srv.s+"/search?q="+encodeURIComponent(q)+"&format=json&language=ar",15000);
+        if(!sr.ok)throw {stage:"search"};
+        const sj=await sr.json();
+        results=(Array.isArray(sj&&sj.results)?sj.results:[]).filter(function(x){return x&&x.url;}).slice(0,5);
+      }catch(e){throw {stage:"search"};}
+      if(!results.length)throw {stage:"empty"};
+      ty.textContent="يكتب…";
+      const lines=results.map(function(r,i){return "["+(i+1)+"] "+String(r.title||"")+"\nالرابط: "+String(r.url||"")+"\nالمقتطف: "+cleanTxt(r.content||"",400);}).join("\n\n");
+      const userMsg="سؤال المستخدم: "+q+"\n\nنتائج البحث:\n"+lines;
+      let ans="";
+      try{
+        const or=await tfetchPost(srv.o+"/api/chat",{model:OLLAMA_MODEL,messages:[{role:"system",content:"أجب اعتمادًا على نتائج البحث المرفقة فقط. لا تخترع معلومات أو مراجع، واذكر أرقام المصادر."},{role:"user",content:userMsg}],stream:false},45000);
+        if(!or.ok)throw 0;
+        const oj=await or.json();
+        ans=String((oj&&oj.message&&oj.message.content)||"").trim();
+        if(!ans)throw 0;
+      }catch(e){throw {stage:"chat"};}
+      t=ans;webRes=results;
+    }
     else{
       ty.textContent="يبحث في المكتبة…";
       const L=(window.S&&S.lang)||'ar';
@@ -2858,9 +2905,16 @@ async function ask(q){
       if(!t)throw new Error((j.error&&j.error.message)||"لم يصل جواب");
       hist=contents.concat([{role:"model",parts:[{text:t}]}]).slice(-12);
     }
-    renderFields(ty,t);
+    if(webRes)renderWeb(ty,t,webRes);else renderFields(ty,t);
     if(!isPrem())bump();
-  }catch(e){ty.remove();addM("a","تعذر الاتصال بالمساعد الآن، حاول من جديد."+(e&&e.message?" ("+e.message+")":""));}
+  }catch(e){ty.remove();
+    let msg="تعذر الاتصال بالمساعد الآن، حاول من جديد.";
+    if(e&&e.stage==="search")msg="تعذر الاتصال بخادم البحث في الإنترنت الآن، حاول من جديد.";
+    else if(e&&e.stage==="chat")msg="تعذر الاتصال بخادم الإجابة الآن، حاول من جديد.";
+    else if(e&&e.stage==="empty")msg="لم أجد نتائج بحث في الإنترنت عن هذا السؤال. جرب صياغة أخرى.";
+    else if(e&&e.message)msg+=" ("+e.message+")";
+    addM("a",msg);
+  }
   busy=false;sendEl.disabled=false;refresh();
 }
 sendEl.addEventListener("click",()=>ask(inEl.value));

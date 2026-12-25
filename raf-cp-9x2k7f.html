@@ -120,6 +120,9 @@ button:active{opacity:.8}
   <input id="cfEmail" placeholder="البريد (تواصل معنا)" style="width:100%;direction:ltr;text-align:left;margin-top:6px">
   <input id="cfWa" placeholder="واتساب دولي: 213673859426" style="width:100%;direction:ltr;text-align:left;margin-top:6px">
   <input id="cfAiKey" type="password" placeholder="مفتاح Gemini (AIza…) — عام لجميع المستخدمين" style="width:100%;direction:ltr;text-align:left;margin-top:6px">
+  <input id="cfSearx" placeholder="عنوان SearXNG: https://searx.example.com" style="width:100%;direction:ltr;text-align:left;margin-top:6px">
+  <input id="cfOllama" placeholder="عنوان Ollama: https://ollama.example.com" style="width:100%;direction:ltr;text-align:left;margin-top:6px">
+  <p class="hint">عند تعبئة عنواني SearXNG وOllama يستعمل المساعد البحث في الإنترنت ويجيب عبر Ollama (بدون إظهار العنوانين في التطبيق). إذا كانا فارغين يعمل بمسار Gemini.</p>
   <textarea id="cfSrc" rows="5" placeholder="المصادر: سطر لكل مصدر" style="width:100%;margin-top:6px"></textarea>
   <button id="cfSave" style="margin-top:8px">حفظ المحتوى</button>
   <p class="hint" id="cfState">—</p>
@@ -297,13 +300,15 @@ async function cfgFill(){
  document.getElementById("cfEmail").value=fv(f,"email");
  document.getElementById("cfWa").value=fv(f,"wa");
  document.getElementById("cfAiKey").value=fv(f,"ai_key");
+ document.getElementById("cfSearx").value=fv(f,"searxng_url");
+ document.getElementById("cfOllama").value=fv(f,"ollama_url");
  if(f.sources&&f.sources.arrayValue){document.getElementById("cfSrc").value=(f.sources.arrayValue.values||[]).map(x=>x.stringValue||"").join("\n");}
 }
 document.getElementById("cfSave").addEventListener("click",async()=>{
  const t=await fbAuth();
  if(!t){document.getElementById("cfState").textContent="سجل دخول أولا";return;}
  const src=document.getElementById("cfSrc").value.split("\n").map(x=>x.trim()).filter(Boolean);
- const body={fields:{founder:{stringValue:document.getElementById("cfName").value.trim()},role:{stringValue:document.getElementById("cfRole").value.trim()},bio:{stringValue:document.getElementById("cfBio").value.trim()},email:{stringValue:document.getElementById("cfEmail").value.trim()},wa:{stringValue:document.getElementById("cfWa").value.trim()},ai_key:{stringValue:document.getElementById("cfAiKey").value.trim()},sources:{arrayValue:{values:src.map(x=>({stringValue:x}))}}}};
+ const body={fields:{founder:{stringValue:document.getElementById("cfName").value.trim()},role:{stringValue:document.getElementById("cfRole").value.trim()},bio:{stringValue:document.getElementById("cfBio").value.trim()},email:{stringValue:document.getElementById("cfEmail").value.trim()},wa:{stringValue:document.getElementById("cfWa").value.trim()},ai_key:{stringValue:document.getElementById("cfAiKey").value.trim()},searxng_url:{stringValue:document.getElementById("cfSearx").value.trim()},ollama_url:{stringValue:document.getElementById("cfOllama").value.trim()},sources:{arrayValue:{values:src.map(x=>({stringValue:x}))}}}};
  const r=await fetch(FBP+"/raf_config/app?key="+FBK,{method:"PATCH",headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify(body)});
  document.getElementById("cfState").textContent=r.ok?"حفظت ✔ يظهر في التطبيق عند إعادة فتحه":"تعذر الحفظ: تحقق من القواعد والدخول";
  if(r.ok)cfgFill();
