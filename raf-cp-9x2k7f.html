@@ -66,16 +66,6 @@ button:active{opacity:.8}
   <input type="file" id="impf" accept=".json,application/json" style="display:none">
 </div>
 <div class="panel">
-  <h2>مفتاح الذكاء الاصطناعي (Gemini)</h2>
-  <input id="aiKey" type="password" placeholder="الصق المفتاح هنا (AIza…)" style="width:100%;direction:ltr;text-align:left">
-  <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-    <button id="aiSave">حفظ</button>
-    <button id="aiTest">اختبار</button>
-    <button id="aiClear">مسح</button>
-  </div>
-  <p class="hint" id="aiStat">—</p>
-  <p class="hint">المفتاح المحفوظ هنا يخدم التطبيق مباشرة على جهازك للتجربة، وهو الأسبق على ملف الإعداد. لي يوصل لكل المستخدمين، مرني في المحادثة وأنا أضعه في ملف الإعداد مع التحديث القادم.</p>
-<div class="panel">
   <h2>الإعدادات</h2>
   <p class="hint">تغيير الرمز السري:</p>
   <input id="pwNew" type="password" placeholder="الرمز الجديد (8 حروف على الأقل)" style="width:100%;direction:ltr;text-align:left">
@@ -119,10 +109,9 @@ button:active{opacity:.8}
   <textarea id="cfBio" rows="3" placeholder="نبذة قصيرة" style="width:100%;margin-top:6px"></textarea>
   <input id="cfEmail" placeholder="البريد (تواصل معنا)" style="width:100%;direction:ltr;text-align:left;margin-top:6px">
   <input id="cfWa" placeholder="واتساب دولي: 213673859426" style="width:100%;direction:ltr;text-align:left;margin-top:6px">
-  <input id="cfAiKey" type="password" placeholder="مفتاح Gemini (AIza…) — عام لجميع المستخدمين" style="width:100%;direction:ltr;text-align:left;margin-top:6px">
   <input id="cfSearx" placeholder="عنوان SearXNG: https://searx.example.com" style="width:100%;direction:ltr;text-align:left;margin-top:6px">
   <input id="cfOllama" placeholder="عنوان Ollama: https://ollama.example.com" style="width:100%;direction:ltr;text-align:left;margin-top:6px">
-  <p class="hint">عند تعبئة عنواني SearXNG وOllama يستعمل المساعد البحث في الإنترنت ويجيب عبر Ollama (بدون إظهار العنوانين في التطبيق). إذا كانا فارغين يعمل بمسار Gemini.</p>
+  <p class="hint">عند تعبئة عنواني SearXNG وOllama يستعمل المساعد البحث في الإنترنت ويجيب عبر Ollama (بدون إظهار العنوانين في التطبيق). إذا كانا فارغين يبقى المساعد متوقفا.</p>
   <textarea id="cfSrc" rows="5" placeholder="المصادر: سطر لكل مصدر" style="width:100%;margin-top:6px"></textarea>
   <button id="cfSave" style="margin-top:8px">حفظ المحتوى</button>
   <p class="hint" id="cfState">—</p>
@@ -209,23 +198,7 @@ document.getElementById("impf").addEventListener("change",async e=>{
 });
 renderSubs();
 
-const AK="raf_ai_key";
-function aiStat(){const v=localStorage.getItem(AK)||"";document.getElementById("aiStat").textContent=v?("مفتاح محفوظ: ••••"+v.slice(-4)):"لا يوجد مفتاح محفوظ";}
-document.getElementById("aiSave").addEventListener("click",()=>{const v=document.getElementById("aiKey").value.trim();if(!v){alert("الصق المفتاح أولا");return;}localStorage.setItem(AK,v);document.getElementById("aiKey").value="";aiStat();alert("تم الحفظ — التطبيق على هذا الجهاز يخدم به مباشرة");});
-document.getElementById("aiClear").addEventListener("click",()=>{localStorage.removeItem(AK);aiStat();});
-document.getElementById("aiTest").addEventListener("click",async()=>{
-  const v=(localStorage.getItem(AK)||"").trim();
-  if(!v){document.getElementById("aiStat").textContent="لا يوجد مفتاح محفوظ للاختبار";return;}
-  document.getElementById("aiStat").textContent="يجري الاختبار…";
-  try{
-    const m=(window.RAF_AI_MODEL||"gemini-2.5-flash");
-    const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent?key="+encodeURIComponent(v),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{role:"user",parts:[{text:"قل: تم"}]}],generationConfig:{maxOutputTokens:10}})});
-    const j=await r.json();
-    if(j&&j.candidates&&j.candidates.length){document.getElementById("aiStat").textContent="المفتاح يعمل ✔ — الرد: "+((j.candidates[0].content.parts.map(x=>x.text||"").join("")||"").slice(0,40));}
-    else{document.getElementById("aiStat").textContent="المفتاح لا يعمل ✘ — "+(((j.error&&j.error.message)||"خطأ غير معروف")+"").slice(0,140);}
-  }catch(e){document.getElementById("aiStat").textContent="تعذر الاتصال: "+(e.message||e);}
-});
-aiStat();
+try{localStorage.removeItem("raf_ai_key");}catch(e){}
 const CUR_MAIL="menadlarbi10@gmail.com";
 function stShow(){const ov=localStorage.getItem("raf_pw_ov");document.getElementById("pwState").textContent=ov?"الرمز الجديد يعمل على هذا الجهاز (القديم مرفوض هنا)":"الرمز الحالي هو الرمز الأصلي";const em=localStorage.getItem("raf_pay_email")||CUR_MAIL;document.getElementById("emIn").value=em;document.getElementById("emState").textContent="الحالي: "+em;}
 document.getElementById("pwSave").addEventListener("click",async()=>{const a=document.getElementById("pwNew").value,b=document.getElementById("pwNew2").value;if(a.length<8){document.getElementById("pwState").textContent="الرمز قصير: 8 حروف على الأقل";return;}if(a!==b){document.getElementById("pwState").textContent="الرمزان غير متطابقين";return;}const h=await sha256hex(a);localStorage.setItem("raf_pw_ov",h);document.getElementById("pwHash").value=h;document.getElementById("pwNew").value="";document.getElementById("pwNew2").value="";stShow();});
@@ -299,7 +272,6 @@ async function cfgFill(){
  document.getElementById("cfBio").value=fv(f,"bio");
  document.getElementById("cfEmail").value=fv(f,"email");
  document.getElementById("cfWa").value=fv(f,"wa");
- document.getElementById("cfAiKey").value=fv(f,"ai_key");
  document.getElementById("cfSearx").value=fv(f,"searxng_url");
  document.getElementById("cfOllama").value=fv(f,"ollama_url");
  if(f.sources&&f.sources.arrayValue){document.getElementById("cfSrc").value=(f.sources.arrayValue.values||[]).map(x=>x.stringValue||"").join("\n");}
@@ -308,7 +280,7 @@ document.getElementById("cfSave").addEventListener("click",async()=>{
  const t=await fbAuth();
  if(!t){document.getElementById("cfState").textContent="سجل دخول أولا";return;}
  const src=document.getElementById("cfSrc").value.split("\n").map(x=>x.trim()).filter(Boolean);
- const body={fields:{founder:{stringValue:document.getElementById("cfName").value.trim()},role:{stringValue:document.getElementById("cfRole").value.trim()},bio:{stringValue:document.getElementById("cfBio").value.trim()},email:{stringValue:document.getElementById("cfEmail").value.trim()},wa:{stringValue:document.getElementById("cfWa").value.trim()},ai_key:{stringValue:document.getElementById("cfAiKey").value.trim()},searxng_url:{stringValue:document.getElementById("cfSearx").value.trim()},ollama_url:{stringValue:document.getElementById("cfOllama").value.trim()},sources:{arrayValue:{values:src.map(x=>({stringValue:x}))}}}};
+ const body={fields:{founder:{stringValue:document.getElementById("cfName").value.trim()},role:{stringValue:document.getElementById("cfRole").value.trim()},bio:{stringValue:document.getElementById("cfBio").value.trim()},email:{stringValue:document.getElementById("cfEmail").value.trim()},wa:{stringValue:document.getElementById("cfWa").value.trim()},ai_key:{stringValue:""},searxng_url:{stringValue:document.getElementById("cfSearx").value.trim()},ollama_url:{stringValue:document.getElementById("cfOllama").value.trim()},sources:{arrayValue:{values:src.map(x=>({stringValue:x}))}}}};
  const r=await fetch(FBP+"/raf_config/app?key="+FBK,{method:"PATCH",headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify(body)});
  document.getElementById("cfState").textContent=r.ok?"حفظت ✔ يظهر في التطبيق عند إعادة فتحه":"تعذر الحفظ: تحقق من القواعد والدخول";
  if(r.ok)cfgFill();
