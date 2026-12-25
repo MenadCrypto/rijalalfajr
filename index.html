@@ -278,12 +278,11 @@ button[data-play].btn{padding:10px 18px;font-size:.95rem;min-height:42px;box-sha
 
 #aiMsgs{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto;padding:4px 0 2px}
 .aiM{max-width:88%;padding:9px 12px;border-radius:14px;font-size:.9rem;line-height:1.75;white-space:pre-wrap;word-break:break-word;color:#faf7f0}
-.aiM.u{align-self:flex-start;background:#1d5a45;border-bottom-right-radius:4px}
-.aiM.a{align-self:flex-end;background:#083023;border:1px solid #1d5a45;border-bottom-left-radius:4px}
+.aiM.u{align-self:flex-start;background:#333;border-bottom-right-radius:4px}
+.aiM.a{align-self:flex-end;background:#1e1e1e;border:1px solid #444;border-bottom-left-radius:4px}
 #aiBar{display:flex;gap:8px;margin-top:10px}
 #aiBar input{flex:1}
-.aiNote{background:#083023;border:1px dashed #1d5a45;border-radius:12px;padding:12px;text-align:center;font-size:.85rem;color:#9fc3b3}
-#aiChips{margin-top:10px}
+.aiNote{background:#1e1e1e;border:1px dashed #444;border-radius:12px;padding:12px;text-align:center;font-size:.85rem;color:#bbb}
 
 /* mosques near me */
 .mqCard{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
@@ -698,12 +697,6 @@ try{var p=a.play();if(p&&p.catch)p.catch(function(){setTimeout(hide,3500);});}ca
       <div class="aiNote" id="aiNoKey" style="display:none">المساعد يجهز حاليا — تابعنا قريبا.</div>
       <p class="muted" id="aiLimitNote" style="font-size:.72rem;display:none;margin:0 0 4px"></p>
       <div id="aiMsgs"></div>
-      <div class="chips" id="aiChips">
-        <button class="chip">أحكام الوضوء</button>
-        <button class="chip">أحكام صلاة الجمعة</button>
-        <button class="chip">أحكام الزكاة</button>
-        <button class="chip">أحكام الصيام</button>
-      </div>
       <div id="aiBar">
         <input id="aiIn" placeholder="اكتب سؤالك هنا…" autocomplete="off">
         <button class="btn" id="aiSend">إرسال</button>
@@ -2477,7 +2470,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 window.addEventListener("load",()=>{
  applySettings();
  try{updateOffCard();}catch(e){}
- window.RAF_CACHE="raf-v222";
+ window.RAF_CACHE="raf-v223";
 if(window.RafBridge){if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}}if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}else if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 function rafUpdCheck(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
@@ -2700,7 +2693,6 @@ async function ask(q){
 }
 sendEl.addEventListener("click",()=>ask(inEl.value));
 inEl.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();ask(inEl.value);}});
-document.querySelectorAll("#aiChips .chip").forEach(c=>c.addEventListener("click",()=>{inEl.value=c.textContent;inEl.focus();}));
 new MutationObserver(refresh).observe(scr,{attributes:true,attributeFilter:["class","style"]});
 addM("a","مرحبا بك! اسألني في أي مسألة شرعية، وسأجيب بتوازن بين المذاهب الأربعة مع الدليل من القرآن والسنة.");
 loadAiKeyRemote().then(refresh);
