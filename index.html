@@ -2470,7 +2470,7 @@ $("adhanFileInput").addEventListener("change",async e=>{const f=e.target.files[0
 window.addEventListener("load",()=>{
  applySettings();
  try{updateOffCard();}catch(e){}
- window.RAF_CACHE="raf-v223";
+ window.RAF_CACHE="raf-v224";
 if(window.RafBridge){if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}}if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}else if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
 function rafUpdCheck(){if(!("serviceWorker" in navigator))return;if(sessionStorage.getItem("rafUpd"))return;
 fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
@@ -2605,7 +2605,7 @@ const SYS=`أنت "مرشد المزمل"، مساعد إسلامي داخل ت�
 5) اجعل الجواب مختصرا (من 3 إلى 8 أسطر) وواضحا، إلا إذا طلب السائل تفصيلا.
 6) ابق في المواضيع الدينية والعلم الشرعي والعبادات والأخلاق والسيرة؛ وإن خرج السؤال عنها فاعتذر بلطف وعد إلى تخصصك.
 7) لا تجر سياسات ولا منازعات الفرق، ولا تحقر مذهبا أو جماعة، ولا تعطي معلومات طبية أو مالية تفصيلية كأنك متخصص، بل وجه للطبيب أو المختص.
-8) إذا أُعطيت في السياق أحاديث ذات صلة (من HadeethEnc.com)، فاقتبس منها (أو من بعضها) مع ذكر عنوانها والدرجة ومصدرها HadeethEnc.com، واستخدم النص العربي كأصل واذكر الترجمة إن وُجدت، ولا تختلق أحاديث.
+8) قد تُعطى لك في السياق نصوص ذات صلة من المكتبة: أحاديث من HadeethEnc.com (مع الدرجة والشرح)، وآيات مع تفسير من Quran.com وQuranEnc.com. اعتمد عليها إن كانت مناسبة، واقتبس النص كما هو مع ذكر المصدر والدرجة أو رقم الآية، ولا تختلق أحاديث ولا آيات ولا مصادر.
 9) ALWAYS أجب بالشكل التالي (4 حقول) وبدون أي نص خارجها، بالترتيب:
 الإجابة: <نص الإجابة>
 النص المقتبس: <اقتباس من Quran أو حديث إن وُجد، وإلا "لا يوجد">
@@ -2633,51 +2633,115 @@ function renderFields(el,txt){
   if(f.note){html+='<div style="font-weight:700;margin-bottom:4px">ملاحظة</div><div class="muted" style="font-size:.8rem">'+esc(f.note)+'</div>';}
   el.innerHTML=html;
 }
+const AI_STOP={};
+"ما هل كيف لماذا متى اين أين من حكم حكمها حكمه يجوز تجوز عندي في على الى إلى عن و أو ثم يا اذا إذا كان كانت يكون هذا هذه ذلك التي الذي كي حتى قد لقد أ أن إن لا لم لن كل بعض أي اي شيء شيئ".split(" ").forEach(function(w){AI_STOP[w]=1;});
+function aiKeywords(q){
+  const t=String(q||"").replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g,"").replace(/[^\w\s\u0600-\u06FF]/g," ");
+  return t.split(/\s+/).filter(function(w){return w && !AI_STOP[w] && (w.length>2 || /^(صوم|حج|زكاة|وضوء|صلاة)$/.test(w));});
+}
+function tfetch(u,ms){
+  const c=(typeof AbortController!=="undefined")?new AbortController():null;
+  const t=setTimeout(function(){try{c&&c.abort();}catch(_){}} ,ms||8000);
+  return fetch(u,c?{signal:c.signal}:undefined).finally(function(){clearTimeout(t);});
+}
+function cleanTxt(s,n){return String(s||"").replace(/<[^>]*>/g," ").replace(/&[a-z#0-9]+;/gi," ").replace(/\s+/g," ").trim().slice(0,n||350);}
+let QE_KEYS=null;
+async function quranKeyFor(L){
+  try{
+    if(!QE_KEYS){
+      const r=await tfetch("https://quranenc.com/api/v1/translations/list",7000);
+      const m={};
+      if(r.ok){const j=await r.json();((j&&j.translations)||[]).forEach(function(t){if(t&&t.language_iso_code&&t.key&&!m[t.language_iso_code])m[t.language_iso_code]=t.key;});}
+      QE_KEYS=m;
+    }
+    return (L&&L!=="ar"&&QE_KEYS[L])?QE_KEYS[L]:"arabic_moyassar";
+  }catch(_){return "arabic_moyassar";}
+}
+async function gatherSources(q,L){
+  const out=[];
+  const hasAr=/[\u0600-\u06FF]/.test(q);
+  const kw=hasAr?aiKeywords(q).slice(0,3).join(" "):"";
+  const phrase=hasAr?(kw||q.slice(0,120)):q.slice(0,120);
+  // 1) HadeethEnc.com: hadith search + full details
+  try{
+    const searchLang=hasAr?"ar":((typeof HD_LANGS!=="undefined"&&HD_LANGS.indexOf(L)>-1)?L:"ar");
+    if(phrase.trim().length>=3){
+      const hr=await tfetch("https://hadeethenc.com/api/v1/hadeeths/search/?phrase="+encodeURIComponent(phrase)+"&language="+encodeURIComponent(searchLang));
+      if(hr.status!==204 && hr.ok){
+        const hd=await hr.json();
+        if(Array.isArray(hd)&&hd.length){
+          const top=hd.slice(0,4);
+          const ids=top.map(function(x){return x.id;}).filter(Boolean).join(",");
+          let arDetails=[];
+          try{const arR=await tfetch("https://hadeethenc.com/api/v1/hadeeths/multiple/?ids="+encodeURIComponent(ids)+"&language=ar");if(arR.ok)arDetails=await arR.json();}catch(_){}
+          const arMap={};arDetails.forEach(function(d){arMap[d.id]=d;});
+          let lDetails=[];
+          if(L!=="ar"){try{const lR=await tfetch("https://hadeethenc.com/api/v1/hadeeths/multiple/?ids="+encodeURIComponent(ids)+"&language="+encodeURIComponent(L));if(lR.ok)lDetails=await lR.json();}catch(_){}}
+          const lMap={};lDetails.forEach(function(d){lMap[d.id]=d;});
+          top.forEach(function(x,i){
+            const d=arMap[x.id]||x;
+            const arText=cleanTxt(d.hadeeth||d.hadith_text||"",300);
+            const grade=(d.grade_ar||d.grade||x.grade||"");
+            const title=(d.title||x.title||"");
+            const expl=cleanTxt(d.explanation||"",260);
+            let line=(i+1)+") [حديث — HadeethEnc.com] "+title+" — "+arText+" [الدرجة: "+grade+"]";
+            if(expl)line+="\n   الشرح: "+expl;
+            const ld=lMap[x.id];
+            if(ld && L!=="ar"){const trText=cleanTxt(ld.hadeeth||"",300);const trExpl=cleanTxt(ld.explanation||"",220);if(trText)line+="\n   ترجمة ("+L+"): "+trText+(trExpl?" — "+trExpl:"");}
+            out.push(line);
+          });
+        }
+      }
+    }
+  }catch(_){}
+  // 2) Quran.com search + QuranEnc.com tafsir/translation
+  if(hasAr && kw){
+    try{
+      const sr=await tfetch("https://api.quran.com/api/v4/search?q="+encodeURIComponent(kw)+"&size=3");
+      if(sr.status!==204 && sr.ok){
+        const sj=await sr.json();
+        const vs=((sj&&sj.search&&sj.search.results)||[]).slice(0,3);
+        const key=await quranKeyFor(L);
+        await Promise.all(vs.map(async function(v){
+          const parts=String(v.verse_key||"").split(":");
+          const su=parts[0],ay=parts[1];
+          if(!su||!ay)return;
+          let line="["+su+":"+ay+"] "+cleanTxt(v.text,260);
+          try{
+            const qr=await tfetch("https://quranenc.com/api/v1/translation/aya/"+encodeURIComponent(key)+"/"+su+"/"+ay);
+            if(qr.ok){
+              const qj=await qr.json();
+              const r=qj&&qj.result;
+              if(r&&r.translation){
+                const tr=cleanTxt(r.translation,320);
+                line+=(key==="arabic_moyassar"?"\n   التفسير الميسر: ":"\n   ترجمة ("+L+"): ")+tr;
+              }
+            }
+          }catch(_){}
+          out.push("[آية — Quran.com / QuranEnc.com] "+line);
+        }));
+      }
+    }catch(_){}
+  }
+  return out;
+}
 async function ask(q){
   q=(q||"").trim();if(!q||busy)return;
   if(!KEYGET()&&!TEST){await loadAiKeyRemote();if(!KEYGET()){toast("المساعد يجهز حاليا، تابعنا قريبا");return;}}
   if(!isPrem()&&used()>=LIMIT){toast("وصلت حد اليوم ("+LIMIT+" رسائل) — الاشتراك يفتح المساعد بلا حدود");go("sub");return;}
   busy=true;sendEl.disabled=true;
-  addM("u",q);const ty=addM("a","يبحث في الأحاديث…");inEl.value="";
+  addM("u",q);const ty=addM("a","يبحث في المكتبة…");inEl.value="";
   try{
     let t;
     if(TEST){await new Promise(r=>setTimeout(r,900));t="الإجابة: (رد تجريبي) هذا اختبار للواجهة فقط.\nالنص المقتبس: لا يوجد\nالمصدر: اختبار\nملاحظة: الردود الحقيقية تبدأ بعد تركيب المفتاح.";}
     else{
-      let hdCtx="";
-      try{
-        const L=(window.S&&S.lang)||'ar';
-        const hasAr=/[\u0600-\u06FF]/.test(q);
-        const searchLang=hasAr?'ar':((typeof HD_LANGS!=='undefined'&&HD_LANGS.indexOf(L)>-1)?L:'ar');
-        const phrase=q.slice(0,120);
-        if(phrase.trim().length>=3){
-          const hr=await fetch('https://hadeethenc.com/api/v1/hadeeths/search/?phrase='+encodeURIComponent(phrase)+'&language='+encodeURIComponent(searchLang));
-          if(hr.status!==204 && hr.ok){
-            const hd=await hr.json();
-            if(Array.isArray(hd)&&hd.length){
-              const top=hd.slice(0,4);
-              const ids=top.map(x=>x.id).filter(Boolean).join(',');
-              let arDetails=[];
-              try{const arR=await fetch('https://hadeethenc.com/api/v1/hadeeths/multiple/?ids='+encodeURIComponent(ids)+'&language=ar');if(arR.ok)arDetails=await arR.json();}catch(_){}
-              const arMap={};arDetails.forEach(d=>{arMap[d.id]=d;});
-              let lDetails=[];
-              if(L!=='ar'){try{const lR=await fetch('https://hadeethenc.com/api/v1/hadeeths/multiple/?ids='+encodeURIComponent(ids)+'&language='+encodeURIComponent(L));if(lR.ok)lDetails=await lR.json();}catch(_){}}
-              const lMap={};lDetails.forEach(d=>{lMap[d.id]=d;});
-              hdCtx=top.map((x,i)=>{
-                const d=arMap[x.id]||x;
-                const arText=((d.hadeeth||d.hadith_text||'').replace(/\s+/g,' ').slice(0,300));
-                const grade=(d.grade_ar||d.grade||x.grade||'');
-                const title=(d.title||x.title||'');
-                let line=(i+1)+') '+title+' — '+arText+' [الدرجة: '+grade+']';
-                const ld=lMap[x.id];
-                if(ld && L!=='ar'){const trText=((ld.hadeeth||'').replace(/\s+/g,' ').slice(0,300));if(trText)line+='\n   ترجمة ('+L+'): '+trText;}
-                return line;
-              }).join('\n');
-            }
-          }
-        }
-      }catch(_){}
+      ty.textContent="يبحث في المكتبة…";
+      const L=(window.S&&S.lang)||'ar';
+      let srcList=[];
+      try{srcList=await gatherSources(q,L);}catch(_){}
+      const ctxAll=srcList.join("\n\n").slice(0,9000);
       ty.textContent="يكتب…";
-      const sysWithHd=hdCtx? (SYS+"\n\nأحاديث ذات صلة (من HadeethEnc.com، استخدمها إن كانت مناسبة مع ذكر عنوانها والدرجة والمصدر):\\n"+hdCtx) : SYS;
+      const sysWithHd=ctxAll? (SYS+"\n\nنصوص ذات صلة من المكتبة (HadeethEnc.com / Quran.com / QuranEnc.com). استخدمها إن كانت مناسبة مع ذكر المصدر والدرجة أو رقم الآية كما وردت، ولا تختلق نصوصا أو مصادر:\n"+ctxAll) : SYS;
       const contents=hist.concat([{role:"user",parts:[{text:q}]}]);
       const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+MODEL+":generateContent?key="+encodeURIComponent(KEYGET()),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({systemInstruction:{parts:[{text:sysWithHd}]},contents:contents,generationConfig:{temperature:0.6,maxOutputTokens:900}})});
       const j=await r.json();
